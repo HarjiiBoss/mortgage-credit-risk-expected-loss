@@ -13,6 +13,7 @@
 | Industry | Mortgage Lending |
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
+| Playbook | v3.16.1 |
 | Status | Phase 0 — Scoping |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |
@@ -36,9 +37,11 @@ To be defined in Phase 0
 
 # Primary Business Question
 
-To be defined in Phase 0
+Which loans, described only by what is known at origination (credit score, loan-to-value, debt-to-income, loan purpose, occupancy, channel and similar fields), carry an expected loss high enough that a mortgage credit policy should decline them or refer them for manual review at a cut-off?
 
-**Decision supported:** <!-- The options the decision-maker will choose between. -->
+A probability-of-default score built on origination fields is combined with loss given default and exposure from realised losses into expected loss ($EL = PD \times LGD \times EAD$) by risk band. Expected loss per risk band is reported as an input to pricing, not as a price.
+
+**Decision supported:** where to set an origination cut-off, and whether loans beyond it are declined or referred for manual review.
 
 ---
 
@@ -118,11 +121,24 @@ Set before any outcome data was examined.
 
 ## Included
 
--
+- Vintage default curves and roll rates across arrears buckets
+- Expected loss from real balances and realised losses; loss given default measured on resolved defaults only
+- A scorecard: weight of evidence, information value, logistic regression, points scaling
+- Validation: AUC and Gini, KS, confusion matrix, recall and precision at the chosen cut-off, calibration, on a random hold-out and an out-of-time sample
+- Out-of-time validation within comparable conditions; crisis against post-crisis vintages reported as a population shift (PSI), not as a test of the score. The development and out-of-time vintages and the outcome window are fixed in Phase 0, before any binning
+- Population stability (PSI) between the development and out-of-time vintages
+- COVID-period forbearance and payment deferral (2020–21) in the 2016–2019 vintages: the Phase 0 default definition states how forbearance, deferral and disaster-related delinquency months are treated before any default rate is seen
+- Every item of the Credit Risk module in the [Data Analysis Playbook v3.16.1](https://github.com/HarjiiBoss/analytics-playbook/blob/v3.16.1/playbook/DATA_ANALYSIS_PLAYBOOK.md#credit-risk-from-project-8)
 
 ## Excluded
 
--
+- Reject inference: the data holds only loans Freddie Mac acquired, with no declined applications, so the score describes acquired loans only
+- Profit-based pricing and cut-offs: funding and operating costs are not in the data; expected loss per band is reported as an input to pricing, profit is not
+- Capital (Basel IRB), stress testing and IFRS 9 expected credit loss: the data carries no macroeconomic series or forward-looking scenarios
+- Collections strategy: no record of what treatment each delinquent loan received
+- Origination years 2009–2015, which are not in the Dataset Library copy
+- Causal claims, such as underwriting changes causing lower default in later vintages: the data is observational
+- Publishing loan-level rows or anything they can be recreated from, including loan-level scores in outputs/ or the Tableau workbook: the dataset terms allow code and aggregated results only
 
 ---
 
