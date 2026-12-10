@@ -1,0 +1,15 @@
+# Exact versions (name==version) of the packages this project imports
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+statsmodels
+scikit-learn
+jupyterlab
+python-dotenv
+sqlalchemy
+openpyxl
+pre-commit
+nbclient
+duckdb

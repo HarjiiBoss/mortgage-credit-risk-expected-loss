@@ -1,0 +1,100 @@
+# --------------------------------------------------
+# Python
+# --------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --------------------------------------------------
+# Virtual Environments
+# --------------------------------------------------
+venv/
+.venv/
+env/
+
+# --------------------------------------------------
+# Environment Variables
+# --------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --------------------------------------------------
+# Cloud credentials (never commit)
+# --------------------------------------------------
+*service-account*.json
+*credentials*.json
+*-key.json
+*.pem
+*.key
+
+# --------------------------------------------------
+# Jupyter
+# --------------------------------------------------
+.ipynb_checkpoints/
+# JupyterLab code-completion copies, and notebooks never renamed (scratch work)
+.virtual_documents/
+Untitled*.ipynb
+
+# --------------------------------------------------
+# IDEs
+# --------------------------------------------------
+.vscode/
+.idea/
+
+# --------------------------------------------------
+# Operating System
+# --------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# --------------------------------------------------
+# Logs
+# --------------------------------------------------
+*.log
+*.tmp
+
+# --------------------------------------------------
+# Databases
+# --------------------------------------------------
+*.sqlite
+*.db
+# DuckDB database files hold every row of the data
+*.duckdb
+*.duckdb.wal
+
+# --------------------------------------------------
+# Data
+# --------------------------------------------------
+data/raw/*
+data/processed/*
+
+# Private study notes never go into a project repository
+learning_notes*.md
+docs/learning_notes*.md
+
+# Provenance files from the Dataset Library are committed; the data files are not
+!data/raw/SOURCE.txt
+!data/raw/SHA256SUMS.txt
+
+# --------------------------------------------------
+# Outputs
+# --------------------------------------------------
+outputs/*.html
+outputs/*.pdf
+outputs/*.png
+# Finished charts are named chart_*.png and are committed
+!outputs/chart_*.png
+
+# --------------------------------------------------
+# Python Build
+# --------------------------------------------------
+build/
+dist/
+*.egg-info/
+
+# --------------------------------------------------
+# Cache
+# --------------------------------------------------
+.pytest_cache/
+.mypy_cache/

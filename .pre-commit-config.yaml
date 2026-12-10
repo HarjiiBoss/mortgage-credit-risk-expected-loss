@@ -1,0 +1,53 @@
+# Pre-commit hooks. They run on every `git commit` and stop the commit when a check fails.
+#
+#   Set up once per clone:   pip install pre-commit && pre-commit install
+#   Run on every file:       pre-commit run --all-files
+#   Skip in an emergency:    git commit --no-verify   (say why in the pull request)
+#
+# Notebook outputs are kept: check_figures.py uses them as evidence, so no hook strips them.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Stops a raw data file being committed by accident (5 MB limit).
+      - id: check-added-large-files
+        args: ["--maxkb=5000"]
+      # Stops private keys, including the one inside a cloud service-account JSON file.
+      - id: detect-private-key
+      # Stops a file with unresolved merge markers (<<<<<<<).
+      - id: check-merge-conflict
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      # Stops API tokens (GitHub, AWS, Slack, Stripe and others) and values assigned to names such as
+      # password, secret or api_key, in code, notebooks and config files. The two random-looking-string
+      # detectors are off: they flag images in notebook outputs and checksums. A false alarm on a line
+      # that is not a secret: end the line with  # pragma: allowlist secret
+      - id: detect-secrets
+        args: ["--disable-plugin", "Base64HighEntropyString", "--disable-plugin", "HexHighEntropyString"]
+
+  - repo: local
+    hooks:
+      # Empty cells, cells run out of order, saved errors and absolute local paths.
+      - id: check-notebooks
+        name: notebook checks
+        entry: python3 tools/check_notebooks.py
+        language: system
+        files: \.ipynb$
+      # Every figure in the README and project pages must be found in the outputs.
+      - id: check-figures
+        name: figures in text
+        entry: python3 tools/check_figures.py .
+        language: system
+        files: ^(README\.md|docs/)
+        pass_filenames: false
+      # Every kept chart is in docs/charts.md with a Chart Selection relationship; no 3D
+      # charts and no bar chart with a non-zero baseline in the chart code.
+      - id: check-charts
+        name: charts
+        entry: python3 tools/check_charts.py
+        language: system
+        files: (\.ipynb$|\.py$|^docs/charts\.md$|^(outputs|reports|tableau)/)
+        exclude: ^tools/
+        pass_filenames: false

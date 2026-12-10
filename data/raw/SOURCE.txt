@@ -1,0 +1,5 @@
+Source: Freddie Mac Single-Family Loan-Level Dataset, CRT Data Intelligence > SFLLD Data, Sample File column
+Vintages: 2006, 2007, 2008, 2016, 2017, 2018, 2019
+Downloaded: 29 Oct 2026 (Safari auto-unzipped; checksums in SHA256SUMS.txt are of the extracted .txt files, built 29 Oct 2026)
+Layout: file_layout_july_2026.xlsx; guide: general_user_guide_july_2026.pdf
+Terms: personal/internal use only; do not re-post the data or anything it can be recreated from. Publish code and aggregated results only.

@@ -1,0 +1,4 @@
+# .figures-allow — figures checked by hand that tools/check_figures.py cannot find in the outputs.
+# One figure per line, written as it appears in the text, then '#' and how it was derived. Example:
+#   <figure as written>   # <the calculation, from which saved output>
+# List a figure only after checking the calculation. A typed or drifted figure is fixed, not listed.
