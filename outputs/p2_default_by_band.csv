@@ -1,0 +1,113 @@
+era,field,category,band_order,loans,defaults,default_rate_pct,ci_low_pct,ci_high_pct,flagged_small
+crisis,borrowers_band,1,1,69124,3238,4.68,4.53,4.84,False
+crisis,borrowers_band,2 or more,2,79687,1632,2.05,1.95,2.15,False
+crisis,borrowers_band,Not available,3,65,0,0.0,0.0,5.58,True
+crisis,channel,B,1,5970,354,5.93,5.36,6.56,False
+crisis,channel,C,2,10284,331,3.22,2.89,3.58,False
+crisis,channel,R,3,67387,1571,2.33,2.22,2.45,False
+crisis,channel,T,4,65235,2614,4.01,3.86,4.16,False
+crisis,cltv_band,up to 60,1,35076,429,1.22,1.11,1.34,False
+crisis,cltv_band,61-70,2,20878,606,2.9,2.68,3.14,False
+crisis,cltv_band,71-80,3,51767,1625,3.14,2.99,3.29,False
+crisis,cltv_band,81-90,4,21310,1083,5.08,4.8,5.39,False
+crisis,cltv_band,91-95,5,13162,717,5.45,5.07,5.85,False
+crisis,cltv_band,above 95,6,6671,410,6.15,5.59,6.75,False
+crisis,cltv_band,Not available,7,12,0,0.0,0.0,24.25,True
+crisis,credit_score_band,below 620,1,4957,633,12.77,11.87,13.73,False
+crisis,credit_score_band,620-659,2,13484,1112,8.25,7.79,8.72,False
+crisis,credit_score_band,660-699,3,24995,1358,5.43,5.16,5.72,False
+crisis,credit_score_band,700-739,4,31295,969,3.1,2.91,3.29,False
+crisis,credit_score_band,740-779,5,39001,595,1.53,1.41,1.65,False
+crisis,credit_score_band,780 and above,6,35026,201,0.57,0.5,0.66,False
+crisis,credit_score_band,Not available,7,118,2,1.69,0.47,5.97,True
+crisis,dti_band,up to 20,1,15575,197,1.26,1.1,1.45,False
+crisis,dti_band,21-30,2,32697,585,1.79,1.65,1.94,False
+crisis,dti_band,31-36,3,25203,655,2.6,2.41,2.8,False
+crisis,dti_band,37-43,4,28961,1118,3.86,3.64,4.09,False
+crisis,dti_band,44-50,5,23867,1133,4.75,4.48,5.02,False
+crisis,dti_band,above 50,6,19387,1075,5.54,5.23,5.88,False
+crisis,dti_band,Not available,7,3186,107,3.36,2.79,4.04,False
+crisis,first_time_homebuyer,N,1,131997,4281,3.24,3.15,3.34,False
+crisis,first_time_homebuyer,Y,2,16838,589,3.5,3.23,3.79,False
+crisis,first_time_homebuyer,Not available,3,41,0,0.0,0.0,8.57,True
+crisis,loan_amount_band,"below 100,000",1,28754,725,2.52,2.35,2.71,False
+crisis,loan_amount_band,"100,000-199,999",2,62355,1881,3.02,2.89,3.15,False
+crisis,loan_amount_band,"200,000-299,999",3,33659,1279,3.8,3.6,4.01,False
+crisis,loan_amount_band,"300,000-399,999",4,16282,668,4.1,3.81,4.42,False
+crisis,loan_amount_band,"400,000 and above",5,7826,317,4.05,3.64,4.51,False
+crisis,loan_purpose,C,1,51832,1942,3.75,3.59,3.91,False
+crisis,loan_purpose,N,2,31016,1162,3.75,3.54,3.96,False
+crisis,loan_purpose,P,3,66028,1766,2.67,2.55,2.8,False
+crisis,ltv_band,up to 60,1,37292,463,1.24,1.13,1.36,False
+crisis,ltv_band,61-70,2,21661,655,3.02,2.8,3.26,False
+crisis,ltv_band,71-80,3,64904,2047,3.15,3.02,3.29,False
+crisis,ltv_band,81-90,4,13911,870,6.25,5.86,6.67,False
+crisis,ltv_band,91-95,5,8204,547,6.67,6.15,7.23,False
+crisis,ltv_band,above 95,6,2893,288,9.96,8.92,11.1,False
+crisis,ltv_band,Not available,7,11,0,0.0,0.0,25.88,True
+crisis,mortgage_insurance,any,1,24722,1701,6.88,6.57,7.2,False
+crisis,mortgage_insurance,none,2,124154,3169,2.55,2.47,2.64,False
+crisis,occupancy,I,1,9748,393,4.03,3.66,4.44,False
+crisis,occupancy,P,2,131295,4297,3.27,3.18,3.37,False
+crisis,occupancy,S,3,7833,180,2.3,1.99,2.65,False
+crisis,property_type,CO,1,12400,369,2.98,2.69,3.29,False
+crisis,property_type,CP,2,536,4,0.75,0.29,1.9,True
+crisis,property_type,MH,3,1565,46,2.94,2.21,3.9,False
+crisis,property_type,PU,4,23126,670,2.9,2.69,3.12,False
+crisis,property_type,SF,5,111249,3781,3.4,3.29,3.51,False
+crisis,units_band,1,1,145338,4711,3.24,3.15,3.33,False
+crisis,units_band,2-4,2,3538,159,4.49,3.86,5.23,False
+"post-crisis, descriptive",borrowers_band,1,1,53848,415,0.77,0.7,0.85,False
+"post-crisis, descriptive",borrowers_band,2 or more,2,45912,144,0.31,0.27,0.37,False
+"post-crisis, descriptive",channel,B,1,11184,68,0.61,0.48,0.77,False
+"post-crisis, descriptive",channel,C,2,34286,215,0.63,0.55,0.72,False
+"post-crisis, descriptive",channel,R,3,54290,276,0.51,0.45,0.57,False
+"post-crisis, descriptive",cltv_band,up to 60,1,17561,79,0.45,0.36,0.56,False
+"post-crisis, descriptive",cltv_band,61-70,2,10738,53,0.49,0.38,0.64,False
+"post-crisis, descriptive",cltv_band,71-80,3,38154,165,0.43,0.37,0.5,False
+"post-crisis, descriptive",cltv_band,81-90,4,12972,72,0.56,0.44,0.7,False
+"post-crisis, descriptive",cltv_band,91-95,5,15435,136,0.88,0.75,1.04,False
+"post-crisis, descriptive",cltv_band,above 95,6,4898,54,1.1,0.85,1.44,False
+"post-crisis, descriptive",cltv_band,Not available,7,2,0,0.0,0.0,65.76,True
+"post-crisis, descriptive",credit_score_band,below 620,1,120,5,4.17,1.79,9.38,True
+"post-crisis, descriptive",credit_score_band,620-659,2,3977,83,2.09,1.69,2.58,False
+"post-crisis, descriptive",credit_score_band,660-699,3,11888,143,1.2,1.02,1.42,False
+"post-crisis, descriptive",credit_score_band,700-739,4,22617,160,0.71,0.61,0.83,False
+"post-crisis, descriptive",credit_score_band,740-779,5,31316,114,0.36,0.3,0.44,False
+"post-crisis, descriptive",credit_score_band,780 and above,6,29810,54,0.18,0.14,0.24,False
+"post-crisis, descriptive",credit_score_band,Not available,7,32,0,0.0,0.0,10.72,True
+"post-crisis, descriptive",dti_band,up to 20,1,7356,28,0.38,0.26,0.55,True
+"post-crisis, descriptive",dti_band,21-30,2,21725,85,0.39,0.32,0.48,False
+"post-crisis, descriptive",dti_band,31-36,3,19287,90,0.47,0.38,0.57,False
+"post-crisis, descriptive",dti_band,37-43,4,27327,161,0.59,0.51,0.69,False
+"post-crisis, descriptive",dti_band,44-50,5,23521,183,0.78,0.67,0.9,False
+"post-crisis, descriptive",dti_band,Not available,6,544,12,2.21,1.27,3.82,True
+"post-crisis, descriptive",first_time_homebuyer,N,1,75236,382,0.51,0.46,0.56,False
+"post-crisis, descriptive",first_time_homebuyer,Y,2,24524,177,0.72,0.62,0.84,False
+"post-crisis, descriptive",loan_amount_band,"below 100,000",1,9582,82,0.86,0.69,1.06,False
+"post-crisis, descriptive",loan_amount_band,"100,000-199,999",2,33393,204,0.61,0.53,0.7,False
+"post-crisis, descriptive",loan_amount_band,"200,000-299,999",3,27446,117,0.43,0.36,0.51,False
+"post-crisis, descriptive",loan_amount_band,"300,000-399,999",4,16543,84,0.51,0.41,0.63,False
+"post-crisis, descriptive",loan_amount_band,"400,000 and above",5,12796,72,0.56,0.45,0.71,False
+"post-crisis, descriptive",loan_purpose,C,1,20956,137,0.65,0.55,0.77,False
+"post-crisis, descriptive",loan_purpose,N,2,17780,102,0.57,0.47,0.7,False
+"post-crisis, descriptive",loan_purpose,P,3,61024,320,0.52,0.47,0.58,False
+"post-crisis, descriptive",ltv_band,up to 60,1,17828,80,0.45,0.36,0.56,False
+"post-crisis, descriptive",ltv_band,61-70,2,10911,52,0.48,0.36,0.62,False
+"post-crisis, descriptive",ltv_band,71-80,3,38390,171,0.45,0.38,0.52,False
+"post-crisis, descriptive",ltv_band,81-90,4,12532,70,0.56,0.44,0.71,False
+"post-crisis, descriptive",ltv_band,91-95,5,15372,133,0.87,0.73,1.02,False
+"post-crisis, descriptive",ltv_band,above 95,6,4726,53,1.12,0.86,1.46,False
+"post-crisis, descriptive",ltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+"post-crisis, descriptive",mortgage_insurance,any,1,32489,250,0.77,0.68,0.87,False
+"post-crisis, descriptive",mortgage_insurance,none,2,67271,309,0.46,0.41,0.51,False
+"post-crisis, descriptive",occupancy,I,1,7562,25,0.33,0.22,0.49,True
+"post-crisis, descriptive",occupancy,P,2,88069,518,0.59,0.54,0.64,False
+"post-crisis, descriptive",occupancy,S,3,4129,16,0.39,0.24,0.63,True
+"post-crisis, descriptive",property_type,CO,1,8120,50,0.62,0.47,0.81,False
+"post-crisis, descriptive",property_type,CP,2,164,0,0.0,0.0,2.29,True
+"post-crisis, descriptive",property_type,MH,3,392,7,1.79,0.87,3.64,True
+"post-crisis, descriptive",property_type,PU,4,28274,122,0.43,0.36,0.51,False
+"post-crisis, descriptive",property_type,SF,5,62810,380,0.6,0.55,0.67,False
+"post-crisis, descriptive",units_band,1,1,97530,547,0.56,0.52,0.61,False
+"post-crisis, descriptive",units_band,2-4,2,2230,12,0.54,0.31,0.94,True

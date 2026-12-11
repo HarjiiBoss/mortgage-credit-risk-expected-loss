@@ -1,8 +1,6 @@
 # Phase 2 — Business Analysis
 
-This document records what was done and found during Phase 2. The business question, metrics and analysis rules are in [PROJECT_INFO.md](../PROJECT_INFO.md). All results here are descriptive: they record what the data shows and do not test whether differences are larger than chance would produce, which is Phase 4.
-
-<!-- Replace the paragraph above with two or three sentences: what this phase set out to describe, and anything that shapes how its results should be read. Metrics are defined once, in PROJECT_INFO.md; do not copy them here. -->
+Phase 2 describes the portfolio and its outcomes: default rates by vintage and by origination band, vintage curves, roll rates, late payments, and losses on resolved defaults. The business question, metrics and analysis rules are in [PROJECT_INFO.md](../PROJECT_INFO.md). All results here are descriptive: they record what the data shows and do not test whether differences are larger than chance would produce, which is Phase 4. Band tables cover the crisis (2006–2008) and post-crisis descriptive (2018–2019) vintages only; the development and out-of-time samples (2016–2017) appear at vintage level, so no default rate by predictor is seen on them before the scorecard bins are built in Phase 4.
 
 ---
 
@@ -10,8 +8,8 @@ This document records what was done and found during Phase 2. The business quest
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-11 |
 | Completed | |
 | Owner | Taofeek Salami |
 | Branch | `phase-2-business-analysis` |
@@ -20,19 +18,40 @@ This document records what was done and found during Phase 2. The business quest
 
 # Work Done
 
-<!-- One row per analysis step, so a reviewer can find the evidence behind every number. Say which tables the queries run against and which totals were checked against Phase 1. -->
+All queries run against the clean layer (`clean_loans`, `clean_performance`) built in Phase 1. Output tables from Phase 2 on carry the phase prefix (`p2_`, then `p3_`, `p4_`); the merged Phase 1 tables keep their names without one, and charts stay `chart_NN_<name>.png`.
 
 | Step | Query | Notebook | Purpose |
 |------|-------|----------|---------|
-| | | | |
+| 2.2 Portfolio overview | `sql/02_business_analysis.sql` steps 1–2 | `03_business_analysis.ipynb` | Loans, code 96 loans left out, Relief Refinance loans, original balance and medians of the main origination fields by vintage; no outcome (`p2_overview.csv`). Loans plus code 96 loans give 50,000 per vintage, and loans by sample match `sample_counts.csv` from Phase 1 |
+| 2.3 Default rates by vintage and band | `sql/02_business_analysis.sql` steps 3–4 | `03_business_analysis.ipynb` | 24-month default rate with defaults, loans, 95% Wilson interval and small-segment flag, by vintage and by band and era, and the expected-order check (`p2_default_by_vintage.csv`, `p2_default_by_band.csv`, `p2_default_by_band_vintage.csv`, `p2_expected_order.csv`) | |
 
 ---
 
 # Findings
 
-<!-- One subsection per business question from PROJECT_INFO.md. Each finding gives the figure with its numerator and denominator, read from an output (Figures in Text). Describe, do not explain causes: "lower than", not "because". Segment, trend and unexpected observations go under the question they bear on. -->
+## 1. Default rates by vintage
 
-## [Question]
+| Vintage | Era | Defaults | Loans | Default rate | 95% interval |
+|---------|-----|---------:|------:|-------------:|-------------:|
+| 2006 | crisis | 901 | 49,772 | 1.81% | 1.70–1.93% |
+| 2007 | crisis | 2,212 | 49,484 | 4.47% | 4.29–4.66% |
+| 2008 | crisis | 1,757 | 49,620 | 3.54% | 3.38–3.71% |
+| 2016 | modelling vintages | 248 | 49,937 | 0.50% | 0.44–0.56% |
+| 2017 | modelling vintages | 316 | 49,895 | 0.63% | 0.57–0.71% |
+| 2018 | post-crisis, descriptive | 295 | 49,883 | 0.59% | 0.53–0.66% |
+| 2019 | post-crisis, descriptive | 264 | 49,877 | 0.53% | 0.47–0.60% |
+
+The 2007 vintage has the highest 24-month default rate, 4.47% (2,212 of 49,484 loans). The four later vintages lie between 0.50% and 0.63%, and every crisis interval lies above every later one. Vintage figures cover the whole analysis population, including Relief Refinance and pandemic-window loans, so the 2016 count (248) is 35 higher than the 213 defaults among the 2016 development loans. Source: `p2_default_by_vintage.csv`.
+
+## 2. Default rates by band
+
+Source: `p2_default_by_band.csv` (by era) and `p2_expected_order.csv`. Flagged segments are shown in the outputs but not compared.
+
+- **Credit score:** the default rate falls at every step in both eras. Crisis: 12.77% below 620 (633 of 4,957) to 0.57% at 780 and above (201 of 35,026). Post-crisis: 2.09% at 620–659 (83 of 3,977) to 0.18% at 780 and above (54 of 29,810); the band below 620 is flagged (5 defaults in 120 loans).
+- **LTV and CLTV:** the default rate rises from the lowest to the highest band in both eras. Crisis LTV: 1.24% up to 60 (463 of 37,292) to 9.96% above 95 (288 of 2,893). Post-crisis LTV: 0.45% up to 60 (80 of 17,828) to 1.12% above 95 (53 of 4,726). In the post-crisis vintages the rate at 71–80 is lower than at 61–70, for LTV (0.45% against 0.48%) and CLTV (0.43% against 0.49%); neither band is flagged and the intervals overlap, so the data does not separate these two bands. The pair is recorded, not smoothed.
+- **DTI:** the default rate rises at every step in both eras. Crisis: 1.26% up to 20 (197 of 15,575) to 5.54% above 50 (1,075 of 19,387). Post-crisis: 0.39% at 21–30 (85 of 21,725) to 0.78% at 44–50 (183 of 23,521); the band up to 20 is flagged (28 defaults). No 2018–2019 loan has a DTI above 50.
+- **Other fields (no expected order):** loans with mortgage insurance default at a higher rate than loans without, 6.88% against 2.55% in the crisis vintages and 0.77% against 0.46% post-crisis, an association only. Channel code T holds 65,235 crisis loans and none in 2018–2019.
+- **Expected-order check:** all 20 neighbouring pairs in the crisis vintages and 17 of 19 post-crisis are in the expected order; the two exceptions are the LTV and CLTV pairs above. "Not available" bands are left out of the check.
 
 ---
 
@@ -56,17 +75,18 @@ This document records what was done and found during Phase 2. The business quest
 
 # Questions for Phase 3
 
-<!-- Questions the descriptive results cannot answer, which Phase 3 chooses methods for. -->
-
--
+- Step 3.2: fix a minimum number of defaults per weight-of-evidence bin before any binning.
+- Step 3.2: whether weight-of-evidence binning on the development sample merges LTV and CLTV 61–70 with 71–80 if the same flatness appears there.
+- Step 3.2: no 2018–2019 loan has a DTI above 50; check the dataset documentation before DTI is scored and monitored against those vintages.
+- Step 3.4: set the loss-severity cap rule on principle, before Phase 4 computes expected loss. Phase 2 reports loss severity uncapped.
 
 ---
 
 # Limitations
 
-<!-- Limits on how the Phase 2 results can be read: data coverage, quality issues carried from Phase 1, measurement, and anything the descriptive comparisons do not account for. -->
-
--
+- Vintage default rates include Relief Refinance and pandemic-window loans, so they are not the development or out-of-time default rates.
+- Band tables pool three crisis vintages and two post-crisis vintages; the per-vintage tables are in `p2_default_by_band_vintage.csv`.
+- Rates are compared descriptively; no difference here is tested.
 
 ---
 
@@ -81,13 +101,23 @@ This document records what was done and found during Phase 2. The business quest
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
+### Band tables by era, without 2016–2017
 
-### [Method, rule or definition]
+- **Decision:** default rates by band are computed for the crisis vintages (2006–2008) and the post-crisis descriptive vintages (2018–2019), each pooled; 2016 and 2017 appear at vintage level only. Per-vintage band tables are saved for reference.
+- **Alternatives considered:** band tables for every vintage, including 2016–2017, would show default rates by predictor on the development and out-of-time samples before the scorecard bins are built; one table per vintage would put more segments under the minimum size.
+- **How to read the result:** the band tables describe how risk ordered in two other periods; they do not set the scorecard bins.
 
-- **Decision:** what was used, with its settings
-- **Alternatives considered:** and why they were not used
-- **How to read the result:** what the output means for the business question, and its limits
+### 95% Wilson interval
+
+- **Decision:** every default rate is reported with its defaults, loans and a 95% Wilson score interval ($z = 1.96$); segments under the minimum size are flagged (Analysis Rules → Minimum segment size).
+- **Alternatives considered:** the normal-approximation (Wald) interval has zero width when a segment has no defaults, so 0 of 300 would read as certain; the exact Clopper–Pearson interval is wider than needed at these sample sizes.
+- **How to read the result:** the interval shows how precisely a rate is measured. Where two bands' intervals overlap, the table is not read as showing a difference between them; this is not a significance test.
+
+### Expected-order check
+
+- **Decision:** each pair of neighbouring bands is compared with the direction fixed in Analysis Rules → Descriptive bands, leaving out "Not available", and each pair records whether either band is flagged and whether the intervals overlap.
+- **Alternatives considered:** a single rank correlation across bands would not show which pair breaks the order; merging bands that break it would change a rule set before the data was read.
+- **How to read the result:** a pair out of order with overlapping intervals is not evidence against the expected order; a pair out of order with separate intervals would need an explanation from the data.
 
 ---
 
@@ -97,7 +127,8 @@ This document records what was done and found during Phase 2. The business quest
 
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
-| | | |
+| `sql/02_business_analysis.sql`, `03_business_analysis.ipynb` | Claude drafted the queries and notebook cells | Interval macros checked against known values (0 of 300 gives an upper bound of 1.26%); notebook run from a fresh kernel; loans per vintage reconciled to Phase 1 |
+| Findings, questions, limitations and Methods Explained | Claude drafted the text from the saved outputs | Each figure checked against the saved outputs; `check_figures.py` at phase close |
 
 ---
 
