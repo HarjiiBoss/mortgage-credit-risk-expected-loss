@@ -1,0 +1,15 @@
+source_file,file_type,lines_read,rows_loaded
+sample_2006/sample_orig_2006.txt,orig,50000,50000
+sample_2006/sample_perf_2006.txt,perf,3206738,3206738
+sample_2007/sample_orig_2007.txt,orig,50000,50000
+sample_2007/sample_perf_2007.txt,perf,3015985,3015985
+sample_2008/sample_orig_2008.txt,orig,50000,50000
+sample_2008/sample_perf_2008.txt,perf,2459814,2459814
+sample_2016/sample_orig_2016.txt,orig,50000,50000
+sample_2016/sample_perf_2016.txt,perf,3421458,3421458
+sample_2017/sample_orig_2017.txt,orig,50000,50000
+sample_2017/sample_perf_2017.txt,perf,2837053,2837053
+sample_2018/sample_orig_2018.txt,orig,50000,50000
+sample_2018/sample_perf_2018.txt,perf,2089132,2089132
+sample_2019/sample_orig_2019.txt,orig,50000,50000
+sample_2019/sample_perf_2019.txt,perf,1977122,1977122
