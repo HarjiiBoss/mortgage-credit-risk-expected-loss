@@ -23,15 +23,13 @@
 
 # Business Context
 
-<!-- The business environment: the organisation or product, the current situation and why this analysis is needed. State where any description comes from if it cannot be verified. -->
+The analysis takes the view of a mortgage lender's credit-risk team setting origination policy for conforming, fully amortising fixed-rate loans in the United States. The stakeholders below are roles, not a real organisation. The data is a public random sample of loans that Freddie Mac acquired from lenders: 50,000 loans per origination year for 2006–2008 and 2016–2019, with their monthly performance and, for loans that ended in a credit event, the realised loss (user guide, July 2026). The two groups of years give one portfolio originated before the 2007–2009 financial crisis and one originated after it.
 
 ---
 
 # Business Problem
 
-To be defined in Phase 0
-
-<!-- Describe what needs to be solved, not the analysis that will be performed. -->
+A lender has to decide, when a loan is originated, whether to approve it, decline it or refer it for manual review, using only what is known at that point. Approving loans that later default produces credit losses; declining or referring too many turns away good lending and loads the review team. The lender needs a consistent, evidence-based way to rank applications by expected loss and a cut-off that states the trade-off.
 
 ---
 
@@ -47,19 +45,13 @@ A probability-of-default score built on origination fields is combined with loss
 
 # Supporting Analytical Questions
 
-<!-- The questions that must be answered to support the primary business question. -->
-
--
-
----
-
-# Hypotheses
-
-<!-- For experiments and statistical tests. State whether tests are one-sided or two-sided. Delete this section if no formal tests are planned. -->
-
-| Metric | Type | Null Hypothesis (H₀) | Alternative Hypothesis (H₁) |
-|--------|------|----------------------|-----------------------------|
-| | Primary | | |
+1. How do 24-month default rates and vintage default curves differ across origination years, before and after the financial crisis? (Phase 2)
+2. How do default rates vary across origination bands (credit score, LTV, CLTV, DTI, loan amount, categorical fields), and do they follow the expected order? (Phase 2)
+3. How do loans move between arrears buckets from month to month, and how often do they cure? (Phase 2)
+4. What share of the balance is lost on resolved defaults, and how many defaults are unresolved? (Phase 2)
+5. How well does a scorecard built on origination fields rank and predict default on a random hold-out and on the out-of-time sample? (Phase 4)
+6. What expected loss rate does each risk band carry, and what decline, refer and accept shares and accepted default rate would each cut-off option give? (Phase 4)
+7. How far do the out-of-time, 2018–2019 and crisis-era populations differ from the development sample? (Phase 4)
 
 ---
 
@@ -90,7 +82,11 @@ Set before any outcome data was examined.
 
 | Stakeholder | Role | Decision Supported | Needs from the Result |
 |-------------|------|--------------------|-----------------------|
-| | | | |
+| Credit policy committee | Owns origination policy | Where to set the cut-off and the refer band | Expected loss rate by risk band; decline, refer and accept shares; default rate among accepted loans |
+| Head of credit risk | Accountable for portfolio losses | Whether the score is fit for use | Discrimination, calibration and out-of-time results; population shift; limitations |
+| Pricing team | Sets loan pricing | None directly; uses expected loss as an input | Expected loss rate by risk band, stated as a 24-month figure, not a price |
+| Underwriting operations | Reviews referred applications | How much review capacity the refer band needs | Share of applications referred |
+| Model validation | Independent review of the score | Whether the model can be approved | Development and validation samples, methods, assumptions, reproducible code |
 
 ---
 
