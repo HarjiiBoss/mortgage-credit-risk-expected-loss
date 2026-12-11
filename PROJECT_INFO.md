@@ -92,13 +92,23 @@ Set before any outcome data was examined.
 
 # Business Objectives
 
--
+- Describe how default and loss developed for each origination year, before and after the financial crisis: vintage curves, roll rates, and loss given default on resolved defaults.
+- Build an origination scorecard (weight of evidence, information value, logistic regression, points) on 2016 loans and validate it on a random hold-out and on 2017 loans.
+- Check calibration before any score is treated as a probability of default, and measure how far other populations differ from the development sample.
+- Estimate the expected loss rate of each risk band from real balances and realised losses.
+- Set out decline, refer and accept options at candidate cut-offs, with their trade-offs, for the credit policy committee.
 
 ---
 
 # Success Criteria
 
--
+- Every default rate is published with its numerator, denominator, unit and time window, and a 95% Wilson interval; segments under the minimum size are flagged as the Analysis Rules say.
+- Every analysis follows the Analysis Rules as committed before any outcome data was computed; any later change is recorded in Revision History and reported with the findings.
+- The structural checks behind A-001 to A-004 are completed, and the raw and clean layers reconcile (rows, loans, loan-months, balances), before Phase 2 starts.
+- Bins, cut-offs and risk bands are designed on training data only; the score is reported on the random hold-out and the out-of-time sample against the thresholds set in Phase 3, whether it passes or fails, and the minimum-defaults fallback is applied as written.
+- The calibration guardrail is applied as written, and expected loss is computed only from real balances and realised losses.
+- No loan-level rows, or scores from which loan-level data could be recreated, are published; published outputs are aggregated.
+- Every notebook runs from a fresh kernel, every figure in the write-up is found in the outputs, and no finding uses causal language; risk tiers built by looking at who defaulted are described as past default, and predictions are claimed only from held-out results.
 
 ---
 
@@ -129,19 +139,16 @@ Set before any outcome data was examined.
 
 # Expected Deliverables
 
-<!-- Keep the items that apply. -->
-
-- [ ] README
-- [ ] Executive Summary
-- [ ] Technical Report
-- [ ] SQL Scripts
-- [ ] Python Notebooks
-- [ ] Dashboard
-- [ ] Presentation
-- [ ] Data Dictionary
-- [ ] Cleaning Log
-- [ ] Assumption Register
-- [ ] Project Glossary
+- [x] README
+- [x] Executive Summary
+- [x] SQL Scripts
+- [x] Python Notebooks
+- [x] Dashboard
+- [x] Presentation
+- [x] Data Dictionary
+- [x] Cleaning Log
+- [x] Assumption Register
+- [x] Project Glossary
 
 ---
 
