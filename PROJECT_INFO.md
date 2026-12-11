@@ -166,13 +166,11 @@ Set before any outcome data was examined.
 
 # Planned Analytical Approach
 
-<!-- One bullet per phase: what will be done and why. -->
-
-- **Phase 1:**
-- **Phase 2:**
-- **Phase 3:**
-- **Phase 4:**
-- **Phase 5:**
+- **Phase 1:** Load the 14 files into DuckDB as text, check checksums, field counts and date parsing, run the structural checks behind A-001 to A-004, treat coded and missing values, and build loan-level and loan-month clean tables that reconcile to the raw layer.
+- **Phase 2:** Describe the portfolio: 24-month default rates by vintage and band with intervals, vintage default curves, roll rates, the forbearance rule's effect, and losses on resolved defaults.
+- **Phase 3:** Choose the scorecard, validation, LGD and expected loss methods and the cut-off criterion before any model is fitted, and record the alternatives not used.
+- **Phase 4:** Split first; build the scorecard on 2016 training loans; validate on the random hold-out and 2017 loans (discrimination, calibration, PSI); estimate LGD, EAD and expected loss by risk band; set out cut-off options; run sensitivity checks.
+- **Phase 5:** Write the executive summary first, then the README, Tableau dashboard, project page and presentation notes from it, with aggregated results only.
 
 ---
 
@@ -379,15 +377,23 @@ Set before any outcome data was examined.
 
 | Risk | Potential Impact | Mitigation |
 |------|------------------|------------|
-| | | |
+| Few defaults in the 2016 development sample | An unstable score with wide intervals | Minimum-defaults fallback (Analysis Rules); every result reported with its interval |
+| 2020–21 forbearance in the 2018–2019 vintages | Relief-programme arrears read as credit risk | Forbearance and disaster months rule; reclassified loans counted in Phase 2; development and out-of-time samples complete before March 2020 |
+| LGD measured mostly on crisis-era resolutions | Loss severity that does not fit post-crisis loans | LGD reported by vintage; A-005; limitation stated with expected loss |
+| Performance data ending before every 2019 window is complete | A smaller latest vintage | Checked in Phase 1 (A-002); incomplete windows counted and handled |
+| Fields recorded after origination used as predictors | An optimistic score that could not be used at origination | Predictors limited to origination fields (Analysis Rules); leakage list in Phase 1 |
+| Bins or cut-offs designed with sight of test data | Optimistic validation results | Split before any design; bins and cut-offs built on training data only |
+| Publishing data the terms do not allow | A breach of the dataset terms | Aggregated outputs only; no loan-level rows or scores in outputs/, the workbook or any page; checked before publication |
 
 ---
 
 # Constraints
 
-<!-- Data, time, tool and resource limits, for example platform quotas or missing variables. -->
-
--
+- Dataset terms: personal or internal use; code and aggregated results may be published, but no loan-level data or anything it can be recreated from.
+- Coverage: a random sample of 50,000 loans per origination year for 2006–2008 and 2016–2019 only; no 2009–2015 loans.
+- No borrower identifier, no declined applications, no macroeconomic series, and no funding or operating costs.
+- Freddie Mac's Standard Dataset only: fully amortising fixed-rate loans, full documentation, no government programmes.
+- Dashboard on Tableau Public, which is public by design, so its data source must be aggregated.
 
 ---
 
@@ -395,7 +401,11 @@ Set before any outcome data was examined.
 
 | Assumption | Reason | Validation Planned |
 |------------|--------|--------------------|
-| | | |
+| Delinquency status keeps rising during forbearance (A-001) | Status is counted from the last paid instalment; the guide does not say how forbearance months are reported | Phase 1: status in months flagged F |
+| Performance data reaches every 2019 window (A-002) | The guide text read does not state the last reporting period | Phase 1: last reporting period against each loan's window end |
+| No default in months before acquisition (A-003) | Performance records start at acquisition | Phase 1: loans whose first record is later than First Payment Date |
+| Few modifications before 90+ days (A-004) | A modification is not a default under the Default rule | Phase 1: modified loans with no earlier 90+ month |
+| Resolved defaults represent unresolved ones (A-005) | LGD can only be measured on resolved defaults | Phase 2: unresolved defaults counted by vintage |
 
 This table is the Phase 0 snapshot. Validation results are tracked in [docs/assumption_register.md](docs/assumption_register.md).
 
@@ -403,9 +413,10 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 # Dependencies
 
-<!-- Anything required before analysis can begin: access, accounts, credentials, data. Tick each when it is in place. -->
-
-- [ ]
+- [x] Freddie Mac sample files downloaded, with SOURCE.txt and SHA256SUMS.txt (checksums verified by new_project.py on 10 December 2026)
+- [x] Private GitHub repository created
+- [x] Python environment with DuckDB installed from requirements.txt
+- [x] Tableau Public account
 
 ---
 
