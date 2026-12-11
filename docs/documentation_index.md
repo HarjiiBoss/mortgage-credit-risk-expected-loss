@@ -6,15 +6,15 @@
 |----------|---------|--------|--------------|
 | PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-11 |
 | README.md | Project overview and public documentation | ◐ In Progress | 2026-12-11 |
-| data_dictionary.md | Variable definitions and metadata | ◐ In Progress | 2026-12-11 |
+| data_dictionary.md | Variable definitions and metadata | ☑ Complete | 2026-12-11 |
 | project_glossary.md | Business and technical terminology | ◐ In Progress | 2026-12-11 |
 | assumption_register.md | Analytical assumptions | ◐ In Progress | 2026-12-11 |
-| cleaning_log.md | Data cleaning decisions | ◐ In Progress | 2026-12-11 |
+| cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-12-11 |
 | security_notes.md | Security and data handling | ◐ In Progress | 2026-12-11 |
 | tableau_blueprint.md | Dashboard planning | ☐ Not Started | |
 | house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☐ Not Started | |
 | phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-11 |
-| phase_01_data_preparation.md | Phase 1 documentation | ◐ In Progress | 2026-12-11 |
+| phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-11 |
 | phase_02_business_analysis.md | Phase 2 documentation | ☐ Not Started | |
 | phase_03_method_selection.md | Phase 3 documentation | ☐ Not Started | |
 | phase_04_advanced_analysis.md | Phase 4 documentation | ☐ Not Started | |
@@ -81,10 +81,10 @@ Phase 5
 
 ## Phase 1
 
-- [ ] Data Dictionary created
-- [ ] Cleaning Log maintained
-- [ ] Project Glossary started
-- [ ] Phase 1 documentation completed
+- [x] Data Dictionary created
+- [x] Cleaning Log maintained
+- [x] Project Glossary started
+- [x] Phase 1 documentation completed
 
 ---
 

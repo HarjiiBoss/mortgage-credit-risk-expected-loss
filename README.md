@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 0 complete. Phase 1 (data loading and cleaning) is next; findings will be added when the project is complete.
+> **Status:** Phase 1 complete. Phase 2 (business analysis) is next; findings will be added when the project is complete.
 
 ---
 
@@ -45,7 +45,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 # Progress
 
 - [x] Phase 0 — Scoping & Project Setup
-- [ ] Phase 1 — Data Loading, Cleaning & Exploration
+- [x] Phase 1 — Data Loading, Cleaning & Exploration
 - [ ] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection
 - [ ] Phase 4 — Advanced Analytics & Modelling
@@ -65,7 +65,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
    ```
 2. Register with Freddie Mac and download the sample files for 2006, 2007, 2008, 2016, 2017, 2018 and 2019 from the [Single-Family Loan-Level Dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) page. Unzip each `sample_YYYY.zip` into `data/raw/sample_YYYY/`, then check the files against the committed checksums: `cd data/raw && shasum -a 256 -c SHA256SUMS.txt`.
 3. Create the processed-data folder if it is missing (empty folders are not committed): `mkdir -p data/processed`.
-4. Open the notebooks from the same environment: `jupyter lab`, then run each notebook in order.
+4. Start Jupyter from the same environment (`jupyter lab`) and run, each with Kernel → Restart Kernel and Run All Cells: `notebooks/01_data_loading.ipynb` (checksums and the raw layer in `data/processed/freddie_sflld.duckdb`), then `notebooks/02_cleaning_eda.ipynb` (checks and the clean layer). Both run the SQL in `sql/01_data_preparation.sql` step by step.
 
 ---
 
@@ -98,6 +98,7 @@ mortgage-credit-risk-expected-loss/
 |----------|---------|
 | [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, analysis rules, metrics, scope, risks |
 | [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: setup, decisions, issues and exit checklist |
+| [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: loading, structural checks, cleaning, reconciliation and exploration |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
 | [docs/project_glossary.md](docs/project_glossary.md) | Terms used in the project |

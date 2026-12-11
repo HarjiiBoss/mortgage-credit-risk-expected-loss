@@ -10,9 +10,9 @@ Load the 14 sample files without changing them, check that they are the document
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-12-11 |
-| Completed | |
+| Completed | 2026-12-11 |
 | Owner | Taofeek Salami |
 | Last Updated | 2026-12-11 |
 
@@ -175,12 +175,10 @@ Dates checked against an ordered key (invoice or ID numbers): not applicable; lo
 
 # Supporting Documentation Updated
 
-Confirm supporting documentation has been maintained throughout this phase.
-
-- [ ] Data Dictionary
-- [ ] Cleaning Log
-- [ ] Assumption Register
-- [ ] Project Glossary
+- [x] Data Dictionary
+- [x] Cleaning Log
+- [x] Assumption Register
+- [x] Project Glossary
 
 ---
 
@@ -267,6 +265,12 @@ None added from the data. The expected order of default rates across bands was f
 - **Alternatives considered:** checking these alongside the first default rates would let the rates influence how the anomalies are handled.
 - **How to read the result:** the counts show how much each rule affects; the rule changes were made without sight of any outcome.
 
+### Clean layer and outcome build
+
+- **Decision:** every Analysis Rule is applied once, in `sql/01_data_preparation.sql` steps 13–15; exclusions are flags, not deletions; every conversion uses `CAST`, so a value that does not convert stops the build. Where a default month's balance is reported as 0, EAD is the previous month's balance (revision 1.2).
+- **Alternatives considered:** deleting excluded loans would hide them from the reconciliation; `TRY_CAST` would turn bad values into blanks; leaving the 129 zero-balance defaults without an EAD would drop them from loss measures.
+- **How to read the result:** every count in later phases traces back to the raw files through `outputs/clean_reconciliation.csv`; `outputs/default_construction.csv` shows each default meets the rule inside its window.
+
 ---
 
 # AI Assistance
@@ -275,64 +279,63 @@ None added from the data. The expected order of default rates across bands was f
 |------|----------------------|--------------------|
 | Loading and structural-check SQL and notebooks | Wrote `sql/01_data_preparation.sql` steps 1–8 and the two notebooks, and tested the SQL on made-up rows | The author ran both notebooks from a restarted kernel; every check passed or was counted, `check_notebooks.py` reported no problems, and the column order was checked against the July 2026 file layout |
 | Reading the results | Read the saved notebook outputs and proposed the rule clarifications and assumption statuses | The author chose each option; the figures quoted here come from the files in `outputs/` |
+| Profile, clean layer, data dictionary and personal-data check | Wrote SQL steps 9–19, the notebook sections and the data dictionary, and drafted the cleaning log and this document's sections | Each SQL step was tested on made-up rows before the author ran it (a bug in `resolved` was found and fixed that way); the author ran every notebook from a restarted kernel and chose each treatment; `check_phase.py 1` re-ran both notebooks from a fresh kernel |
 
 ---
 
 # Exit Checklist
 
-Proceed to **Phase 2 — Business Analysis** only when:
-
 ## Data Understanding
 
-- [ ] Dataset fully profiled
-- [ ] Variables understood
-- [ ] Major business entities identified
+- [x] Dataset fully profiled: every origination field by vintage (`outputs/profile_numeric.csv`, `outputs/profile_categorical.csv`, `outputs/profile_text.csv`) and the development sample (`outputs/dev_profile_*.csv`)
+- [x] Variables understood: Variable Summary and `docs/data_dictionary.md`
+- [x] Major business entities identified: loan (origination) and loan-month (performance); keys checked (`outputs/key_checks.csv`)
 
 ---
 
 ## Data Quality
 
-- [ ] Missing values assessed
-- [ ] Duplicate records assessed
-- [ ] Invalid values investigated
-- [ ] Outliers reviewed
-- [ ] Timestamp integrity verified
-- [ ] Date format or locale set explicitly at import, and the date range matches the documented period
+- [x] Missing values assessed: Missing Values; "Not Available" codes by field and vintage
+- [x] Duplicate records assessed: 0 repeated keys (`outputs/key_checks.csv`)
+- [x] Invalid values investigated: every status a documented code; no XX month in any window
+- [x] Outliers reviewed: no value outside the documented ranges; LGD outside 0–1 counted and kept
+- [x] Timestamp integrity verified: 0 date parse failures; First Payment Date resets, termination dating and months before the First Payment Date recorded
+- [x] Date format or locale set explicitly at import, and the date range matches the documented period: YYYYMM parsed with `%Y%m`; reporting months end in 2026-06 in every file
 
 ---
 
 ## Cleaning
 
-- [ ] Cleaning decisions documented
-- [ ] Raw data preserved
-- [ ] Processed dataset created
-- [ ] Raw-to-clean reconciliation recorded, with every difference explained
-- [ ] Checksum recorded and checked by the loading notebook
+- [x] Cleaning decisions documented: `docs/cleaning_log.md`
+- [x] Raw data preserved: raw files linked and checksummed; raw layer kept as text
+- [x] Processed dataset created: `clean_loans`, `clean_performance`
+- [x] Raw-to-clean reconciliation recorded, with every difference explained: Raw-to-Clean Reconciliation; `outputs/clean_reconciliation.csv`
+- [x] Checksum recorded and checked by the loading notebook: `notebooks/01_data_loading.ipynb`
 
 ---
 
 ## Documentation
 
-- [ ] Data Dictionary updated
-- [ ] Cleaning Log complete
-- [ ] Assumption Register updated
-- [ ] Phase documentation complete
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
-- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
-- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel)
+- [x] Data Dictionary updated
+- [x] Cleaning Log complete
+- [x] Assumption Register updated: A-001 to A-004 tested; A-005 in Phase 2
+- [x] Phase documentation complete
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] README updated: Progress, Reproducibility steps and Documentation table
+- [x] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
+- [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
+- [x] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel): 11 December 2026, all checks PASS
 
 ## Credit Risk module
 
-- [ ] Treat sentinel values (96 and 98 in late-payment counts, 9999 for a missing score) as codes: flag them and keep them out of averages.
-- [ ] Keep a large block of missing values (missing income, say) as its own category instead of imputing it, and report its default rate.
-- [ ] Flag impossible values (age 0, utilisation above any plausible limit) and record each decision in the cleaning log.
+- [x] Treat sentinel values (96 and 98 in late-payment counts, 9999 for a missing score) as codes: flag them and keep them out of averages. The user guide's 9999, 999, 99 and 9 codes become empty values with `_na` flags in `clean_loans`; profiles and correlations exclude them
+- [x] Keep a large block of missing values (missing income, say) as its own category instead of imputing it, and report its default rate. "Not available" bands built in `clean_loans` (DTI: 1,026 to 1,124 loans per vintage in 2006–2008); their default rates are reported in Phase 2 (step 2.3), so no default rate is read in Phase 1
+- [x] Flag impossible values (age 0, utilisation above any plausible limit) and record each decision in the cleaning log. Checked: no value outside documented ranges, no non-numeric value, no CLTV below LTV (Cleaning Log, 2026-12-11)
 
 ---
 
 # Phase Outcome
 
-Summarize the overall condition of the dataset, the major findings from exploratory work, and confirm readiness to proceed to **Phase 2 — Business Analysis**.
+The 14 files match their checksums and documented shape, every date parses, and every key is unique. Structural checks before any outcome tested A-001 to A-004 and led to two clarifications (revision 1.1); the clean layer holds every loan with its outcome built from the Analysis Rules, and a third clarification on EAD (revision 1.2) was made before any default rate was computed. The minimum-defaults fallback applied: development is 2016 and 2017 Q1–Q2, out-of-time 2017 Q3–Q4. No impossible values were found; "Not Available" codes are categories, and six fields with no usable information are left out. The data is ready for Phase 2.
 
 ---

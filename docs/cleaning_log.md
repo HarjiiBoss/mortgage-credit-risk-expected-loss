@@ -134,26 +134,20 @@ If variables were excluded from the analysis, document why.
 
 # Data Quality Findings
 
-Record important observations discovered during cleaning that may represent business or operational issues rather than data errors.
-
--
-
--
-
--
+- The Zero Balance Effective Date is later than its record's reporting month for 21 to 67 loans per vintage (`outputs/structural_checks.csv`); terminations are dated by the reporting month (revision 1.1).
+- The Due Date of Last Paid Installment is filled on 5,632 to 38,472 loan-months per vintage and falls after the reporting month on 130 to 1,459 of them; no rule uses it.
+- 129 default months report a balance of 0 after a positive balance the month before; EAD uses the previous month (revision 1.2).
 
 ---
 
 # Validation
 
-Confirm that cleaning did not introduce unintended changes.
-
-- [ ] Row counts reconciled
-- [ ] Record counts verified
-- [ ] Data types validated
-- [ ] Business rules rechecked
-- [ ] Summary statistics compared before and after cleaning
-- [ ] Cleaning decisions reflected in the Data Dictionary
+- [x] Row counts reconciled: loans and loan-months (`outputs/clean_reconciliation.csv`)
+- [x] Record counts verified: keys unique, every loan in both files (`outputs/key_checks.csv`)
+- [x] Data types validated: every conversion by `CAST`; the build completed with no failure
+- [x] Business rules rechecked: no default month outside its window; 0 defaults without an EAD (`outputs/default_construction.csv`, `outputs/ead_check.csv`)
+- [x] Summary statistics compared before and after cleaning: original balance totals equal to the cent (`outputs/clean_reconciliation.csv`)
+- [x] Cleaning decisions reflected in the Data Dictionary
 
 ---
 
