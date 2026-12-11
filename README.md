@@ -1,33 +1,31 @@
 # Mortgage Credit Risk & Expected Loss
 
-<!-- One sentence: what the project analyses and what decision it supports. -->
+An origination credit-risk analysis of US mortgages: which loans, judged on what is known when they are made, carry enough expected loss to decline or refer at a cut-off.
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 0 in progress. Findings will be added when the project is complete.
-
-<!-- Add an Executive Summary section (key findings, business impact, recommendations) in Phase 5, once the analysis is finished. Until then the status line above is enough. -->
+> **Status:** Phase 0 complete. Phase 1 (data loading and cleaning) is next; findings will be added when the project is complete.
 
 ---
 
 # Business Problem
 
-To be defined in Phase 0
+A lender has to decide, when a loan is originated, whether to approve it, decline it or refer it for manual review, using only what is known at that point. It needs a consistent way to rank applications by expected loss and a cut-off that states the trade-off between losses avoided and lending turned away.
 
 # Business Question
 
-To be defined in Phase 0
+Which loans, described only by what is known at origination, carry an expected loss high enough that a mortgage credit policy should decline them or refer them for manual review at a cut-off?
 
 ---
 
 # Approach
 
-<!-- Primary and secondary metrics, the decision rule (for experiments), validity checks and the tool stack, in a few bullet points. -->
+- **Primary metrics:** 24-month default rate; expected loss rate by risk band (expected loss as a percentage of original balance)
+- **Default:** 90+ days delinquent, REO acquisition, or a credit-loss termination within 24 months of the first payment
+- **Method:** vintage curves and roll rates; an origination scorecard built on 2016 loans and tested on a random hold-out and on 2017 loans; calibration and population stability checks; LGD and EAD from real balances and losses
+- **Stack:** Python, DuckDB (SQL), Tableau
 
-- **Primary metric:**
-- **Stack:**
-
-Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PROJECT_INFO.md](PROJECT_INFO.md)
+Full scoping (analysis rules, metric definitions, scope, risks and assumptions): [PROJECT_INFO.md](PROJECT_INFO.md)
 
 ---
 
@@ -35,18 +33,18 @@ Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PR
 
 | Item | Details |
 |------|---------|
-| Source | |
-| Contents | |
-| Licence | |
-| Size | |
+| Source | [Freddie Mac Single-Family Loan-Level Dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset), sample files |
+| Contents | 50,000 randomly sampled loans per origination year for 2006–2008 and 2016–2019: origination details and monthly performance, with realised losses for loans that ended in a credit event |
+| Licence | Freddie Mac dataset terms: personal or internal use; code and aggregated results may be published, the data may not be re-posted |
+| Size | 14 pipe-delimited text files, about 2.2 GB |
 
-<!-- State whether the data is stored in the repository. If not, point to Reproducibility for how to download it. -->
+The data is not stored in this repository. See Reproducibility for how to obtain it.
 
 ---
 
 # Progress
 
-- [ ] Phase 0 — Scoping & Project Setup
+- [x] Phase 0 — Scoping & Project Setup
 - [ ] Phase 1 — Data Loading, Cleaning & Exploration
 - [ ] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection
@@ -65,11 +63,9 @@ Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PR
    source .venv/bin/activate
    pip install -r requirements.txt
    ```
-2. Copy `.env.example` to `.env` and fill in your own values.
-3. Create the data folders if they are missing (empty folders are not committed): `mkdir -p data/raw data/processed`.
+2. Register with Freddie Mac and download the sample files for 2006, 2007, 2008, 2016, 2017, 2018 and 2019 from the [Single-Family Loan-Level Dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) page. Unzip each `sample_YYYY.zip` into `data/raw/sample_YYYY/`, then check the files against the committed checksums: `cd data/raw && shasum -a 256 -c SHA256SUMS.txt`.
+3. Create the processed-data folder if it is missing (empty folders are not committed): `mkdir -p data/processed`.
 4. Open the notebooks from the same environment: `jupyter lab`, then run each notebook in order.
-
-<!-- Add one step per action needed to rebuild the results: database setup, data download with its checksum check, then each notebook and SQL script in order. Delete step 2 if the project reads no settings from .env. -->
 
 ---
 
@@ -100,8 +96,8 @@ mortgage-credit-risk-expected-loss/
 
 | Document | Purpose |
 |----------|---------|
-| [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, metrics, decision rules, scope, risks |
-| [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: setup, issues and exit checklist |
+| [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, analysis rules, metrics, scope, risks |
+| [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: setup, decisions, issues and exit checklist |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
 | [docs/project_glossary.md](docs/project_glossary.md) | Terms used in the project |
@@ -110,16 +106,8 @@ mortgage-credit-risk-expected-loss/
 | [docs/documentation_index.md](docs/documentation_index.md) | Index of all project documents |
 | [docs/published_surfaces.md](docs/published_surfaces.md) | Every place the findings appear outside this repository |
 
-<!-- Add each phase document to this table when its phase starts. -->
-
 ---
 
 # License
 
-The code and documentation in this repository are released under the MIT License. <!-- State the dataset's own licence or terms, or say they are unknown. -->
-
----
-
-## Corrections
-
-<!-- Dated notes of any figure corrected after publication: what changed, old and new values, and why. Delete this section until there is one. -->
+The code and documentation in this repository are released under the MIT License. The Freddie Mac data is not included and is subject to Freddie Mac's dataset terms: personal or internal use, with aggregated results publishable and no re-posting of the data.

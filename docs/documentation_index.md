@@ -1,23 +1,19 @@
 # Documentation Index
 
-<!-- This document serves as the central navigation page for all project documentation. It tracks the purpose, status, and location of each document created throughout the analytics project. -->
-
----
-
 # Documentation Status
 
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
-| PROJECT_INFO.md | Project planning and scoping | ☐ Not Started | |
-| README.md | Project overview and public documentation | ☐ Not Started | |
+| PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-11 |
+| README.md | Project overview and public documentation | ◐ In Progress | 2026-12-11 |
 | data_dictionary.md | Variable definitions and metadata | ☐ Not Started | |
-| project_glossary.md | Business and technical terminology | ☐ Not Started | |
-| assumption_register.md | Analytical assumptions | ☐ Not Started | |
+| project_glossary.md | Business and technical terminology | ◐ In Progress | 2026-12-11 |
+| assumption_register.md | Analytical assumptions | ◐ In Progress | 2026-12-11 |
 | cleaning_log.md | Data cleaning decisions | ☐ Not Started | |
-| security_notes.md | Security and data handling | ☐ Not Started | |
+| security_notes.md | Security and data handling | ◐ In Progress | 2026-12-11 |
 | tableau_blueprint.md | Dashboard planning | ☐ Not Started | |
 | house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☐ Not Started | |
-| phase_00_setup.md | Phase 0 documentation | ☐ Not Started | |
+| phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-11 |
 | phase_01_data_preparation.md | Phase 1 documentation | ☐ Not Started | |
 | phase_02_business_analysis.md | Phase 2 documentation | ☐ Not Started | |
 | phase_03_method_selection.md | Phase 3 documentation | ☐ Not Started | |
@@ -77,9 +73,9 @@ Phase 5
 
 ## Phase 0
 
-- [ ] PROJECT_INFO.md completed
-- [ ] README.md drafted
-- [ ] Phase 0 documentation completed
+- [x] PROJECT_INFO.md completed
+- [x] README.md drafted
+- [x] Phase 0 documentation completed
 
 ---
 

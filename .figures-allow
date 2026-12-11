@@ -2,3 +2,4 @@
 # One figure per line, written as it appears in the text, then '#' and how it was derived. Example:
 #   <figure as written>   # <the calculation, from which saved output>
 # List a figure only after checking the calculation. A typed or drifted figure is fixed, not listed.
+2.2   # sum of the 14 files listed in data/raw/SHA256SUMS.txt: 2,217,262,075 bytes = 2.22 GB (decimal), checked 11 December 2026
