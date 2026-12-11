@@ -190,8 +190,6 @@ Set before any outcome data was examined.
 | EAD (supporting) | Balance owed in the first default month | Definition: Analysis Rules (EAD) |
 | Late-payment rate, ever 60+ days (supporting) | Share of loans 60 or more days late at least once in the window | Kept separate from the default rate (Credit Risk module) |
 
-<!-- For each metric, add a block answering the ten questions of the Business Metric Design Framework (Playbook Principle 6). Phase 2 checks the unit, denominator and time window. -->
-
 ## 24-month default rate (primary)
 
 | Question | Answer |
@@ -296,6 +294,51 @@ Set before any outcome data was examined.
 | What assumptions exist? | As for AUC and Gini |
 | What are the limitations? | Describes one point of the distribution, which need not be the cut-off; reported with AUC, not instead of it |
 | How will decisions change? | Supports the judgement on whether the score is fit to set a cut-off, with the threshold set in Phase 3 |
+
+## Decline, refer and accept shares at the cut-off; default rate among accepted loans (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The share of scored loans falling in the decline, refer and accept bands at the chosen cut-off, and the 24-month default rate of the loans accepted |
+| Why does it matter? | Shows what the cut-off costs in lending turned away or sent for review, against the risk it removes |
+| How is it calculated? | Loans in each band ÷ loans scored; defaults among accepted loans ÷ accepted loans, with a 95% Wilson interval. On the random hold-out and the out-of-time sample |
+| What is one unit? | One scored loan |
+| What is the denominator? | Loans scored in the sample; accepted loans for the accepted default rate |
+| Over what time window? | Default within the 24-month outcome window |
+| In what units or currency? | Percentage of loans |
+| What assumptions exist? | Loans Freddie Mac acquired stand in for the applications a lender would score |
+| What are the limitations? | Shares are of acquired loans, not applications (no declined applications in the data); the result of a manual review for referred loans is not modelled |
+| How will decisions change? | Sets out the trade-off from which the cut-off and refer band are chosen in Phase 4 |
+
+## Calibration (guardrail)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | Whether the default rates the score predicts match the rates observed |
+| Why does it matter? | A score can rank loans well and still be wrong about the level of risk; expected loss needs the level to be right |
+| How is it calculated? | By score band: the mean predicted probability against the observed default rate with its 95% Wilson interval, on the random hold-out and the out-of-time sample. The test and the pass criterion are set in the Phase 3 validation plan |
+| What is one unit? | One score band |
+| What is the denominator? | Loans in the band |
+| Over what time window? | Default within the 24-month outcome window |
+| In what units or currency? | Percentage of loans |
+| What assumptions exist? | Depends on how the logistic regression is fitted (class weighting is decided in Phase 3) |
+| What are the limitations? | Calibration on 2016 loans may not hold for loans made in different conditions |
+| How will decisions change? | If calibration does not hold, the score is not called a probability of default, and the expected loss rate is not computed from it until it is recalibrated by the method set in Phase 3 |
+
+## PSI (guardrail)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | How far the distribution of the score, or of an origination field, has shifted between the development sample and another sample |
+| Why does it matter? | An out-of-time result means little without knowing how different the population was; it also shows how far crisis-era lending differed |
+| How is it calculated? | Sum over bands of (comparison share − development share) × ln(comparison share ÷ development share), using bands fixed on the development sample. The treatment of empty bands and the thresholds are set in Phase 3 |
+| What is one unit? | One band of the score or field |
+| What is the denominator? | Loans in each sample |
+| Over what time window? | At origination; no outcome is needed |
+| In what units or currency? | An index with no unit; commonly read against 0.1 and 0.25 |
+| What assumptions exist? | The same band edges are used in every sample |
+| What are the limitations? | Depends on the number of bands; shows that the population changed, not whether the score's performance changed |
+| How will decisions change? | Out-of-time results are read with their PSI; crisis against post-crisis vintages is reported as population shift, not as a test of the score (Scope) |
 
 ## EAD (supporting)
 
