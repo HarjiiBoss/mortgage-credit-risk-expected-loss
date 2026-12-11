@@ -8,7 +8,7 @@ Last Updated : 2026-12-11
 
 Phase        : Phase 2 - Business Analysis
 Purpose      : Describe default by vintage and by band, with numerators,
-               denominators and 95% Wilson intervals.
+               denominators and 95% Wilson intervals, and vintage curves.
 Status       : Draft
 
 Business Question
@@ -157,3 +157,43 @@ SELECT
 FROM p2_band_long
 GROUP BY vintage, field, category
 ORDER BY vintage, field, band_order;
+
+-- @step 5: vintage curves
+-- =============================================================================
+-- Cumulative default rate by month since First Payment Date (month 1 is the
+-- First Payment Date month, month 24 the end of the outcome window), one row per
+-- vintage and month. Defaulted loans are counted from their first default month;
+-- loans that end early without defaulting stay in the denominator. Month 24
+-- equals the vintage's 24-month default rate (step 3).
+-- =============================================================================
+CREATE OR REPLACE TABLE p2_vintage_curves AS
+WITH ages AS (
+    SELECT vintage, era,
+           -- months since First Payment Date, counting that month as 1; NULL if no default
+           CASE WHEN defaulted THEN date_diff('month', first_payment, default_month) + 1 END AS default_age
+    FROM p2_loans
+),
+sizes AS (
+    SELECT vintage, era, COUNT(*) AS loans FROM ages GROUP BY vintage, era
+),
+new_defaults AS (
+    SELECT vintage, default_age, COUNT(*) AS defaults
+    FROM ages WHERE default_age IS NOT NULL
+    GROUP BY vintage, default_age
+)
+SELECT
+    s.vintage, s.era, m.range AS month, s.loans,
+    COALESCE(SUM(d.defaults), 0)::BIGINT AS cumulative_defaults,   -- SUM returns a 128-bit integer
+    ROUND(100.0 * COALESCE(SUM(d.defaults), 0) / s.loans, 3) AS cumulative_default_rate_pct
+FROM sizes s
+CROSS JOIN range(1, 25) m                          -- months 1 to 24
+LEFT JOIN new_defaults d ON d.vintage = s.vintage AND d.default_age <= m.range
+GROUP BY s.vintage, s.era, m.range, s.loans
+ORDER BY s.vintage, month;
+
+-- Every default month must fall in months 1 to 24 (Phase 1 checked the window).
+CREATE OR REPLACE TABLE p2_curve_check AS
+SELECT
+    COUNT(*) FILTER (WHERE defaulted AND date_diff('month', first_payment, default_month) + 1 NOT BETWEEN 1 AND 24)
+        AS defaults_outside_months_1_24
+FROM p2_loans;

@@ -23,7 +23,8 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | Step | Query | Notebook | Purpose |
 |------|-------|----------|---------|
 | 2.2 Portfolio overview | `sql/02_business_analysis.sql` steps 1–2 | `03_business_analysis.ipynb` | Loans, code 96 loans left out, Relief Refinance loans, original balance and medians of the main origination fields by vintage; no outcome (`p2_overview.csv`). Loans plus code 96 loans give 50,000 per vintage, and loans by sample match `sample_counts.csv` from Phase 1 |
-| 2.3 Default rates by vintage and band | `sql/02_business_analysis.sql` steps 3–4 | `03_business_analysis.ipynb` | 24-month default rate with defaults, loans, 95% Wilson interval and small-segment flag, by vintage and by band and era, and the expected-order check (`p2_default_by_vintage.csv`, `p2_default_by_band.csv`, `p2_default_by_band_vintage.csv`, `p2_expected_order.csv`) | |
+| 2.3 Default rates by vintage and band | `sql/02_business_analysis.sql` steps 3–4 | `03_business_analysis.ipynb` | 24-month default rate with defaults, loans, 95% Wilson interval and small-segment flag, by vintage and by band and era, and the expected-order check (`p2_default_by_vintage.csv`, `p2_default_by_band.csv`, `p2_default_by_band_vintage.csv`, `p2_expected_order.csv`) |
+| 2.4 Vintage curves | `sql/02_business_analysis.sql` step 5 | `03_business_analysis.ipynb` | Cumulative default rate by month since First Payment Date (months 1–24) for each vintage, drawn in two panels in the notebook (`p2_vintage_curves.csv`). Checked: no default falls outside months 1–24, and month 24 equals each vintage's 24-month default count |
 
 ---
 
@@ -42,6 +43,25 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | 2019 | post-crisis, descriptive | 264 | 49,877 | 0.53% | 0.47–0.60% |
 
 The 2007 vintage has the highest 24-month default rate, 4.47% (2,212 of 49,484 loans). The four later vintages lie between 0.50% and 0.63%, and every crisis interval lies above every later one. Vintage figures cover the whole analysis population, including Relief Refinance and pandemic-window loans, so the 2016 count (248) is 35 higher than the 213 defaults among the 2016 development loans. Source: `p2_default_by_vintage.csv`.
+
+**Vintage curves.** Cumulative default rate (%) by month since First Payment Date:
+
+| Vintage | Month 6 | Month 12 | Month 18 | Month 24 |
+|---------|--------:|---------:|---------:|---------:|
+| 2006 | 0.102 | 0.460 | 0.972 | 1.810 |
+| 2007 | 0.240 | 0.992 | 2.445 | 4.470 |
+| 2008 | 0.318 | 1.163 | 2.390 | 3.541 |
+| 2016 | 0.020 | 0.106 | 0.280 | 0.497 |
+| 2017 | 0.060 | 0.230 | 0.413 | 0.633 |
+| 2018 | 0.034 | 0.196 | 0.405 | 0.591 |
+| 2019 | 0.086 | 0.196 | 0.363 | 0.529 |
+
+- Almost no defaults fall in months 1–2: one or two loans in each crisis vintage, none in the later vintages.
+- The 2008 curve lies above the 2007 curve up to month 17 (2.175% against 2.160%); from month 18 the 2007 curve is higher and ends at 4.470% against 3.541%.
+- Among the later vintages, 2019 has the highest cumulative rate from month 3 to month 8, and 2017 from month 10 to month 24 except month 17, when 2018 is higher (0.385% against 0.377%). 2016 has the lowest rate from month 5 to month 24.
+- Every 2019 loan's window includes months from March 2020 onwards; the curves describe the vintages and do not separate the effect of the period from the effect of the loans.
+
+Source: `p2_vintage_curves.csv`.
 
 ## 2. Default rates by band
 
