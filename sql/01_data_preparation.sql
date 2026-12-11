@@ -550,3 +550,286 @@ SELECT
 FROM raw_origination
 GROUP BY 1, 2
 ORDER BY 1, 2;
+
+-- @step 13: clean performance table
+-- =============================================================================
+-- One row per loan per reporting month from the First Payment Date on, with
+-- typed values. Months before the First Payment Date are outside every window
+-- and are left out (counted in the reconciliation). month_on_book is 1 in the
+-- month of the First Payment Date; in_window marks months 1 to 24.
+-- Status stays as text (RA and XX are codes); months_delinquent is its number,
+-- NULL for RA and XX. CAST, not TRY_CAST, so an unexpected value stops the step.
+-- =============================================================================
+CREATE OR REPLACE TABLE clean_performance AS
+SELECT
+    l.vintage,
+    p.loan_id,
+    ym(p.period) AS period,
+    date_diff('month', l.first_payment, ym(p.period)) + 1 AS month_on_book,
+    ym(p.period) <= l.window_end AS in_window,
+    p.delinquency_status AS status,
+    CASE WHEN p.delinquency_status NOT IN ('RA', 'XX')
+         THEN CAST(p.delinquency_status AS INTEGER) END AS months_delinquent,
+    -- Forbearance and disaster months rule (Analysis Rules); blanks are "no".
+    COALESCE(p.borrower_assistance_plan = 'F', false)
+        OR COALESCE(p.disaster_delinquency = 'Y', false) AS forbearance_or_disaster,
+    p.modification_flag,
+    p.zero_balance_code,
+    ym(p.zero_balance_date) AS zero_balance_date,
+    CAST(p.current_upb AS DOUBLE) AS current_upb,
+    CAST(p.zero_balance_removal_upb AS DOUBLE) AS zero_balance_removal_upb,
+    CAST(p.delinquent_accrued_interest AS DOUBLE) AS delinquent_accrued_interest,
+    CAST(p.net_sales_proceeds AS DOUBLE) AS net_sales_proceeds,
+    CAST(p.mi_recoveries AS DOUBLE) AS mi_recoveries,
+    CAST(p.non_mi_recoveries AS DOUBLE) AS non_mi_recoveries,
+    CAST(p.total_expenses AS DOUBLE) AS total_expenses,
+    CAST(p.actual_loss AS DOUBLE) AS actual_loss,
+    CAST(p.cumulative_mod_cost AS DOUBLE) AS cumulative_mod_cost
+FROM raw_performance p
+JOIN check_loans l USING (loan_id)
+WHERE ym(p.period) >= l.first_payment;
+
+-- @step 14: loan outcomes
+-- =============================================================================
+-- Default, EAD and loss per loan, from PROJECT_INFO.md -> Analysis Rules:
+--   (a) status 03 or more (90+ days) in a month not flagged for forbearance or
+--       disaster;
+--   (b) status RA (REO acquisition);
+--   (c) termination with Zero Balance Code 02, 03, 09 or 15, dated by the
+--       reporting month of the record that carries the code.
+-- The default month is the first window month meeting any of them. EAD is the
+-- current UPB in that month; the Zero Balance Removal UPB when that month is the
+-- termination; and the previous month's current UPB when the default month's
+-- balance is reported as 0 (Analysis Rules revision 1.2). A default is resolved when the loan's last record carries
+-- code 02, 03, 09 or 15 with Actual Loss filled, or code 01 (paid off after
+-- defaulting, loss 0); resolution is followed to the end of the data.
+-- =============================================================================
+CREATE OR REPLACE TABLE loan_outcomes AS
+WITH all_months AS (
+    -- The previous month's balance is taken before the window filter, so month 1 can use it too.
+    SELECT *,
+           LAG(current_upb) OVER w AS previous_upb,
+           LAG(period) OVER w AS previous_period
+    FROM clean_performance
+    WINDOW w AS (PARTITION BY loan_id ORDER BY period)
+), month_flags AS (
+    SELECT
+        loan_id, period, current_upb, zero_balance_removal_upb,
+        -- Only the calendar month just before counts as "the month before".
+        CASE WHEN previous_period = CAST(period - INTERVAL 1 MONTH AS DATE) THEN previous_upb END AS previous_upb,
+        COALESCE(months_delinquent >= 3 AND NOT forbearance_or_disaster, false) AS cond_a,
+        status = 'RA' AS cond_b,
+        COALESCE(zero_balance_code IN ('02', '03', '09', '15'), false) AS cond_c
+    FROM all_months
+    WHERE in_window
+), first_default AS (
+    -- One row per defaulted loan: its first default month and what met the rule then.
+    SELECT * FROM month_flags
+    WHERE cond_a OR cond_b OR cond_c
+    QUALIFY row_number() OVER (PARTITION BY loan_id ORDER BY period) = 1
+), last_record AS (
+    SELECT loan_id, period AS final_month, zero_balance_code AS final_code, actual_loss AS final_actual_loss
+    FROM clean_performance
+    QUALIFY row_number() OVER (PARTITION BY loan_id ORDER BY period DESC) = 1
+)
+SELECT
+    l.loan_id,
+    d.loan_id IS NOT NULL AS defaulted,
+    d.period AS default_month,
+    -- Which conditions were met in the default month, e.g. "a", "c" or "a+c".
+    CASE WHEN d.loan_id IS NOT NULL THEN
+        concat_ws('+', CASE WHEN d.cond_a THEN 'a' END, CASE WHEN d.cond_b THEN 'b' END,
+                       CASE WHEN d.cond_c THEN 'c' END) END AS default_condition,
+    CASE WHEN d.cond_c THEN d.zero_balance_removal_upb
+         WHEN d.current_upb = 0 THEN d.previous_upb
+         ELSE d.current_upb END AS ead,
+    r.final_month,
+    r.final_code,
+    -- COALESCE: a loan still active at the end of the data has no final code, so it is unresolved.
+    d.loan_id IS NOT NULL AND COALESCE(
+        (r.final_code IN ('02', '03', '09', '15') AND r.final_actual_loss IS NOT NULL)
+        OR r.final_code = '01', false) AS resolved,
+    CASE WHEN d.loan_id IS NULL THEN NULL
+         WHEN r.final_code = '01' THEN 0.0
+         WHEN r.final_code IN ('02', '03', '09', '15') THEN r.final_actual_loss END AS loss
+FROM check_loans l
+LEFT JOIN first_default d USING (loan_id)
+LEFT JOIN last_record r USING (loan_id);
+
+-- @step 15: clean loan table
+-- =============================================================================
+-- One row per loan: typed origination fields with "Not available" flags and
+-- named categories (docs/cleaning_log.md), the descriptive bands (Analysis Rules
+-- -> Descriptive bands), exclusion flags, the sample each loan belongs to, and
+-- its outcome. No raw row is dropped: exclusions are flags.
+-- =============================================================================
+CREATE OR REPLACE TABLE clean_loans AS
+WITH typed AS (
+    SELECT
+        l.vintage,
+        o.loan_id,
+        substr(o.loan_id, 5, 1) AS origination_quarter,   -- loan_id is PYYQnXXXXXXX
+        l.first_payment,
+        l.window_end,
+        CASE WHEN o.fico <> '9999' THEN CAST(o.fico AS INTEGER) END AS credit_score,
+        o.fico = '9999' AS credit_score_na,
+        CASE WHEN o.ltv <> '999' THEN CAST(o.ltv AS INTEGER) END AS ltv,
+        o.ltv = '999' AS ltv_na,
+        CASE WHEN o.cltv <> '999' THEN CAST(o.cltv AS INTEGER) END AS cltv,
+        o.cltv = '999' AS cltv_na,
+        CASE WHEN o.dti <> '999' THEN CAST(o.dti AS INTEGER) END AS dti,
+        o.dti = '999' AS dti_na,
+        CAST(o.mi_pct AS INTEGER) AS mi_pct,
+        CAST(o.num_units AS INTEGER) AS num_units,
+        CASE WHEN o.num_borrowers <> '99' THEN CAST(o.num_borrowers AS INTEGER) END AS num_borrowers,
+        o.num_borrowers = '99' AS num_borrowers_na,
+        CAST(o.orig_upb AS DOUBLE) AS orig_upb,
+        CAST(o.orig_rate AS DOUBLE) AS orig_rate,
+        CAST(o.orig_term AS INTEGER) AS orig_term,
+        CASE WHEN o.first_time_homebuyer = '9' THEN 'Not available' ELSE o.first_time_homebuyer END AS first_time_homebuyer,
+        o.occupancy,
+        o.channel,
+        o.property_type,
+        o.loan_purpose,
+        o.property_state,
+        CASE WHEN o.postal_code = '000' THEN 'Unknown' ELSE o.postal_code END AS postal_code,
+        COALESCE(o.msa, 'Not in an MSA or unknown') AS msa,
+        COALESCE(o.special_program, 'None or not disclosed') AS special_program,
+        o.super_conforming,
+        o.seller_name,
+        l.defect_96,
+        l.relief_refinance,
+        -- Development and out-of-time samples rule: windows reaching March 2020 are left out.
+        l.vintage IN ('2016', '2017') AND l.window_end >= DATE '2020-03-01' AS pandemic_window
+    FROM raw_origination o
+    JOIN check_loans l USING (loan_id)
+), with_outcome AS (
+    SELECT t.*, x.defaulted, x.default_month, x.default_condition, x.ead,
+           x.final_month, x.final_code, x.resolved, x.loss,
+           CASE WHEN x.resolved AND x.ead > 0 THEN x.loss / x.ead END AS lgd,
+           NOT (t.defect_96 OR t.relief_refinance OR t.pandemic_window) AS model_eligible
+    FROM typed t
+    JOIN loan_outcomes x USING (loan_id)
+), fallback AS (
+    -- Minimum-defaults fallback (Analysis Rules): fewer than 300 eligible 2016 defaults.
+    SELECT COUNT(*) FILTER (WHERE vintage = '2016' AND model_eligible AND defaulted) < 300 AS applied
+    FROM with_outcome
+)
+SELECT
+    w.*,
+    CASE
+        WHEN w.defect_96 THEN 'excluded'
+        WHEN NOT w.model_eligible OR w.vintage NOT IN ('2016', '2017') THEN 'descriptive only'
+        WHEN NOT (SELECT applied FROM fallback) THEN
+            CASE w.vintage WHEN '2016' THEN 'development' ELSE 'out-of-time' END
+        WHEN w.vintage = '2016' OR w.origination_quarter IN ('1', '2') THEN 'development'
+        ELSE 'out-of-time'
+    END AS sample,
+    CASE WHEN w.credit_score IS NULL THEN 'Not available'
+         WHEN w.credit_score < 620 THEN 'below 620'
+         WHEN w.credit_score < 660 THEN '620-659'
+         WHEN w.credit_score < 700 THEN '660-699'
+         WHEN w.credit_score < 740 THEN '700-739'
+         WHEN w.credit_score < 780 THEN '740-779'
+         ELSE '780 and above' END AS credit_score_band,
+    CASE WHEN w.ltv IS NULL THEN 'Not available'
+         WHEN w.ltv <= 60 THEN 'up to 60' WHEN w.ltv <= 70 THEN '61-70'
+         WHEN w.ltv <= 80 THEN '71-80' WHEN w.ltv <= 90 THEN '81-90'
+         WHEN w.ltv <= 95 THEN '91-95' ELSE 'above 95' END AS ltv_band,
+    CASE WHEN w.cltv IS NULL THEN 'Not available'
+         WHEN w.cltv <= 60 THEN 'up to 60' WHEN w.cltv <= 70 THEN '61-70'
+         WHEN w.cltv <= 80 THEN '71-80' WHEN w.cltv <= 90 THEN '81-90'
+         WHEN w.cltv <= 95 THEN '91-95' ELSE 'above 95' END AS cltv_band,
+    CASE WHEN w.dti IS NULL THEN 'Not available'
+         WHEN w.dti <= 20 THEN 'up to 20' WHEN w.dti <= 30 THEN '21-30'
+         WHEN w.dti <= 36 THEN '31-36' WHEN w.dti <= 43 THEN '37-43'
+         WHEN w.dti <= 50 THEN '44-50' ELSE 'above 50' END AS dti_band,
+    CASE WHEN w.orig_upb < 100000 THEN 'below 100,000'
+         WHEN w.orig_upb < 200000 THEN '100,000-199,999'
+         WHEN w.orig_upb < 300000 THEN '200,000-299,999'
+         WHEN w.orig_upb < 400000 THEN '300,000-399,999'
+         ELSE '400,000 and above' END AS loan_amount_band,
+    CASE WHEN w.num_units = 1 THEN '1' ELSE '2-4' END AS units_band,
+    CASE WHEN w.num_borrowers IS NULL THEN 'Not available'
+         WHEN w.num_borrowers = 1 THEN '1' ELSE '2 or more' END AS borrowers_band,
+    CASE WHEN w.mi_pct = 0 THEN 'none' ELSE 'any' END AS mortgage_insurance
+FROM with_outcome w;
+
+-- @step 16: clean-layer checks
+-- =============================================================================
+-- Raw-to-clean reconciliation and checks that the outcome was built as the
+-- rules say. Counts only; the default rates themselves are Phase 2.
+-- =============================================================================
+CREATE OR REPLACE TABLE clean_reconciliation AS
+SELECT r.vintage, r.raw_loans, c.clean_loans, r.raw_orig_upb, c.clean_orig_upb,
+       pr.raw_loan_months, pr.months_before_first_payment, cp.clean_loan_months
+FROM (SELECT substr(source_file, 8, 4) AS vintage, COUNT(*) AS raw_loans,
+             SUM(CAST(orig_upb AS DOUBLE)) AS raw_orig_upb
+      FROM raw_origination GROUP BY 1) r
+JOIN (SELECT vintage, COUNT(*) AS clean_loans, SUM(orig_upb) AS clean_orig_upb
+      FROM clean_loans GROUP BY 1) c USING (vintage)
+JOIN (SELECT l.vintage, COUNT(*) AS raw_loan_months,
+             COUNT(*) FILTER (WHERE ym(p.period) < l.first_payment) AS months_before_first_payment
+      FROM raw_performance p JOIN check_loans l USING (loan_id) GROUP BY 1) pr USING (vintage)
+JOIN (SELECT vintage, COUNT(*) AS clean_loan_months FROM clean_performance GROUP BY 1) cp USING (vintage)
+ORDER BY vintage;
+
+CREATE OR REPLACE TABLE default_construction AS
+SELECT
+    vintage,
+    COALESCE(default_condition, 'not defaulted') AS default_condition,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE defaulted AND (default_month < first_payment OR default_month > window_end)) AS default_month_outside_window,
+    COUNT(*) FILTER (WHERE defaulted AND (ead IS NULL OR ead <= 0)) AS ead_missing_or_zero,
+    COUNT(*) FILTER (WHERE resolved) AS resolved,
+    COUNT(*) FILTER (WHERE lgd < 0) AS lgd_below_0,
+    COUNT(*) FILTER (WHERE lgd > 1) AS lgd_above_1
+FROM clean_loans
+GROUP BY ALL
+ORDER BY vintage, default_condition;
+
+CREATE OR REPLACE TABLE sample_counts AS
+SELECT vintage, sample, COUNT(*) AS loans
+FROM clean_loans
+GROUP BY ALL
+ORDER BY vintage, sample;
+
+-- @step 17: follow-up checks on the clean layer
+-- =============================================================================
+-- (1) The minimum-defaults fallback: eligible 2016 defaults and whether the
+--     fallback applied (Analysis Rules -> Development and out-of-time samples).
+-- (2) Defaults whose EAD is blank or 0: whether the balance is blank or 0 in the
+--     default month, and whether an earlier month of the loan has a positive
+--     balance. Counts only, by vintage.
+-- =============================================================================
+CREATE OR REPLACE TABLE check_fallback AS
+SELECT
+    COUNT(*) FILTER (WHERE vintage = '2016' AND model_eligible AND defaulted) AS eligible_2016_defaults,
+    COUNT(*) FILTER (WHERE vintage = '2016' AND model_eligible AND defaulted) < 300 AS fallback_applied
+FROM clean_loans;
+
+CREATE OR REPLACE TABLE check_ead AS
+WITH no_ead AS (
+    SELECT vintage, loan_id, default_month, ead
+    FROM clean_loans
+    WHERE defaulted AND (ead IS NULL OR ead <= 0)
+), earlier AS (
+    -- The last positive balance before the default month, and the month it was reported.
+    SELECT n.loan_id,
+           arg_max(p.current_upb, p.period) FILTER (WHERE p.current_upb > 0) AS last_positive_upb,
+           max(p.period) FILTER (WHERE p.current_upb > 0) AS last_positive_month
+    FROM no_ead n
+    JOIN clean_performance p ON p.loan_id = n.loan_id AND p.period < n.default_month
+    GROUP BY n.loan_id
+)
+SELECT
+    n.vintage,
+    COUNT(*) AS defaults_without_ead,
+    COUNT(*) FILTER (WHERE n.ead IS NULL) AS balance_blank,
+    COUNT(*) FILTER (WHERE n.ead = 0) AS balance_zero,
+    COUNT(e.last_positive_upb) AS earlier_positive_balance,
+    COUNT(*) FILTER (WHERE date_diff('month', e.last_positive_month, n.default_month) = 1) AS positive_balance_previous_month
+FROM no_ead n
+LEFT JOIN earlier e USING (loan_id)
+GROUP BY n.vintage
+ORDER BY n.vintage;

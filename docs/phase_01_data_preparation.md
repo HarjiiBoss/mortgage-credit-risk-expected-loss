@@ -136,7 +136,12 @@ Summarize the major cleaning activities performed during this phase.
 
 | Activity | Reason | Related Documentation |
 |----------|--------|-----------------------|
-| | | Cleaning Log |
+| Six no-information fields left out of every analysis | One value, or "Not Available", for (almost) every loan | Cleaning Log, 2026-12-11 |
+| "Not Available" codes kept as flags and their own category | Credit Risk module | Cleaning Log, 2026-12-11 |
+| Documented blanks and codes named as categories | Keep the user guide's meaning | Cleaning Log, 2026-12-11 |
+| Clean layer built: `clean_performance`, `loan_outcomes`, `clean_loans` | Apply every Analysis Rule in one place; exclusions as flags | Cleaning Log, 2026-12-11 |
+| EAD from the previous month where the default month's balance is 0 | 129 defaults; Analysis Rules revision 1.2 | Cleaning Log, 2026-12-11 |
+| Minimum-defaults fallback applied | 213 eligible 2016 defaults, below 300 | Cleaning Log, 2026-12-11 |
 
 ---
 
@@ -146,16 +151,17 @@ Summarize the major cleaning activities performed during this phase.
 
 | Check | Raw | Clean | Difference | Explained by |
 |-------|-----|-------|------------|--------------|
-| Row count | | | | |
-| Distinct keys | | | | |
-| Category counts | | | | |
-| Numeric column totals | | | | |
-| Values that failed type conversion | | | | |
-| Date range (earliest – latest) | | | | |
+| Row count (loans) | 50,000 per vintage | 50,000 per vintage | 0 | — |
+| Row count (loan-months) | 1,977,122 to 3,421,458 per vintage | 1,931,355 to 3,377,258 per vintage | 41,460 to 45,926 per vintage | Months before the First Payment Date, left out (Cleaning Log) |
+| Distinct keys | `loan_id` unique; `loan_id` and `period` unique | Same | 0 | — |
+| Category counts | Coded values as in `outputs/profile_categorical.csv` | Same counts under the named categories | 0 | Category Standardization (Cleaning Log) |
+| Numeric column totals | Original UPB per vintage | Equal to the cent | 0 | — (`outputs/clean_reconciliation.csv`) |
+| Values that failed type conversion | — | 0 | 0 | Casts stop the build on any failure; it completed |
+| Date range (earliest – latest) | Reporting months 2006-01 to 2026-06 | From each loan's First Payment Date to 2026-06 | Months before the First Payment Date | As above |
 
-Date format or locale set at import: <!-- for example, "English (United States), m/d/yyyy" -->
+Date format or locale set at import: YYYYMM text parsed with the explicit format `%Y%m`; no locale applies.
 
-Dates checked against an ordered key (invoice or ID numbers): <!-- yes / not applicable, with the result -->
+Dates checked against an ordered key (invoice or ID numbers): not applicable; loan-months are keyed by the reporting month itself, and (`loan_id`, `period`) is unique.
 
 ---
 
@@ -238,13 +244,9 @@ These should guide later analysis and should **not** be presented as conclusions
 
 # Data Risks
 
-Identify risks that may influence interpretation or later modelling.
-
--
-
--
-
--
+- Loan-level LGD falls below 0 or above 1 for some resolved defaults (above 1 for 47, 111 and 105 loans in 2006–2008); whether to cap it is part of the Phase 3 LGD method.
+- The development sample is 2016 and 2017 Q1–Q2: 213 eligible 2016 defaults, below 300, triggered the minimum-defaults fallback.
+- Loans first reported long after their First Payment Date have unobserved early months (A-003, Partially Validated).
 
 ---
 
