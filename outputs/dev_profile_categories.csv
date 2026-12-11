@@ -1,0 +1,61 @@
+field,category,loans
+borrowers_band,1,36106
+borrowers_band,2 or more,35011
+channel,B,7241
+channel,C,21887
+channel,R,41989
+cltv_band,61-70,9112
+cltv_band,71-80,28218
+cltv_band,81-90,8854
+cltv_band,91-95,10174
+cltv_band,above 95,1294
+cltv_band,up to 60,13465
+credit_score_band,620-659,2706
+credit_score_band,660-699,8726
+credit_score_band,700-739,15839
+credit_score_band,740-779,21278
+credit_score_band,780 and above,22526
+credit_score_band,Not available,4
+credit_score_band,below 620,38
+dti_band,21-30,17256
+dti_band,31-36,14087
+dti_band,37-43,19941
+dti_band,44-50,13485
+dti_band,Not available,3
+dti_band,up to 20,6345
+first_time_homebuyer,N,57809
+first_time_homebuyer,Not available,2
+first_time_homebuyer,Y,13306
+loan_amount_band,"100,000-199,999",24219
+loan_amount_band,"200,000-299,999",19664
+loan_amount_band,"300,000-399,999",12316
+loan_amount_band,"400,000 and above",7789
+loan_amount_band,"below 100,000",7129
+loan_purpose,C,17000
+loan_purpose,N,18362
+loan_purpose,P,35755
+ltv_band,61-70,9368
+ltv_band,71-80,28544
+ltv_band,81-90,8035
+ltv_band,91-95,10000
+ltv_band,above 95,1274
+ltv_band,up to 60,13896
+mortgage_insurance,any,19251
+mortgage_insurance,none,51866
+msa_group,In an MSA,64755
+msa_group,Not in an MSA or unknown,6362
+occupancy,I,5834
+occupancy,P,62873
+occupancy,S,2410
+property_type,CO,5955
+property_type,CP,121
+property_type,MH,206
+property_type,PU,19204
+property_type,SF,45631
+special_program,F,162
+special_program,H,2446
+special_program,None or not disclosed,68509
+super_conforming,N,68040
+super_conforming,Y,3077
+units_band,1,69500
+units_band,2-4,1617

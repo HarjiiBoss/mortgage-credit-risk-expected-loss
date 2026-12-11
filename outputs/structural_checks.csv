@@ -1,0 +1,113 @@
+check_name,vintage,value,denominator,unit,share_pct
+DDLPI after the reporting month,2006,140,7587,loan-months,1.8
+DDLPI after the reporting month,2007,141,8405,loan-months,1.7
+DDLPI after the reporting month,2008,130,5632,loan-months,2.3
+DDLPI after the reporting month,2016,1269,27777,loan-months,4.6
+DDLPI after the reporting month,2017,1315,32949,loan-months,4.0
+DDLPI after the reporting month,2018,1459,38472,loan-months,3.8
+DDLPI after the reporting month,2019,1242,35979,loan-months,3.5
+DDLPI filled,2006,7587,3206738,loan-months,0.2
+DDLPI filled,2007,8405,3015985,loan-months,0.3
+DDLPI filled,2008,5632,2459814,loan-months,0.2
+DDLPI filled,2016,27777,3421458,loan-months,0.8
+DDLPI filled,2017,32949,2837053,loan-months,1.2
+DDLPI filled,2018,38472,2089132,loan-months,1.8
+DDLPI filled,2019,35979,1977122,loan-months,1.8
+Relief Refinance (descriptive only),2006,0,50000,loans,0.0
+Relief Refinance (descriptive only),2007,0,50000,loans,0.0
+Relief Refinance (descriptive only),2008,0,50000,loans,0.0
+Relief Refinance (descriptive only),2016,2525,50000,loans,5.0
+Relief Refinance (descriptive only),2017,1804,50000,loans,3.6
+Relief Refinance (descriptive only),2018,511,50000,loans,1.0
+Relief Refinance (descriptive only),2019,30,50000,loans,0.1
+Zero Balance Code 96 (excluded),2006,228,50000,loans,0.5
+Zero Balance Code 96 (excluded),2007,516,50000,loans,1.0
+Zero Balance Code 96 (excluded),2008,380,50000,loans,0.8
+Zero Balance Code 96 (excluded),2016,63,50000,loans,0.1
+Zero Balance Code 96 (excluded),2017,105,50000,loans,0.2
+Zero Balance Code 96 (excluded),2018,117,50000,loans,0.2
+Zero Balance Code 96 (excluded),2019,123,50000,loans,0.2
+Zero Balance Effective Date after its own reporting month,2006,35,48944,loans with a zero balance code,0.1
+Zero Balance Effective Date after its own reporting month,2007,28,48713,loans with a zero balance code,0.1
+Zero Balance Effective Date after its own reporting month,2008,21,48912,loans with a zero balance code,0.0
+Zero Balance Effective Date after its own reporting month,2016,43,36257,loans with a zero balance code,0.1
+Zero Balance Effective Date after its own reporting month,2017,58,37899,loans with a zero balance code,0.2
+Zero Balance Effective Date after its own reporting month,2018,48,40271,loans with a zero balance code,0.1
+Zero Balance Effective Date after its own reporting month,2019,67,36015,loans with a zero balance code,0.2
+Zero Balance Effective Date after the last reporting month,2006,4,48944,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2007,0,48713,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2008,0,48912,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2016,4,36257,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2017,4,37899,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2018,2,40271,loans with a zero balance code,0.0
+Zero Balance Effective Date after the last reporting month,2019,9,36015,loans with a zero balance code,0.0
+first record after First Payment Date (A-003),2006,4173,50000,loans,8.3
+first record after First Payment Date (A-003),2007,3806,50000,loans,7.6
+first record after First Payment Date (A-003),2008,1253,50000,loans,2.5
+first record after First Payment Date (A-003),2016,1906,50000,loans,3.8
+first record after First Payment Date (A-003),2017,1694,50000,loans,3.4
+first record after First Payment Date (A-003),2018,2538,50000,loans,5.1
+first record after First Payment Date (A-003),2019,1359,50000,loans,2.7
+"forbearance month pairs, status rose (A-001)",2006,2054,2821,month pairs,72.8
+"forbearance month pairs, status rose (A-001)",2007,3127,4619,month pairs,67.7
+"forbearance month pairs, status rose (A-001)",2008,2194,3058,month pairs,71.7
+"forbearance month pairs, status rose (A-001)",2016,13954,18805,month pairs,74.2
+"forbearance month pairs, status rose (A-001)",2017,17863,23619,month pairs,75.6
+"forbearance month pairs, status rose (A-001)",2018,17652,23454,month pairs,75.3
+"forbearance month pairs, status rose (A-001)",2019,18248,24079,month pairs,75.8
+"forbearance month pairs, status unchanged (A-001)",2006,527,2821,month pairs,18.7
+"forbearance month pairs, status unchanged (A-001)",2007,1069,4619,month pairs,23.1
+"forbearance month pairs, status unchanged (A-001)",2008,627,3058,month pairs,20.5
+"forbearance month pairs, status unchanged (A-001)",2016,3289,18805,month pairs,17.5
+"forbearance month pairs, status unchanged (A-001)",2017,3878,23619,month pairs,16.4
+"forbearance month pairs, status unchanged (A-001)",2018,3997,23454,month pairs,17.0
+"forbearance month pairs, status unchanged (A-001)",2019,3938,24079,month pairs,16.4
+modified in window with no earlier 90+ month (A-004),2006,10,90,modified loans,11.1
+modified in window with no earlier 90+ month (A-004),2007,45,305,modified loans,14.8
+modified in window with no earlier 90+ month (A-004),2008,52,295,modified loans,17.6
+modified in window with no earlier 90+ month (A-004),2016,8,92,modified loans,8.7
+modified in window with no earlier 90+ month (A-004),2017,8,123,modified loans,6.5
+modified in window with no earlier 90+ month (A-004),2018,4,55,modified loans,7.3
+modified in window with no earlier 90+ month (A-004),2019,0,53,modified loans,0.0
+month before First Payment Date,2006,41460,3206738,loan-months,1.3
+month before First Payment Date,2007,42091,3015985,loan-months,1.4
+month before First Payment Date,2008,45926,2459814,loan-months,1.9
+month before First Payment Date,2016,44200,3421458,loan-months,1.3
+month before First Payment Date,2017,45227,2837053,loan-months,1.6
+month before First Payment Date,2018,44533,2089132,loan-months,2.1
+month before First Payment Date,2019,45767,1977122,loan-months,2.3
+month before First Payment Date with status other than 00,2006,3,41460,loan-months,0.0
+month before First Payment Date with status other than 00,2007,2,42091,loan-months,0.0
+month before First Payment Date with status other than 00,2008,35,45926,loan-months,0.1
+month before First Payment Date with status other than 00,2016,0,44200,loan-months,0.0
+month before First Payment Date with status other than 00,2017,1,45227,loan-months,0.0
+month before First Payment Date with status other than 00,2018,0,44533,loan-months,0.0
+month before First Payment Date with status other than 00,2019,28,45767,loan-months,0.1
+status XX in window,2006,0,1079206,loan-months,0.0
+status XX in window,2007,0,1069222,loan-months,0.0
+status XX in window,2008,0,1004381,loan-months,0.0
+status XX in window,2016,0,1127476,loan-months,0.0
+status XX in window,2017,0,1123611,loan-months,0.0
+status XX in window,2018,0,1032240,loan-months,0.0
+status XX in window,2019,0,944138,loan-months,0.0
+status value not documented,2006,0,3206738,loan-months,0.0
+status value not documented,2007,0,3015985,loan-months,0.0
+status value not documented,2008,0,2459814,loan-months,0.0
+status value not documented,2016,0,3421458,loan-months,0.0
+status value not documented,2017,0,2837053,loan-months,0.0
+status value not documented,2018,0,2089132,loan-months,0.0
+status value not documented,2019,0,1977122,loan-months,0.0
+window not fully observed (A-002),2006,0,50000,loans,0.0
+window not fully observed (A-002),2007,0,50000,loans,0.0
+window not fully observed (A-002),2008,0,50000,loans,0.0
+window not fully observed (A-002),2016,0,50000,loans,0.0
+window not fully observed (A-002),2017,0,50000,loans,0.0
+window not fully observed (A-002),2018,0,50000,loans,0.0
+window not fully observed (A-002),2019,0,50000,loans,0.0
+window reaches March 2020,2006,0,50000,loans,0.0
+window reaches March 2020,2007,0,50000,loans,0.0
+window reaches March 2020,2008,0,50000,loans,0.0
+window reaches March 2020,2016,5,50000,loans,0.0
+window reaches March 2020,2017,80,50000,loans,0.2
+window reaches March 2020,2018,46497,50000,loans,93.0
+window reaches March 2020,2019,50000,50000,loans,100.0

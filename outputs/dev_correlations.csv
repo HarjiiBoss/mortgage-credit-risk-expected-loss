@@ -1,0 +1,11 @@
+field_1,field_2,correlation
+credit_score,ltv,-0.099
+credit_score,dti,-0.164
+credit_score,orig_rate,-0.256
+ltv,cltv,0.986
+ltv,mi_pct,0.648
+ltv,dti,0.081
+ltv,orig_rate,0.228
+dti,orig_rate,0.157
+orig_upb,orig_rate,-0.015
+orig_term,orig_rate,0.581

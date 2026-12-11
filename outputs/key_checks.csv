@@ -1,0 +1,30 @@
+check_name,vintage,value
+duplicate loan_id and period in performance,2006,0
+duplicate loan_id and period in performance,2007,0
+duplicate loan_id and period in performance,2008,0
+duplicate loan_id and period in performance,2016,0
+duplicate loan_id and period in performance,2017,0
+duplicate loan_id and period in performance,2018,0
+duplicate loan_id and period in performance,2019,0
+duplicate loan_id in origination,2006,0
+duplicate loan_id in origination,2007,0
+duplicate loan_id in origination,2008,0
+duplicate loan_id in origination,2016,0
+duplicate loan_id in origination,2017,0
+duplicate loan_id in origination,2018,0
+duplicate loan_id in origination,2019,0
+loan_id in more than one origination file,all,0
+origination loans with no performance rows,2006,0
+origination loans with no performance rows,2007,0
+origination loans with no performance rows,2008,0
+origination loans with no performance rows,2016,0
+origination loans with no performance rows,2017,0
+origination loans with no performance rows,2018,0
+origination loans with no performance rows,2019,0
+performance loans not in origination,2006,0
+performance loans not in origination,2007,0
+performance loans not in origination,2008,0
+performance loans not in origination,2016,0
+performance loans not in origination,2017,0
+performance loans not in origination,2018,0
+performance loans not in origination,2019,0
