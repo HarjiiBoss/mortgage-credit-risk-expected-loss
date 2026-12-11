@@ -2,12 +2,34 @@
 
 Terms used in this project's documentation, code and findings. Definitions are written for this project.
 
-<!-- Add a term when it is first used. Category: Business, Dataset, Technical or Analytical. Sort by category, then alphabetically. Use Notes for how the term applies in this project. -->
-
 ---
 
 # Glossary
 
 | Term | Category | Definition | Notes |
 |------|----------|------------|------|
-| | Business | | |
+| Cut-off | Business | The score below which an application is declined or referred | Set in Phase 4 on training data |
+| Expected loss rate | Business | Expected credit loss on the loans in a risk band as a percentage of their original balance | A 24-month figure; an input to pricing, not a price |
+| Refer band | Business | Scores just above the decline cut-off, sent for manual review | Width set with the cut-off |
+| Actual Loss | Dataset | Freddie Mac's realised loss on a loan after property disposition | Filled for Zero Balance Codes 02, 03, 09, 15; excludes modification costs |
+| Current Loan Delinquency Status | Dataset | Months delinquent, counted from the due date of the last paid instalment: 00 current, 01 30–59 days, 02 60–89, 03 90–119 and so on; RA REO acquisition; XX not available | |
+| First Payment Date | Dataset | Month the first scheduled payment is due | The outcome window is counted from it |
+| Relief Refinance | Dataset | A refinance of an existing Freddie Mac loan under its Relief Refinance programme (HARP Indicator Y) | Descriptive only in this project |
+| REO | Dataset | Real estate owned: a property the lender has taken back | Status RA; Zero Balance Code 09 is its sale |
+| UPB | Dataset | Unpaid principal balance | Current Actual UPB is rounded to $1,000 in a loan's first six months |
+| Vintage | Dataset | Loans grouped by origination year | Each sample file holds one vintage |
+| Zero Balance Code | Dataset | Why a loan left the data: 01 prepaid or matured, 02 third-party sale, 03 short sale or charge-off, 09 REO disposition, 15 whole loan sale, 16 reperforming loan sale, 96 defect | |
+| DuckDB | Technical | An analytical SQL engine that runs inside Python and stores a database in one file | `data/processed/freddie_sflld.duckdb`, not committed |
+| AUC and Gini | Analytical | AUC (area under the ROC, or receiver operating characteristic, curve) is the probability that a defaulted loan scores riskier than a non-defaulted one; Gini = 2 × AUC − 1 | |
+| Calibration | Analytical | Agreement between predicted and observed default rates | A guardrail before any score is called a probability of default |
+| Default | Analytical | 90+ days delinquent, REO acquisition, or a credit-loss termination, within the outcome window | Full rule in PROJECT_INFO.md → Analysis Rules |
+| EAD | Analytical | Exposure at default: the balance owed in the first default month | |
+| KS | Analytical | Kolmogorov–Smirnov statistic: the largest gap between the cumulative score distributions of defaulted and non-defaulted loans | Reported with AUC, not instead of it |
+| LGD | Analytical | Loss given default: Actual Loss ÷ EAD on resolved defaults | Exposure-weighted |
+| Out-of-time sample | Analytical | Loans from a later period used to test a score built on earlier loans | 2017 loans in this project |
+| Outcome window | Analytical | The period in which default is counted | First Payment Date to 23 months after it |
+| PD | Analytical | Probability of default within the outcome window | Only claimed for a calibrated score |
+| PSI | Analytical | Population stability index: how far a distribution has shifted from the development sample | |
+| Resolved default | Analytical | A default whose outcome is known: a credit-loss termination with Actual Loss, or a payoff after default | |
+| Roll rate | Analytical | Share of loans moving from one arrears bucket to another between consecutive months | |
+| Wilson interval | Analytical | A confidence interval for a proportion that behaves well for low rates and small counts | 95% on every default rate |
