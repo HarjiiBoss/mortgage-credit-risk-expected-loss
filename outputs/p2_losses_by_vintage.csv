@@ -1,0 +1,8 @@
+vintage,era,defaults,resolved,resolved_paid_off,resolved_credit_event,unresolved,unresolved_still_active,unresolved_reperforming_sale,unresolved_loss_blank,resolved_ead_musd,resolved_loss_musd,lgd_exposure_weighted_pct,lgd_median_pct,lgd_median_credit_event_pct,resolved_without_lgd,lgd_below_0,lgd_above_1
+2006,crisis,901,726,200,526,175,18,71,86,130.79,53.38,40.81,38.42,56.0,0,9,47
+2007,crisis,2212,1670,417,1253,542,62,261,219,325.89,132.31,40.6,40.93,56.42,0,25,111
+2008,crisis,1757,1339,491,848,418,56,243,119,293.91,95.34,32.44,25.4,53.42,0,21,105
+2016,modelling vintages,248,170,132,38,78,39,37,2,34.0,1.0,2.95,0.0,12.0,0,4,0
+2017,modelling vintages,316,196,152,44,120,71,48,1,39.11,1.26,3.23,0.0,11.65,0,5,4
+2018,"post-crisis, descriptive",295,176,144,32,119,95,22,2,37.05,0.8,2.15,0.0,15.17,0,2,1
+2019,"post-crisis, descriptive",264,151,128,23,113,100,12,1,35.27,0.47,1.32,0.0,11.98,0,4,0

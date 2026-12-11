@@ -28,6 +28,7 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | 2.5 Roll rates | `sql/02_business_analysis.sql` step 6 | `03_business_analysis.ipynb` | Month-to-month transitions between arrears buckets and exits inside the outcome window, one matrix per era (`p2_roll_rates.csv`), with the transitions left out by era (`p2_roll_rate_checks.csv`). Checked: every transition is used or counted as left out, and each row's transitions add up to its total |
 | 2.6 Late-payment rate | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Share of loans 60 or more days delinquent at least once in the window, forbearance and disaster months not counted, by vintage with 95% Wilson intervals (`p2_late_payment_by_vintage.csv`). Loans with no window month counted by vintage (`p2_no_window_loans.csv`) |
 | 2.7 Forbearance rule effect | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Default rule recomputed as if forbearance and disaster months counted, against the rule as set, by vintage (`p2_forbearance_effect.csv`). Checked: loan and default counts match step 2.3, and defaults without the rule equal defaults with it plus the loans reclassified |
+| 2.8 Losses on resolved defaults | `sql/02_business_analysis.sql` step 8 | `03_business_analysis.ipynb` | Resolved and unresolved defaults by how they ended, EAD and Actual Loss on resolved defaults, and LGD uncapped (exposure-weighted, medians, counts below 0 and above 1), by vintage (`p2_losses_by_vintage.csv`). Checked: defaults match step 2.3, resolved plus unresolved equals defaults, and every resolved default has an LGD |
 
 ---
 
@@ -132,6 +133,28 @@ The Default rule does not count forbearance and disaster months toward the 90+ c
 - For 2018 and 2019 the rule separates default rates of 0.59% and 0.53% from 2.52% and 4.55%; with the rule, both are within 0.1 percentage points of the 2016–2017 rates. The 2018–2019 rates are read together with this table.
 
 Source: `p2_forbearance_effect.csv`.
+
+## 6. Losses on resolved defaults
+
+LGD is Actual Loss ÷ EAD on resolved defaults, reported uncapped; defaults that paid off count with a loss of 0. Resolution is followed to the end of the data (June 2026).
+
+| Vintage | Defaults | Resolved | of which paid off | Unresolved | EAD resolved ($m) | Loss resolved ($m) | LGD, exposure-weighted | Median LGD, credit events | LGD below 0 / above 1 |
+|---------|---------:|---------:|------------------:|-----------:|------------------:|-------------------:|-----------------------:|--------------------------:|----------------------:|
+| 2006 | 901 | 726 | 200 | 175 | 130.79 | 53.38 | 40.81% | 56.00% | 9 / 47 |
+| 2007 | 2,212 | 1,670 | 417 | 542 | 325.89 | 132.31 | 40.60% | 56.42% | 25 / 111 |
+| 2008 | 1,757 | 1,339 | 491 | 418 | 293.91 | 95.34 | 32.44% | 53.42% | 21 / 105 |
+| 2016 | 248 | 170 | 132 | 78 | 34.00 | 1.00 | 2.95% | 12.00% | 4 / 0 |
+| 2017 | 316 | 196 | 152 | 120 | 39.11 | 1.26 | 3.23% | 11.65% | 5 / 4 |
+| 2018 | 295 | 176 | 144 | 119 | 37.05 | 0.80 | 2.15% | 15.17% | 2 / 1 |
+| 2019 | 264 | 151 | 128 | 113 | 35.27 | 0.47 | 1.32% | 11.98% | 4 / 0 |
+
+- Most resolved crisis defaults ended in a credit event (526 of 726 in 2006, 1,253 of 1,670 in 2007, 848 of 1,339 in 2008); most resolved later defaults paid off (128 to 152 per vintage). The exposure-weighted LGD follows that mix: 32.44% to 40.81% for the crisis vintages, 1.32% to 3.23% for the later ones.
+- Where a default ended in a credit event, the median LGD is 53.42% to 56.42% in the crisis vintages and 11.65% to 15.17% in the later ones.
+- 57% to 81% of defaults per vintage are resolved. Unresolved defaults are still active (18 to 100 per vintage), sold as reperforming (12 to 261) or ended in a credit event with Actual Loss blank (1 to 219); none ended any other way. The share resolved falls from 80.6% (2006) to 57.2% (2019).
+- LGD above 1 occurs 47 to 111 times per crisis vintage and 0 to 4 times per later vintage; below 0, 2 to 25 times per vintage. All are kept; the cap rule is set at step 3.4.
+- The four later vintages together hold 137 credit-event resolutions (38, 44, 32 and 23 for 2016 to 2019).
+
+Source: `p2_losses_by_vintage.csv`.
 ---
 
 # Charts
@@ -159,6 +182,7 @@ Source: `p2_forbearance_effect.csv`.
 - Step 3.2: no 2018–2019 loan has a DTI above 50; check the dataset documentation before DTI is scored and monitored against those vintages.
 - Step 3.2: whether loans with no observed window month (28 to 353 per vintage, `p2_no_window_loans.csv`) are left out of the development and out-of-time samples. They are in every Phase 2 rate as not defaulted, under the Default rule and A-003; their window outcome is assumed, not observed.
 - Step 3.4: set the loss-severity cap rule on principle, before Phase 4 computes expected loss. Phase 2 reports loss severity uncapped.
+- Step 3.4: which defaults LGD is estimated on. The 2016–2017 vintages have 82 credit-event resolutions and 284 paid-off defaults, and 198 unresolved defaults; the crisis vintages have far more credit events at much higher severity. The choice sets what the expected loss by risk band assumes about severity.
 
 ---
 
@@ -167,6 +191,7 @@ Source: `p2_forbearance_effect.csv`.
 - Vintage default rates include Relief Refinance and pandemic-window loans, so they are not the development or out-of-time default rates.
 - Band tables pool three crisis vintages and two post-crisis vintages; the per-vintage tables are in `p2_default_by_band_vintage.csv`.
 - Rates are compared descriptively; no difference here is tested.
+- LGD is measured on resolved defaults only; 43% of 2019 defaults and 19% of 2006 defaults are unresolved, so the measured LGD describes the resolved ones (A-005). Actual Loss excludes modification costs (Analysis Rules → LGD).
 - The 90 and 120+ rows of the roll-rate matrices rest on fewer than 1,400 loan-months in the modelling and post-crisis eras (483 for the post-crisis 90 row), so those cells are less precise than the crisis ones.
 - The 2018–2019 windows cross Freddie Mac's change of accounting cycle in May 2019 (user guide), which may shift transitions around that month.
 - No crisis-era month carries a forbearance or disaster flag: the flags exist only from January 2014 (dataset documentation), so the forbearance rule leaves nothing out for those vintages.

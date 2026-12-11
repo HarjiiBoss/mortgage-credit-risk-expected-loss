@@ -9,7 +9,8 @@ Last Updated : 2026-12-11
 Phase        : Phase 2 - Business Analysis
 Purpose      : Describe default by vintage and by band, with numerators,
                denominators and 95% Wilson intervals; vintage curves;
-               roll rates; late-payment rate; the forbearance rule's effect.
+               roll rates; late-payment rate; the forbearance rule's effect;
+               losses on resolved defaults.
 Status       : Draft
 
 Business Question
@@ -342,5 +343,38 @@ SELECT
     ROUND(100.0 * COUNT(*) FILTER (WHERE defaulted) / COUNT(*), 2) AS default_rate_with_rule_pct,
     ROUND(100.0 * COUNT(*) FILTER (WHERE default_month_without_rule IS NOT NULL) / COUNT(*), 2) AS default_rate_without_rule_pct
 FROM p2_loan_window_flags
+GROUP BY vintage, era
+ORDER BY vintage;
+
+-- @step 8: losses on resolved defaults
+-- =============================================================================
+-- For each vintage: defaults, resolved and unresolved defaults (Analysis Rules
+-- -> Resolved default; A-005), EAD and Actual Loss on resolved defaults, and loss
+-- severity (LGD = loss / EAD) uncapped: exposure-weighted, median, and the
+-- counts below 0 and above 1. Resolution is followed to the end of the data.
+-- The cap rule is set in Phase 3 (step 3.4), before Phase 4 computes expected loss.
+-- =============================================================================
+CREATE OR REPLACE TABLE p2_losses_by_vintage AS
+SELECT
+    vintage, era,
+    COUNT(*) FILTER (WHERE defaulted) AS defaults,
+    COUNT(*) FILTER (WHERE defaulted AND resolved) AS resolved,
+    COUNT(*) FILTER (WHERE defaulted AND resolved AND final_code = '01') AS resolved_paid_off,
+    COUNT(*) FILTER (WHERE defaulted AND resolved AND final_code <> '01') AS resolved_credit_event,
+    COUNT(*) FILTER (WHERE defaulted AND NOT resolved) AS unresolved,
+    COUNT(*) FILTER (WHERE defaulted AND NOT resolved AND final_code IS NULL) AS unresolved_still_active,
+    COUNT(*) FILTER (WHERE defaulted AND NOT resolved AND final_code = '16') AS unresolved_reperforming_sale,
+    COUNT(*) FILTER (WHERE defaulted AND NOT resolved AND final_code IN ('02', '03', '09', '15')) AS unresolved_loss_blank,
+    ROUND(SUM(ead) FILTER (WHERE defaulted AND resolved) / 1e6, 2) AS resolved_ead_musd,
+    ROUND(SUM(loss) FILTER (WHERE defaulted AND resolved) / 1e6, 2) AS resolved_loss_musd,
+    -- Exposure-weighted LGD: total loss over total EAD (Analysis Rules -> LGD).
+    ROUND(100 * SUM(loss) FILTER (WHERE defaulted AND resolved AND ead > 0)
+              / SUM(ead) FILTER (WHERE defaulted AND resolved AND ead > 0), 2) AS lgd_exposure_weighted_pct,
+    ROUND(100 * MEDIAN(lgd) FILTER (WHERE defaulted AND resolved), 2) AS lgd_median_pct,
+    ROUND(100 * MEDIAN(lgd) FILTER (WHERE defaulted AND resolved AND final_code <> '01'), 2) AS lgd_median_credit_event_pct,
+    COUNT(*) FILTER (WHERE defaulted AND resolved AND lgd IS NULL) AS resolved_without_lgd,
+    COUNT(*) FILTER (WHERE lgd < 0) AS lgd_below_0,
+    COUNT(*) FILTER (WHERE lgd > 1) AS lgd_above_1
+FROM p2_loans
 GROUP BY vintage, era
 ORDER BY vintage;
