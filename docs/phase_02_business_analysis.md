@@ -29,6 +29,7 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | 2.6 Late-payment rate | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Share of loans 60 or more days delinquent at least once in the window, forbearance and disaster months not counted, by vintage with 95% Wilson intervals (`p2_late_payment_by_vintage.csv`). Loans with no window month counted by vintage (`p2_no_window_loans.csv`) |
 | 2.7 Forbearance rule effect | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Default rule recomputed as if forbearance and disaster months counted, against the rule as set, by vintage (`p2_forbearance_effect.csv`). Checked: loan and default counts match step 2.3, and defaults without the rule equal defaults with it plus the loans reclassified |
 | 2.8 Losses on resolved defaults | `sql/02_business_analysis.sql` step 8 | `03_business_analysis.ipynb` | Resolved and unresolved defaults by how they ended, EAD and Actual Loss on resolved defaults, and LGD uncapped (exposure-weighted, medians, counts below 0 and above 1), by vintage (`p2_losses_by_vintage.csv`). Checked: defaults match step 2.3, resolved plus unresolved equals defaults, and every resolved default has an LGD |
+| 2.9 Extreme values and plausibility checks | `sql/02_business_analysis.sql` step 9 | `03_business_analysis.ipynb` | Spread of LGD by era for credit-event resolutions, and the cases above 1 against the rest (`p2_lgd_distribution.csv`); loans reported in each month 1–24 by vintage (`p2_loans_by_month.csv`). A final cell re-reads the saved outputs and asserts twelve checks: loans and defaults agree across tables, each band field adds to its era and vintage totals, intervals contain their rates, roll-rate rows sum to 100%, curves never fall and end at the vintage's defaults, resolved loss stays within resolved EAD, and every vintage reports loans in all 24 months. All pass; the largest month-to-month change in loans reported is 4.46% (2019, month 16) |
 
 ---
 
@@ -155,23 +156,39 @@ LGD is Actual Loss ÷ EAD on resolved defaults, reported uncapped; defaults that
 - The four later vintages together hold 137 credit-event resolutions (38, 44, 32 and 23 for 2016 to 2019).
 
 Source: `p2_losses_by_vintage.csv`.
+
+**Extreme loss severity.** LGD for defaults resolved through a credit event, by era:
+
+| Era | Resolutions | 5th pct | Median | 95th pct | Min / max | Above 1 |
+|-----|------------:|--------:|-------:|---------:|----------:|--------:|
+| Crisis | 2,627 | 4.02% | 55.58% | 111.42% | −31.16% / 240.18% | 263 |
+| Modelling vintages | 82 | −1.39% | 11.65% | 82.39% | −10.79% / 110.69% | 4 |
+| Post-crisis | 55 | −2.07% | 13.84% | 58.87% | −32.98% / 134.46% | 1 |
+
+- In the crisis vintages, loans with LGD above 1 have a smaller median EAD than the rest ($125,781 against $189,556). On their final record, expenses and unpaid interest are larger shares of EAD (medians 18.64% and 19.44%, against 7.42% and 9.40%), and net sale proceeds a smaller share (19.66% against 60.25% in absolute value; the field is reported negative).
+- LGD above 1 is therefore a recorded pattern of small balances where costs and unpaid interest exceeded what the sale recovered, not an isolated data error. The cap rule is set at step 3.4.
+
+Source: `p2_lgd_distribution.csv`.
 ---
 
 # Charts
 
-<!-- Each kept chart, with the finding its title states. Its relationship and chart type go in docs/charts.md (Chart Selection). -->
+No chart is saved in Phase 2. The vintage curves are drawn in `03_business_analysis.ipynb` from `p2_vintage_curves.csv` to read the data. Three charts are carried to the Phase 5 report-charts notebook, each drawn from a saved `p2_` table, with its `docs/charts.md` row added then:
 
 | Chart | Finding |
 |-------|---------|
-| | |
+| Vintage curves, crisis and later vintages in two panels (`p2_vintage_curves.csv`) | How defaults build up over months 1–24, and how far the crisis vintages sit above the later ones |
+| Default rate by credit-score band, crisis against post-crisis, with intervals (`p2_default_by_band.csv`) | The default rate falls at every step of credit score in both eras |
+| Default rate with and without the forbearance rule, 2016–2019 (`p2_forbearance_effect.csv`) | The post-crisis default rates depend on the forbearance rule |
 
 ---
 
 # Initial Recommendations
 
-<!-- What the evidence so far points to, stated as descriptive leads (which step, which data check), not as tested conclusions. -->
-
--
+- Credit score, LTV, CLTV and DTI order the default rate in the expected direction in both eras (2.3); they are the first candidates for the scorecard, to be binned on training data in Phase 4.
+- The roll rates support 90+ days as the default point: at most 15.73% of loans at 90 days return to current the next month (2.5).
+- The 2018–2019 default rates are read with the forbearance table (2.7); their comparison with the development sample is made with PSI in Phase 4.
+- The median LGD on credit events is about four times higher in the crisis vintages (55.58% against 11.65% and 13.84%, 2.8–2.9); which defaults LGD is estimated on is settled at step 3.4 before expected loss is computed.
 
 ---
 

@@ -10,7 +10,7 @@ Phase        : Phase 2 - Business Analysis
 Purpose      : Describe default by vintage and by band, with numerators,
                denominators and 95% Wilson intervals; vintage curves;
                roll rates; late-payment rate; the forbearance rule's effect;
-               losses on resolved defaults.
+               losses on resolved defaults; extreme loss severity.
 Status       : Draft
 
 Business Question
@@ -378,3 +378,53 @@ SELECT
 FROM p2_loans
 GROUP BY vintage, era
 ORDER BY vintage;
+
+-- @step 9: extreme loss severity and reporting months
+-- =============================================================================
+-- Spread of LGD by era for defaults resolved through a credit event, and what the
+-- cases above 1 look like next to the rest: median EAD and the loss components on
+-- the final record as a share of EAD, signed as Freddie Mac reports them. Values
+-- are described only; the cap rule is set at step 3.4.
+-- Loans reported in each month on book (1 to 24) by vintage, to check for gaps
+-- or spikes in the monthly counts.
+-- =============================================================================
+CREATE OR REPLACE TABLE p2_lgd_distribution AS
+WITH credit_events AS (
+    SELECT l.era, l.lgd, l.ead,
+           f.total_expenses / l.ead AS expenses_share,
+           f.delinquent_accrued_interest / l.ead AS interest_share,
+           f.net_sales_proceeds / l.ead AS proceeds_share
+    FROM p2_loans l
+    JOIN clean_performance f ON f.loan_id = l.loan_id AND f.period = l.final_month   -- the final record
+    WHERE l.defaulted AND l.resolved AND l.final_code <> '01' AND l.ead > 0
+)
+SELECT
+    era,
+    COUNT(*) AS credit_event_resolutions,
+    ROUND(100 * MIN(lgd), 2) AS lgd_min_pct,
+    ROUND(100 * quantile_cont(lgd, 0.05), 2) AS lgd_p05_pct,
+    ROUND(100 * quantile_cont(lgd, 0.25), 2) AS lgd_p25_pct,
+    ROUND(100 * quantile_cont(lgd, 0.50), 2) AS lgd_p50_pct,
+    ROUND(100 * quantile_cont(lgd, 0.75), 2) AS lgd_p75_pct,
+    ROUND(100 * quantile_cont(lgd, 0.95), 2) AS lgd_p95_pct,
+    ROUND(100 * MAX(lgd), 2) AS lgd_max_pct,
+    COUNT(*) FILTER (WHERE lgd > 1) AS above_1,
+    ROUND(MEDIAN(ead) FILTER (WHERE lgd > 1)) AS median_ead_above_1,
+    ROUND(MEDIAN(ead) FILTER (WHERE lgd <= 1)) AS median_ead_up_to_1,
+    ROUND(100 * MEDIAN(expenses_share) FILTER (WHERE lgd > 1), 2) AS median_expenses_pct_ead_above_1,
+    ROUND(100 * MEDIAN(expenses_share) FILTER (WHERE lgd <= 1), 2) AS median_expenses_pct_ead_up_to_1,
+    ROUND(100 * MEDIAN(interest_share) FILTER (WHERE lgd > 1), 2) AS median_interest_pct_ead_above_1,
+    ROUND(100 * MEDIAN(interest_share) FILTER (WHERE lgd <= 1), 2) AS median_interest_pct_ead_up_to_1,
+    ROUND(100 * MEDIAN(proceeds_share) FILTER (WHERE lgd > 1), 2) AS median_proceeds_pct_ead_above_1,
+    ROUND(100 * MEDIAN(proceeds_share) FILTER (WHERE lgd <= 1), 2) AS median_proceeds_pct_ead_up_to_1
+FROM credit_events
+GROUP BY era
+ORDER BY era;
+
+CREATE OR REPLACE TABLE p2_loans_by_month AS
+SELECT l.vintage, p.month_on_book, COUNT(*) AS loans_reported
+FROM clean_performance p
+JOIN p2_loans l USING (loan_id)
+WHERE p.month_on_book BETWEEN 1 AND 24
+GROUP BY l.vintage, p.month_on_book
+ORDER BY l.vintage, p.month_on_book;
