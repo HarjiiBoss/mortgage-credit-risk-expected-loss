@@ -237,6 +237,21 @@ Set before any outcome data was examined.
 | What are the limitations? | Vintages differ in borrower mix and in the economy they lived through; differences are described, not attributed to a cause |
 | How will decisions change? | Context for the out-of-time test and for which vintages are comparable; a vintage running above earlier ones at the same age is flagged |
 
+## Roll rates (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The share of loans in an arrears bucket in one month that are in each bucket, or have left the data, the next month |
+| Why does it matter? | Shows how delinquency progresses and cures, and where loans move toward default |
+| How is it calculated? | For each pair of consecutive reporting months: loans in bucket i in month t and in bucket j in month t + 1 ÷ loans in bucket i in month t. Leaving the data (payoff, sale, credit event) is its own column. Buckets and the periods covered are set in Phase 2 |
+| What is one unit? | One loan-month transition |
+| What is the denominator? | Loans in bucket i in month t |
+| Over what time window? | Consecutive reporting months; the periods covered are set in Phase 2 |
+| In what units or currency? | Percentage of loans in the starting bucket |
+| What assumptions exist? | Delinquency status during forbearance (A-001) |
+| What are the limitations? | Months with status XX have no bucket; Freddie Mac changed its accounting cycle in May 2019 and October 2025 (user guide), which may move transitions at those dates |
+| How will decisions change? | Shows where loans cure or roll forward; context for the default definition and the vintage curves |
+
 ## LGD (secondary)
 
 | Question | Answer |
@@ -252,6 +267,36 @@ Set before any outcome data was examined.
 | What are the limitations? | Excludes modification costs; most resolved losses may come from the 2006–2008 vintages; loan-level values below 0 or above 100% are counted in Phase 1, not removed |
 | How will decisions change? | Feeds the expected loss rate by risk band, and so the cut-off |
 
+## AUC and Gini (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | AUC: the probability that a loan that defaulted has a riskier score than a loan that did not. Gini = 2 × AUC − 1 |
+| Why does it matter? | The standard measure of whether a scorecard separates risk |
+| How is it calculated? | From the ROC curve of the score against the 24-month default flag, on the random hold-out and the out-of-time sample separately, with the interval set in the Phase 3 validation plan |
+| What is one unit? | One scored loan |
+| What is the denominator? | All pairs of one defaulted and one non-defaulted loan in the sample |
+| Over what time window? | Default within the 24-month outcome window; samples as in Analysis Rules |
+| In what units or currency? | AUC from 0.5 (no separation) to 1; Gini from 0 to 1 |
+| What assumptions exist? | The out-of-time sample is comparable to development (PSI guardrail) |
+| What are the limitations? | Measures ranking only, not whether predicted rates are right (calibration); wide intervals when defaults are few |
+| How will decisions change? | Whether the score is fit to set a cut-off; what counts as acceptable is set with the Phase 3 validation plan |
+
+## KS (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The largest gap between the cumulative score distributions of defaulted and non-defaulted loans |
+| Why does it matter? | A common scorecard validation measure that shows where along the score separation is greatest |
+| How is it calculated? | Maximum over all scores of the difference between the share of defaulted loans and the share of non-defaulted loans scoring at or below that score; on the random hold-out and the out-of-time sample |
+| What is one unit? | One scored loan |
+| What is the denominator? | Defaulted and non-defaulted loans, each for its own cumulative distribution |
+| Over what time window? | As for AUC and Gini |
+| In what units or currency? | Percentage points, 0 to 100 |
+| What assumptions exist? | As for AUC and Gini |
+| What are the limitations? | Describes one point of the distribution, which need not be the cut-off; reported with AUC, not instead of it |
+| How will decisions change? | Supports the judgement on whether the score is fit to set a cut-off, with the threshold set in Phase 3 |
+
 ## EAD (supporting)
 
 | Question | Answer |
@@ -266,6 +311,21 @@ Set before any outcome data was examined.
 | What assumptions exist? | Current Actual UPB and Zero Balance Removal UPB are populated as documented (Phase 1) |
 | What are the limitations? | Rounded to the nearest $1,000 in the first six months; includes any deferred balance after a modification |
 | How will decisions change? | Feeds the expected loss rate by risk band |
+
+## Late-payment rate, ever 60+ days (supporting)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The share of loans that were 60 or more days delinquent (status 02 or higher, or RA) at least once in their outcome window |
+| Why does it matter? | An earlier stress signal than default, showing how many loans reached serious arrears whether or not they went on to default |
+| How is it calculated? | Loans with at least one such month in the window ÷ loans in the population whose window is fully observed. Months flagged for forbearance or disaster do not count, as in the Default rule |
+| What is one unit? | One loan |
+| What is the denominator? | As for the 24-month default rate |
+| Over what time window? | As for the 24-month default rate |
+| In what units or currency? | Percentage of loans |
+| What assumptions exist? | As for the 24-month default rate (A-001 to A-004) |
+| What are the limitations? | Includes loans that cured; not a default rate and never used as the target (Credit Risk module) |
+| How will decisions change? | Describes stress in each vintage and band beside the default rate; does not set the cut-off |
 
 ---
 
