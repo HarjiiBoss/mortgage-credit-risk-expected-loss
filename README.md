@@ -46,7 +46,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 
 - [x] Phase 0 — Scoping & Project Setup
 - [x] Phase 1 — Data Loading, Cleaning & Exploration
-- [ ] Phase 2 — Business Analysis
+- [x] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection
 - [ ] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
@@ -66,6 +66,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 2. Register with Freddie Mac and download the sample files for 2006, 2007, 2008, 2016, 2017, 2018 and 2019 from the [Single-Family Loan-Level Dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) page. Unzip each `sample_YYYY.zip` into `data/raw/sample_YYYY/`, then check the files against the committed checksums: `cd data/raw && shasum -a 256 -c SHA256SUMS.txt`.
 3. Create the processed-data folder if it is missing (empty folders are not committed): `mkdir -p data/processed`.
 4. Start Jupyter from the same environment (`jupyter lab`) and run, each with Kernel → Restart Kernel and Run All Cells: `notebooks/01_data_loading.ipynb` (checksums and the raw layer in `data/processed/freddie_sflld.duckdb`), then `notebooks/02_cleaning_eda.ipynb` (checks and the clean layer). Both run the SQL in `sql/01_data_preparation.sql` step by step.
+5. Run `notebooks/03_business_analysis.ipynb` the same way. It runs `sql/02_business_analysis.sql` step by step, saves the Phase 2 tables to `outputs/` (`p2_` files) and ends with checks that re-read them.
 
 ---
 
@@ -98,6 +99,7 @@ mortgage-credit-risk-expected-loss/
 | [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, analysis rules, metrics, scope, risks |
 | [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: setup, decisions, issues and exit checklist |
 | [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: loading, structural checks, cleaning, reconciliation and exploration |
+| [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: default rates by vintage and band, vintage curves, roll rates, late payments, the forbearance rule's effect and losses |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
 | [docs/project_glossary.md](docs/project_glossary.md) | Terms used in the project |

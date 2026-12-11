@@ -8,9 +8,9 @@ Phase 2 describes the portfolio and its outcomes: default rates by vintage and b
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-12-11 |
-| Completed | |
+| Completed | 2026-12-11 |
 | Owner | Taofeek Salami |
 | Branch | `phase-2-business-analysis` |
 
@@ -166,7 +166,7 @@ Source: `p2_losses_by_vintage.csv`.
 | Post-crisis | 55 | −2.07% | 13.84% | 58.87% | −32.98% / 134.46% | 1 |
 
 - In the crisis vintages, loans with LGD above 1 have a smaller median EAD than the rest ($125,781 against $189,556). On their final record, expenses and unpaid interest are larger shares of EAD (medians 18.64% and 19.44%, against 7.42% and 9.40%), and net sale proceeds a smaller share (19.66% against 60.25% in absolute value; the field is reported negative).
-- LGD above 1 is therefore a recorded pattern of small balances where costs and unpaid interest exceeded what the sale recovered, not an isolated data error. The cap rule is set at step 3.4.
+- These are medians: a typical case above 1 has a smaller balance, and costs and unpaid interest that are larger relative to it, than a typical case at or below 1. They describe the cases; they do not show why each one exceeded 1. The cap rule is set at step 3.4.
 
 Source: `p2_lgd_distribution.csv`.
 ---
@@ -245,6 +245,12 @@ No chart is saved in Phase 2. The vintage curves are drawn in `03_business_analy
 - **Alternatives considered:** stopping at 90+ would hide what happens after the default point; following loans to the end of the data would mix ages and include the pandemic for the crisis loans; keeping forbearance months would show roll-forwards that the default rule does not count.
 - **How to read the result:** each row shows where loans in that bucket are one month later; a high 90 to 120+ share with little cure supports 90+ days as the default point.
 
+### Loss severity reported uncapped
+
+- **Decision:** LGD is reported as recorded, with its spread, medians and the counts below 0 and above 1; the cap rule is set at step 3.4, on principle, before Phase 4 computes expected loss.
+- **Alternatives considered:** capping at 0 and 1 in Phase 2 would set a modelling rule while reading the loss results, and would hide how many cases it affects.
+- **How to read the result:** the Phase 2 LGD figures describe recorded losses; the expected loss in Phase 4 uses the capped or uncapped values that step 3.4 sets.
+
 ### Expected-order check
 
 - **Decision:** each pair of neighbouring bands is compared with the direction fixed in Analysis Rules → Descriptive bands, leaving out "Not available", and each pair records whether either band is flagged and whether the intervals overlap.
@@ -268,26 +274,26 @@ No chart is saved in Phase 2. The vintage curves are drawn in `03_business_analy
 
 Proceed only when:
 
-- [ ] Primary business questions answered descriptively, each finding supported by an output
-- [ ] Every metric used is defined in PROJECT_INFO.md with its unit of analysis, denominator and time window
-- [ ] Plausibility checks passed: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated
-- [ ] Each metric's name matches its definition (rate or share, lost or at risk)
-- [ ] No segment defined using the outcome is described as predicting it
-- [ ] Questions for Phase 3 identified, and any need for advanced methods justified
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
-- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
-- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 2` passes (includes every notebook run from a fresh kernel)
+- [x] Primary business questions answered descriptively, each finding supported by an output: questions 1–4 in Findings 1–6, each with its `p2_` source
+- [x] Every metric used is defined in PROJECT_INFO.md with its unit of analysis, denominator and time window: 24-month default rate, cumulative vintage default rate, roll rates, late-payment rate, LGD, EAD
+- [x] Plausibility checks passed: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated: twelve checks asserted in the last cell of `03_business_analysis.ipynb`; the step 2.6 join that dropped loans with no window month was caught by its check and fixed; LGD above 1 described in Findings 6
+- [x] Each metric's name matches its definition (rate or share, lost or at risk): the late-payment rate is named and labelled as not a default rate; LGD is a share of EAD lost on resolved defaults
+- [x] No segment defined using the outcome is described as predicting it: every band is an origination field; no segment is built from outcomes
+- [x] Questions for Phase 3 identified, and any need for advanced methods justified: Questions for Phase 3 (steps 3.2 and 3.4)
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] README updated: Progress, Reproducibility steps and Documentation table
+- [x] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
+- [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
+- [x] `python3 tools/check_phase.py 2` passes (includes every notebook run from a fresh kernel): every line PASS, 11 December 2026
 
 ## Credit Risk module
 
-- [ ] Report every default rate with its numerator and denominator, and flag segments too small to trust.
-- [ ] Keep late-payment measures separate from the default target. A share of borrowers with a 90+ day late payment on record is not a default rate unless default is defined that way.
-- [ ] Check that rates move in the expected order across ordered bands (age, income, utilisation) and explain any band that does not.
+- [x] Report every default rate with its numerator and denominator, and flag segments too small to trust: every rate table carries defaults, loans, a 95% Wilson interval and `flagged_small`, including the "Not available" bands
+- [x] Keep late-payment measures separate from the default target. A share of borrowers with a 90+ day late payment on record is not a default rate unless default is defined that way: Findings 4, ever 60+ days under its own name
+- [x] Check that rates move in the expected order across ordered bands (age, income, utilisation) and explain any band that does not: `p2_expected_order.csv`; the post-crisis LTV and CLTV 61–70 to 71–80 pair is explained in Findings 2
 
 ---
 
 # Phase Outcome
 
-<!-- Two to four sentences: what Phase 2 found and which questions go to Phase 3. -->
+The 24-month default rate is 1.81% to 4.47% for the 2006–2008 vintages and 0.50% to 0.63% for 2016–2019, and it moves in the expected order with credit score, LTV, CLTV and DTI in both eras. Roll rates support 90+ days as the default point. With the forbearance rule, the 2018–2019 rates are within 0.1 percentage points of the 2016–2017 ones; without it, they would be 2.52% and 4.55%. Losses on resolved defaults are far higher in the crisis vintages, and resolutions with LGD above 1 have, at the median, smaller balances and larger costs and unpaid interest relative to EAD than other credit-event resolutions. Phase 3 settles the minimum defaults per weight-of-evidence bin, the samples' treatment of loans with no observed window month, the LGD estimation sample and the cap rule.
