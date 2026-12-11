@@ -75,7 +75,7 @@ Set before any outcome data was examined.
 | Forbearance and disaster months | A month with Borrower Assistance Plan F (forbearance) or Delinquency Due to Disaster Y does not count toward condition (a) of the Default rule. Conditions (b) and (c) still apply, and so does (a) in any month without these flags. Phase 2 reports how many loans this rule reclassifies, by vintage | During forbearance, payments are paused by agreement and delinquency status, counted from the last paid instalment, can keep rising (A-001); counting those months would measure enrolment in the 2020–21 relief programmes rather than inability to pay. With a 24-month window, 2016–2017 originations complete their window before March 2020, so the rule mainly affects the descriptive rates of the 2018–2019 vintages. The flags exist only from January 2014, so earlier forbearance cannot be identified |
 | Unit | One loan (`loan_id`). The data has no borrower identifier, so a borrower with more than one loan in the sample is counted once per loan | The decision is made per loan application; the limitation is recorded because rates cannot be stated per borrower |
 | Population exclusions | (1) Loans ending with Zero Balance Code 96 (confirmed underwriting or servicing defect before any credit event) are excluded from every rate and model, and counted by vintage in Phase 1. (2) Relief Refinance loans (HARP Indicator Y) are kept in vintage curves and descriptive rates and left out of scorecard development and validation, and counted by vintage in Phase 1. No other loan is excluded for missing or unusual values; those are handled in Phase 1 | (1) The loan returned to the seller, so its outcome is not observed, and the defect may affect the origination fields the score uses. (2) Relief refinances were underwritten under a streamlined programme, not the origination policy a cut-off would govern. Freddie Mac's Standard Dataset already excludes adjustable-rate, government-programme and credit-enhanced loans (user guide) |
-| EAD | Current Actual UPB in the loan's first default month | A mortgage cannot be drawn further, so exposure is the balance owed when default occurs; it is known for every default, resolved or not. Balances are rounded to the nearest $1,000 in the first six months (user guide) |
+| EAD | Current Actual UPB in the loan's first default month; when the first default month is the month the loan terminates, Zero Balance Removal UPB (the balance immediately before removal). Phase 1 checks what Current Actual UPB shows in termination and RA months | A mortgage cannot be drawn further, so exposure is the balance owed when default occurs; it is known for every default, resolved or not. At termination the balance is removed, so the removal balance is the exposure. Balances are rounded to the nearest $1,000 in the first six months (user guide) |
 | LGD | Actual Loss ÷ EAD, on resolved defaults only. Actual Loss is used as Freddie Mac computes it, which excludes modification costs | One denominator for EAD and LGD, so PD × LGD × EAD reconciles to recorded losses. Excluding modification costs follows the published field; it understates the loss on modified loans (limitation) |
 | Resolved default | A defaulted loan that terminates with Zero Balance Code 02, 03, 09 or 15 with Actual Loss populated, or pays off (code 01) after defaulting, counted with a loss of 0. Defaults still active at the end of the data, with Actual Loss blank, or sold as reperforming (16) are unresolved, counted, and left out of LGD. Resolution is followed to the end of the data, beyond the outcome window | Measuring LGD only on known outcomes (Credit Risk module); keeping cured defaults that paid off avoids overstating LGD |
 | Development and out-of-time samples | Development: loans originated in 2016, with a random hold-out drawn from them (share and seed set in Phase 3). Out-of-time: loans originated in 2017. 2006–2008 and 2018–2019 are used for vintage curves, descriptive rates and PSI against the development sample, never to build or test the score. If the 2016 development sample has fewer than 300 defaults after exclusions, development becomes 2016 and 2017 Q1–Q2 and out-of-time becomes 2017 Q3–Q4 | Both samples complete their 24-month window before March 2020, so the out-of-time test is under comparable conditions. 300 defaults gives 20 defaults per candidate variable for up to 15 variables, a judgement from events-per-variable guidance for logistic regression. Fixed before any binning (Credit Risk module) |
@@ -221,6 +221,51 @@ Set before any outcome data was examined.
 | What assumptions exist? | The score is calibrated (calibration guardrail); LGD measured on resolved defaults applies to the band's loans (to be registered in Phase 3) |
 | What are the limitations? | A 24-month expected loss, not a lifetime one; Actual Loss excludes modification costs; unresolved defaults are left out of LGD; amounts are nominal |
 | How will decisions change? | Bands above the cut-off criterion set in Phase 3 are declined or referred |
+
+## Cumulative vintage default rate (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | For each vintage, the share of its loans that have defaulted by each month after First Payment Date |
+| Why does it matter? | Shows how fast defaults build up and whether a vintage performs worse than another at the same age |
+| How is it calculated? | For vintage v and month m: loans whose first default month is at or before month m ÷ loans in the vintage's population. Loans that end early without defaulting stay in the denominator |
+| What is one unit? | One loan, grouped by vintage (origination year) |
+| What is the denominator? | Loans in the vintage after the exclusions in Analysis Rules |
+| Over what time window? | Months 1 to 24 after First Payment Date, matching the outcome window; months a vintage has not reached are left blank |
+| In what units or currency? | Percentage of loans |
+| What assumptions exist? | As for the 24-month default rate (A-001 to A-004) |
+| What are the limitations? | Vintages differ in borrower mix and in the economy they lived through; differences are described, not attributed to a cause |
+| How will decisions change? | Context for the out-of-time test and for which vintages are comparable; a vintage running above earlier ones at the same age is flagged |
+
+## LGD (secondary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The share of the balance at default that is lost, on resolved defaults |
+| Why does it matter? | The second component of expected loss: two bands with the same default rate can lose very different amounts |
+| How is it calculated? | Exposure-weighted: sum of Actual Loss ÷ sum of EAD over resolved defaults. The average of loan-level LGD (Actual Loss ÷ EAD per loan) is reported beside it |
+| What is one unit? | One resolved default |
+| What is the denominator? | EAD of resolved defaults |
+| Over what time window? | Defaults within the 24-month outcome window; losses followed to the end of the data |
+| In what units or currency? | Percentage of EAD |
+| What assumptions exist? | Resolved defaults represent unresolved ones (A-005) |
+| What are the limitations? | Excludes modification costs; most resolved losses may come from the 2006–2008 vintages; loan-level values below 0 or above 100% are counted in Phase 1, not removed |
+| How will decisions change? | Feeds the expected loss rate by risk band, and so the cut-off |
+
+## EAD (supporting)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | The balance owed when a loan defaults |
+| Why does it matter? | The third component of expected loss: the dollars at risk |
+| How is it calculated? | As defined in Analysis Rules (EAD) |
+| What is one unit? | One defaulted loan |
+| What is the denominator? | None; reported as a total and as a share of original balance |
+| Over what time window? | The loan's first default month within the outcome window |
+| In what units or currency? | US dollars (nominal); share of original balance |
+| What assumptions exist? | Current Actual UPB and Zero Balance Removal UPB are populated as documented (Phase 1) |
+| What are the limitations? | Rounded to the nearest $1,000 in the first six months; includes any deferred balance after a modification |
+| How will decisions change? | Feeds the expected loss rate by risk band |
 
 ---
 
