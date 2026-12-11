@@ -6,7 +6,8 @@ This register tracks every significant assumption in the project, from when it i
 
 | ID | Assumption | Category | Reason | Phase | Potential Impact | Validation Status | Owner |
 |----|------------|----------|--------|-------|------------------|-------------------|-------|
-| A-001 | | | | | | Untested | Taofeek Salami |
+| A-001 | Delinquency status keeps rising during forbearance, because it is counted from the due date of the last paid instalment | Data | The user guide defines status from the last paid instalment but does not say how forbearance months are reported | 1 | If status is held during forbearance, the forbearance rule reclassifies few loans and matters less | Untested | Taofeek Salami |
+| A-002 | The performance data runs at least 24 months past the latest First Payment Date in the 2019 vintage (into 2022), so every loan can complete its window | Data | The user guide text read in Phase 0 does not state the last reporting period | 1 | Loans with incomplete windows would have to be excluded or flagged, shrinking the latest vintage | Untested | Taofeek Salami |
 
 <!-- Category: Business, Data, Analytical or Technical. -->
 

@@ -85,13 +85,14 @@ Set before any data was examined.
 
 # Analysis Rules
 
-<!-- For observational projects (no randomised change), in place of Decision Rules above. Set before any query or notebook returns outcome data (Playbook Part II, Phase 0 → Analysis Rules for Observational Projects). Typical rules: minimum segment size, how many comparisons are corrected and how, the size of difference worth acting on. Every rule has its reason; a judgement call is stated as one. Delete this section for experiments. -->
-
 Set before any outcome data was examined.
 
 | Rule | Value | Reason |
 |------|-------|--------|
-| | | |
+| Default | A loan defaults in the first month within the outcome window in which (a) Current Loan Delinquency Status is 03 or higher (90 or more days delinquent), (b) the status is RA (REO acquisition), or (c) the loan terminates with Zero Balance Code 02 (third-party sale), 03 (short sale or charge-off), 09 (REO disposition) or 15 (whole loan sale). A loan that has defaulted stays defaulted for this measure | 90 days past due is the default backstop in Basel and IFRS 9 and the threshold lenders report against. The four codes are the terminations for which the user guide fills Actual Loss, and a loan can reach them without a reported 90-day month |
+| Observation point and outcome window | Observation point: origination; only fields known at origination are used as predictors. Outcome window: the reporting periods from the loan's First Payment Date to 23 months after it, inclusive. A month with status XX (not available) counts toward neither outcome; Phase 1 counts such months. Loans whose window is not fully observed are counted in Phase 1 and handled under A-002 | Mortgage default builds over the first years, so a short window misses most of it. Counted from First Payment Date because Loan Age resets after a modification (user guide). With 24 months, loans originated in 2016 and 2017 complete their window before March 2020; Phase 1 counts any that do not |
+| Loans that end early | A loan that leaves the data before the end of its window with Zero Balance Code 01 (prepaid or matured) or 16 (reperforming loan securitisation), without an earlier default, counts as not defaulted | It was observed and did not default while on the book; excluding it would remove loans that paid off and raise the default rate. A judgement call |
+| Forbearance and disaster months | A month with Borrower Assistance Plan F (forbearance) or Delinquency Due to Disaster Y does not count toward condition (a) of the Default rule. Conditions (b) and (c) still apply, and so does (a) in any month without these flags. Phase 2 reports how many loans this rule reclassifies, by vintage | During forbearance, payments are paused by agreement and delinquency status, counted from the last paid instalment, can keep rising (A-001); counting those months would measure enrolment in the 2020–21 relief programmes rather than inability to pay. With a 24-month window, 2016–2017 originations complete their window before March 2020, so the rule mainly affects the descriptive rates of the 2018–2019 vintages. The flags exist only from January 2014, so earlier forbearance cannot be identified |
 
 **Blinding:**
 
