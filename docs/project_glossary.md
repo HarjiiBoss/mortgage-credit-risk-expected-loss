@@ -38,3 +38,7 @@ Terms used in this project's documentation, code and findings. Definitions are w
 | Resolved default | Analytical | A default whose outcome is known: a credit-loss termination with Actual Loss, or a payoff after default | |
 | Roll rate | Analytical | Share of loans moving from one arrears bucket to another between consecutive months | |
 | Wilson interval | Analytical | A confidence interval for a proportion that behaves well for low rates and small counts | 95% on every default rate |
+| Cumulative vintage default rate | Analytical | For one vintage, the share of its loans that have defaulted by each month after the First Payment Date | Months 1–24; drawn as vintage curves |
+| Era | Analytical | Vintages grouped for description: crisis (2006–2008), modelling vintages (2016–2017), post-crisis descriptive (2018–2019) | Phase 2 band tables use the crisis and post-crisis eras only |
+| Late-payment rate | Analytical | Share of loans 60 or more days delinquent at least once in the outcome window | Not a default rate; includes loans that cured |
+| Exposure-weighted LGD | Analytical | Total Actual Loss ÷ total EAD over resolved defaults, so larger loans count more | Reported with the median LGD |

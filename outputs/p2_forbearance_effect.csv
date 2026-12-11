@@ -1,0 +1,8 @@
+vintage,era,loans,defaults_with_rule,defaults_without_rule,reclassified_not_defaulted,default_month_later_with_rule,default_rate_with_rule_pct,default_rate_without_rule_pct
+2006,crisis,49772,901,901,0,0,1.81,1.81
+2007,crisis,49484,2212,2212,0,0,4.47,4.47
+2008,crisis,49620,1757,1757,0,0,3.54,3.54
+2016,modelling vintages,49937,248,326,78,52,0.5,0.65
+2017,modelling vintages,49895,316,391,75,54,0.63,0.78
+2018,"post-crisis, descriptive",49883,295,1257,962,44,0.59,2.52
+2019,"post-crisis, descriptive",49877,264,2269,2005,117,0.53,4.55

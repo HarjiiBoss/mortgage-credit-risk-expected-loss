@@ -1,0 +1,282 @@
+vintage,field,category,band_order,loans,defaults,default_rate_pct,ci_low_pct,ci_high_pct,flagged_small
+2006,borrowers_band,1,1,22407,578,2.58,2.38,2.8,False
+2006,borrowers_band,2 or more,2,27346,323,1.18,1.06,1.32,False
+2006,borrowers_band,Not available,3,19,0,0.0,0.0,16.82,True
+2006,channel,B,1,12,0,0.0,0.0,24.25,True
+2006,channel,C,2,27,0,0.0,0.0,12.46,True
+2006,channel,R,3,20319,288,1.42,1.26,1.59,False
+2006,channel,T,4,29414,613,2.08,1.93,2.25,False
+2006,cltv_band,up to 60,1,11790,91,0.77,0.63,0.95,False
+2006,cltv_band,61-70,2,6994,131,1.87,1.58,2.22,False
+2006,cltv_band,71-80,3,17235,281,1.63,1.45,1.83,False
+2006,cltv_band,81-90,4,6473,180,2.78,2.41,3.21,False
+2006,cltv_band,91-95,5,4459,113,2.53,2.11,3.04,False
+2006,cltv_band,above 95,6,2812,105,3.73,3.09,4.5,False
+2006,cltv_band,Not available,7,9,0,0.0,0.0,29.92,True
+2006,credit_score_band,below 620,1,2059,164,7.97,6.87,9.21,False
+2006,credit_score_band,620-659,2,5533,233,4.21,3.71,4.77,False
+2006,credit_score_band,660-699,3,9221,262,2.84,2.52,3.2,False
+2006,credit_score_band,700-739,4,10642,143,1.34,1.14,1.58,False
+2006,credit_score_band,740-779,5,12201,78,0.64,0.51,0.8,False
+2006,credit_score_band,780 and above,6,10070,20,0.2,0.13,0.31,True
+2006,credit_score_band,Not available,7,46,1,2.17,0.38,11.34,True
+2006,dti_band,up to 20,1,4869,29,0.6,0.42,0.85,True
+2006,dti_band,21-30,2,10704,114,1.07,0.89,1.28,False
+2006,dti_band,31-36,3,8732,144,1.65,1.4,1.94,False
+2006,dti_band,37-43,4,10171,218,2.14,1.88,2.44,False
+2006,dti_band,44-50,5,8135,209,2.57,2.25,2.94,False
+2006,dti_band,above 50,6,6097,166,2.72,2.34,3.16,False
+2006,dti_band,Not available,7,1064,21,1.97,1.29,3.0,True
+2006,first_time_homebuyer,N,1,44493,789,1.77,1.65,1.9,False
+2006,first_time_homebuyer,Y,2,5266,112,2.13,1.77,2.55,False
+2006,first_time_homebuyer,Not available,3,13,0,0.0,0.0,22.81,True
+2006,loan_amount_band,"below 100,000",1,10295,170,1.65,1.42,1.92,False
+2006,loan_amount_band,"100,000-199,999",2,21932,396,1.81,1.64,1.99,False
+2006,loan_amount_band,"200,000-299,999",3,10992,216,1.97,1.72,2.24,False
+2006,loan_amount_band,"300,000-399,999",4,4921,87,1.77,1.44,2.18,False
+2006,loan_amount_band,"400,000 and above",5,1632,32,1.96,1.39,2.75,False
+2006,loan_purpose,C,1,18567,389,2.1,1.9,2.31,False
+2006,loan_purpose,N,2,8146,159,1.95,1.67,2.28,False
+2006,loan_purpose,P,3,23059,353,1.53,1.38,1.7,False
+2006,ltv_band,up to 60,1,12398,94,0.76,0.62,0.93,False
+2006,ltv_band,61-70,2,7236,138,1.91,1.62,2.25,False
+2006,ltv_band,71-80,3,23522,403,1.71,1.56,1.89,False
+2006,ltv_band,81-90,4,3592,135,3.76,3.18,4.43,False
+2006,ltv_band,91-95,5,1983,68,3.43,2.71,4.32,False
+2006,ltv_band,above 95,6,1032,63,6.1,4.8,7.73,False
+2006,ltv_band,Not available,7,9,0,0.0,0.0,29.92,True
+2006,mortgage_insurance,any,1,6442,266,4.13,3.67,4.64,False
+2006,mortgage_insurance,none,2,43330,635,1.47,1.36,1.58,False
+2006,occupancy,I,1,2268,38,1.68,1.22,2.29,False
+2006,occupancy,P,2,44976,841,1.87,1.75,2.0,False
+2006,occupancy,S,3,2528,22,0.87,0.58,1.31,True
+2006,property_type,CO,1,3976,47,1.18,0.89,1.57,False
+2006,property_type,CP,2,172,1,0.58,0.1,3.22,True
+2006,property_type,MH,3,779,22,2.82,1.87,4.24,True
+2006,property_type,PU,4,7267,122,1.68,1.41,2.0,False
+2006,property_type,SF,5,37578,709,1.89,1.75,2.03,False
+2006,units_band,1,1,48739,886,1.82,1.7,1.94,False
+2006,units_band,2-4,2,1033,15,1.45,0.88,2.38,True
+2007,borrowers_band,1,1,23287,1431,6.15,5.84,6.46,False
+2007,borrowers_band,2 or more,2,26174,781,2.98,2.78,3.2,False
+2007,borrowers_band,Not available,3,23,0,0.0,-0.0,14.31,True
+2007,channel,B,1,28,3,10.71,3.71,27.2,True
+2007,channel,C,2,35,1,2.86,0.51,14.53,True
+2007,channel,R,3,22995,753,3.27,3.05,3.51,False
+2007,channel,T,4,26426,1455,5.51,5.24,5.79,False
+2007,cltv_band,up to 60,1,10952,176,1.61,1.39,1.86,False
+2007,cltv_band,61-70,2,6597,241,3.65,3.23,4.13,False
+2007,cltv_band,71-80,3,15743,645,4.1,3.8,4.42,False
+2007,cltv_band,81-90,4,7522,494,6.57,6.03,7.15,False
+2007,cltv_band,91-95,5,5141,369,7.18,6.5,7.92,False
+2007,cltv_band,above 95,6,3527,287,8.14,7.28,9.09,False
+2007,cltv_band,Not available,7,2,0,0.0,0.0,65.76,True
+2007,credit_score_band,below 620,1,2090,306,14.64,13.19,16.22,False
+2007,credit_score_band,620-659,2,5159,567,10.99,10.17,11.87,False
+2007,credit_score_band,660-699,3,8984,624,6.95,6.44,7.49,False
+2007,credit_score_band,700-739,4,10352,419,4.05,3.68,4.44,False
+2007,credit_score_band,740-779,5,12174,226,1.86,1.63,2.11,False
+2007,credit_score_band,780 and above,6,10687,70,0.66,0.52,0.83,False
+2007,credit_score_band,Not available,7,38,0,0.0,0.0,9.18,True
+2007,dti_band,up to 20,1,5030,105,2.09,1.73,2.52,False
+2007,dti_band,21-30,2,10708,283,2.64,2.36,2.96,False
+2007,dti_band,31-36,3,8414,305,3.62,3.25,4.05,False
+2007,dti_band,37-43,4,9686,515,5.32,4.89,5.78,False
+2007,dti_band,44-50,5,7969,495,6.21,5.7,6.76,False
+2007,dti_band,above 50,6,6564,466,7.1,6.5,7.75,False
+2007,dti_band,Not available,7,1113,43,3.86,2.88,5.16,False
+2007,first_time_homebuyer,N,1,43476,1934,4.45,4.26,4.65,False
+2007,first_time_homebuyer,Y,2,5995,278,4.64,4.13,5.2,False
+2007,first_time_homebuyer,Not available,3,13,0,0.0,0.0,22.81,True
+2007,loan_amount_band,"below 100,000",1,10226,341,3.33,3.0,3.7,False
+2007,loan_amount_band,"100,000-199,999",2,21276,881,4.14,3.88,4.42,False
+2007,loan_amount_band,"200,000-299,999",3,10683,573,5.36,4.95,5.81,False
+2007,loan_amount_band,"300,000-399,999",4,5101,296,5.8,5.19,6.48,False
+2007,loan_amount_band,"400,000 and above",5,2198,121,5.51,4.63,6.54,False
+2007,loan_purpose,C,1,17793,879,4.94,4.63,5.27,False
+2007,loan_purpose,N,2,9360,523,5.59,5.14,6.07,False
+2007,loan_purpose,P,3,22331,810,3.63,3.39,3.88,False
+2007,ltv_band,up to 60,1,11641,189,1.62,1.41,1.87,False
+2007,ltv_band,61-70,2,6889,257,3.73,3.31,4.2,False
+2007,ltv_band,71-80,3,21396,908,4.24,3.98,4.52,False
+2007,ltv_band,81-90,4,4776,383,8.02,7.28,8.82,False
+2007,ltv_band,91-95,5,3189,266,8.34,7.43,9.35,False
+2007,ltv_band,above 95,6,1592,209,13.13,11.56,14.88,False
+2007,ltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2007,mortgage_insurance,any,1,9451,854,9.04,8.47,9.63,False
+2007,mortgage_insurance,none,2,40033,1358,3.39,3.22,3.57,False
+2007,occupancy,I,1,3739,178,4.76,4.12,5.49,False
+2007,occupancy,P,2,43235,1943,4.49,4.3,4.69,False
+2007,occupancy,S,3,2510,91,3.63,2.96,4.43,False
+2007,property_type,CO,1,4331,184,4.25,3.69,4.89,False
+2007,property_type,CP,2,172,3,1.74,0.59,5.0,True
+2007,property_type,MH,3,566,19,3.36,2.16,5.18,True
+2007,property_type,PU,4,7169,316,4.41,3.96,4.91,False
+2007,property_type,SF,5,37246,1690,4.54,4.33,4.75,False
+2007,units_band,1,1,48207,2147,4.45,4.27,4.64,False
+2007,units_band,2-4,2,1277,65,5.09,4.01,6.44,False
+2008,borrowers_band,1,1,23430,1229,5.25,4.97,5.54,False
+2008,borrowers_band,2 or more,2,26167,528,2.02,1.85,2.2,False
+2008,borrowers_band,Not available,3,23,0,0.0,-0.0,14.31,True
+2008,channel,B,1,5930,351,5.92,5.35,6.55,False
+2008,channel,C,2,10222,330,3.23,2.9,3.59,False
+2008,channel,R,3,24073,530,2.2,2.02,2.39,False
+2008,channel,T,4,9395,546,5.81,5.36,6.3,False
+2008,cltv_band,up to 60,1,12334,162,1.31,1.13,1.53,False
+2008,cltv_band,61-70,2,7287,234,3.21,2.83,3.64,False
+2008,cltv_band,71-80,3,18789,699,3.72,3.46,4.0,False
+2008,cltv_band,81-90,4,7315,409,5.59,5.09,6.14,False
+2008,cltv_band,91-95,5,3562,235,6.6,5.83,7.46,False
+2008,cltv_band,above 95,6,332,18,5.42,3.46,8.41,True
+2008,cltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2008,credit_score_band,below 620,1,808,163,20.17,17.55,23.08,False
+2008,credit_score_band,620-659,2,2792,312,11.17,10.06,12.4,False
+2008,credit_score_band,660-699,3,6790,472,6.95,6.37,7.58,False
+2008,credit_score_band,700-739,4,10301,407,3.95,3.59,4.34,False
+2008,credit_score_band,740-779,5,14626,291,1.99,1.78,2.23,False
+2008,credit_score_band,780 and above,6,14269,111,0.78,0.65,0.94,False
+2008,credit_score_band,Not available,7,34,1,2.94,0.52,14.92,True
+2008,dti_band,up to 20,1,5676,63,1.11,0.87,1.42,False
+2008,dti_band,21-30,2,11285,188,1.67,1.45,1.92,False
+2008,dti_band,31-36,3,8057,206,2.56,2.23,2.92,False
+2008,dti_band,37-43,4,9104,385,4.23,3.83,4.66,False
+2008,dti_band,44-50,5,7763,429,5.53,5.04,6.06,False
+2008,dti_band,above 50,6,6726,443,6.59,6.02,7.2,False
+2008,dti_band,Not available,7,1009,43,4.26,3.18,5.69,False
+2008,first_time_homebuyer,N,1,44028,1558,3.54,3.37,3.72,False
+2008,first_time_homebuyer,Y,2,5577,199,3.57,3.11,4.09,False
+2008,first_time_homebuyer,Not available,3,15,0,0.0,-0.0,20.39,True
+2008,loan_amount_band,"below 100,000",1,8233,214,2.6,2.28,2.97,False
+2008,loan_amount_band,"100,000-199,999",2,19147,604,3.15,2.92,3.41,False
+2008,loan_amount_band,"200,000-299,999",3,11984,490,4.09,3.75,4.46,False
+2008,loan_amount_band,"300,000-399,999",4,6260,285,4.55,4.06,5.1,False
+2008,loan_amount_band,"400,000 and above",5,3996,164,4.1,3.53,4.76,False
+2008,loan_purpose,C,1,15472,674,4.36,4.05,4.69,False
+2008,loan_purpose,N,2,13510,480,3.55,3.25,3.88,False
+2008,loan_purpose,P,3,20638,603,2.92,2.7,3.16,False
+2008,ltv_band,up to 60,1,13253,180,1.36,1.17,1.57,False
+2008,ltv_band,61-70,2,7536,260,3.45,3.06,3.89,False
+2008,ltv_band,71-80,3,19986,736,3.68,3.43,3.95,False
+2008,ltv_band,81-90,4,5543,352,6.35,5.74,7.02,False
+2008,ltv_band,91-95,5,3032,213,7.03,6.17,7.99,False
+2008,ltv_band,above 95,6,269,16,5.95,3.69,9.44,True
+2008,ltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2008,mortgage_insurance,any,1,8829,581,6.58,6.08,7.12,False
+2008,mortgage_insurance,none,2,40791,1176,2.88,2.72,3.05,False
+2008,occupancy,I,1,3741,177,4.73,4.1,5.46,False
+2008,occupancy,P,2,43084,1513,3.51,3.34,3.69,False
+2008,occupancy,S,3,2795,67,2.4,1.89,3.03,False
+2008,property_type,CO,1,4093,138,3.37,2.86,3.97,False
+2008,property_type,CP,2,192,0,0.0,0.0,1.96,True
+2008,property_type,MH,3,220,5,2.27,0.97,5.21,True
+2008,property_type,PU,4,8690,232,2.67,2.35,3.03,False
+2008,property_type,SF,5,36425,1382,3.79,3.6,4.0,False
+2008,units_band,1,1,48392,1678,3.47,3.31,3.63,False
+2008,units_band,2-4,2,1228,79,6.43,5.19,7.95,False
+2018,borrowers_band,1,1,26985,228,0.84,0.74,0.96,False
+2018,borrowers_band,2 or more,2,22898,67,0.29,0.23,0.37,False
+2018,channel,B,1,5075,30,0.59,0.41,0.84,False
+2018,channel,C,2,16537,117,0.71,0.59,0.85,False
+2018,channel,R,3,28271,148,0.52,0.45,0.61,False
+2018,cltv_band,up to 60,1,8738,42,0.48,0.36,0.65,False
+2018,cltv_band,61-70,2,5223,27,0.52,0.36,0.75,True
+2018,cltv_band,71-80,3,19042,72,0.38,0.3,0.48,False
+2018,cltv_band,81-90,4,6345,37,0.58,0.42,0.8,False
+2018,cltv_band,91-95,5,7929,86,1.08,0.88,1.34,False
+2018,cltv_band,above 95,6,2605,31,1.19,0.84,1.68,False
+2018,cltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2018,credit_score_band,below 620,1,85,4,4.71,1.84,11.48,True
+2018,credit_score_band,620-659,2,2170,49,2.26,1.71,2.97,False
+2018,credit_score_band,660-699,3,6299,90,1.43,1.16,1.75,False
+2018,credit_score_band,700-739,4,11585,86,0.74,0.6,0.92,False
+2018,credit_score_band,740-779,5,15160,43,0.28,0.21,0.38,False
+2018,credit_score_band,780 and above,6,14569,23,0.16,0.11,0.24,True
+2018,credit_score_band,Not available,7,15,0,0.0,-0.0,20.39,True
+2018,dti_band,up to 20,1,3502,14,0.4,0.24,0.67,True
+2018,dti_band,21-30,2,10618,43,0.4,0.3,0.55,False
+2018,dti_band,31-36,3,9429,41,0.43,0.32,0.59,False
+2018,dti_band,37-43,4,13548,82,0.61,0.49,0.75,False
+2018,dti_band,44-50,5,12273,105,0.86,0.71,1.03,False
+2018,dti_band,Not available,6,513,10,1.95,1.06,3.55,True
+2018,first_time_homebuyer,N,1,36582,192,0.52,0.46,0.6,False
+2018,first_time_homebuyer,Y,2,13301,103,0.77,0.64,0.94,False
+2018,loan_amount_band,"below 100,000",1,5425,47,0.87,0.65,1.15,False
+2018,loan_amount_band,"100,000-199,999",2,17991,117,0.65,0.54,0.78,False
+2018,loan_amount_band,"200,000-299,999",3,13387,61,0.46,0.35,0.58,False
+2018,loan_amount_band,"300,000-399,999",4,7645,43,0.56,0.42,0.76,False
+2018,loan_amount_band,"400,000 and above",5,5435,27,0.5,0.34,0.72,True
+2018,loan_purpose,C,1,10414,69,0.66,0.52,0.84,False
+2018,loan_purpose,N,2,6136,41,0.67,0.49,0.91,False
+2018,loan_purpose,P,3,33333,185,0.56,0.48,0.64,False
+2018,ltv_band,up to 60,1,8896,43,0.48,0.36,0.65,False
+2018,ltv_band,61-70,2,5329,26,0.49,0.33,0.71,True
+2018,ltv_band,71-80,3,19207,75,0.39,0.31,0.49,False
+2018,ltv_band,81-90,4,6056,36,0.59,0.43,0.82,False
+2018,ltv_band,91-95,5,7864,84,1.07,0.86,1.32,False
+2018,ltv_band,above 95,6,2530,31,1.23,0.86,1.73,False
+2018,ltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2018,mortgage_insurance,any,1,16341,147,0.9,0.77,1.06,False
+2018,mortgage_insurance,none,2,33542,148,0.44,0.38,0.52,False
+2018,occupancy,I,1,4158,14,0.34,0.2,0.56,True
+2018,occupancy,P,2,43573,273,0.63,0.56,0.71,False
+2018,occupancy,S,3,2152,8,0.37,0.19,0.73,True
+2018,property_type,CO,1,4038,29,0.72,0.5,1.03,True
+2018,property_type,CP,2,87,0,0.0,0.0,4.23,True
+2018,property_type,MH,3,197,3,1.52,0.52,4.38,True
+2018,property_type,PU,4,14074,65,0.46,0.36,0.59,False
+2018,property_type,SF,5,31487,198,0.63,0.55,0.72,False
+2018,units_band,1,1,48704,292,0.6,0.53,0.67,False
+2018,units_band,2-4,2,1179,3,0.25,0.09,0.75,True
+2019,borrowers_band,1,1,26863,187,0.7,0.6,0.8,False
+2019,borrowers_band,2 or more,2,23014,77,0.33,0.27,0.42,False
+2019,channel,B,1,6109,38,0.62,0.45,0.85,False
+2019,channel,C,2,17749,98,0.55,0.45,0.67,False
+2019,channel,R,3,26019,128,0.49,0.41,0.58,False
+2019,cltv_band,up to 60,1,8823,37,0.42,0.3,0.58,False
+2019,cltv_band,61-70,2,5515,26,0.47,0.32,0.69,True
+2019,cltv_band,71-80,3,19112,93,0.49,0.4,0.6,False
+2019,cltv_band,81-90,4,6627,35,0.53,0.38,0.73,False
+2019,cltv_band,91-95,5,7506,50,0.67,0.51,0.88,False
+2019,cltv_band,above 95,6,2293,23,1.0,0.67,1.5,True
+2019,cltv_band,Not available,7,1,0,0.0,0.0,79.35,True
+2019,credit_score_band,below 620,1,35,1,2.86,0.51,14.53,True
+2019,credit_score_band,620-659,2,1807,34,1.88,1.35,2.62,False
+2019,credit_score_band,660-699,3,5589,53,0.95,0.73,1.24,False
+2019,credit_score_band,700-739,4,11032,74,0.67,0.53,0.84,False
+2019,credit_score_band,740-779,5,16156,71,0.44,0.35,0.55,False
+2019,credit_score_band,780 and above,6,15241,31,0.2,0.14,0.29,False
+2019,credit_score_band,Not available,7,17,0,0.0,0.0,18.43,True
+2019,dti_band,up to 20,1,3854,14,0.36,0.22,0.61,True
+2019,dti_band,21-30,2,11107,42,0.38,0.28,0.51,False
+2019,dti_band,31-36,3,9858,49,0.5,0.38,0.66,False
+2019,dti_band,37-43,4,13779,79,0.57,0.46,0.71,False
+2019,dti_band,44-50,5,11248,78,0.69,0.56,0.86,False
+2019,dti_band,Not available,6,31,2,6.45,1.79,20.72,True
+2019,first_time_homebuyer,N,1,38654,190,0.49,0.43,0.57,False
+2019,first_time_homebuyer,Y,2,11223,74,0.66,0.53,0.83,False
+2019,loan_amount_band,"below 100,000",1,4157,35,0.84,0.61,1.17,False
+2019,loan_amount_band,"100,000-199,999",2,15402,87,0.56,0.46,0.7,False
+2019,loan_amount_band,"200,000-299,999",3,14059,56,0.4,0.31,0.52,False
+2019,loan_amount_band,"300,000-399,999",4,8898,41,0.46,0.34,0.62,False
+2019,loan_amount_band,"400,000 and above",5,7361,45,0.61,0.46,0.82,False
+2019,loan_purpose,C,1,10542,68,0.65,0.51,0.82,False
+2019,loan_purpose,N,2,11644,61,0.52,0.41,0.67,False
+2019,loan_purpose,P,3,27691,135,0.49,0.41,0.58,False
+2019,ltv_band,up to 60,1,8932,37,0.41,0.3,0.57,False
+2019,ltv_band,61-70,2,5582,26,0.47,0.32,0.68,True
+2019,ltv_band,71-80,3,19183,96,0.5,0.41,0.61,False
+2019,ltv_band,81-90,4,6476,34,0.53,0.38,0.73,False
+2019,ltv_band,91-95,5,7508,49,0.65,0.49,0.86,False
+2019,ltv_band,above 95,6,2196,22,1.0,0.66,1.51,True
+2019,mortgage_insurance,any,1,16148,103,0.64,0.53,0.77,False
+2019,mortgage_insurance,none,2,33729,161,0.48,0.41,0.56,False
+2019,occupancy,I,1,3404,11,0.32,0.18,0.58,True
+2019,occupancy,P,2,44496,245,0.55,0.49,0.62,False
+2019,occupancy,S,3,1977,8,0.4,0.21,0.8,True
+2019,property_type,CO,1,4082,21,0.51,0.34,0.79,True
+2019,property_type,CP,2,77,0,0.0,0.0,4.75,True
+2019,property_type,MH,3,195,4,2.05,0.8,5.15,True
+2019,property_type,PU,4,14200,57,0.4,0.31,0.52,False
+2019,property_type,SF,5,31323,182,0.58,0.5,0.67,False
+2019,units_band,1,1,48826,255,0.52,0.46,0.59,False
+2019,units_band,2-4,2,1051,9,0.86,0.45,1.62,True
