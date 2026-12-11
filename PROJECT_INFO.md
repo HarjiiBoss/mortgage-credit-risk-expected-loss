@@ -1,7 +1,5 @@
 # Mortgage Credit Risk & Expected Loss
 
-<!-- Project charter. This is the one place where the Phase 0 scoping decisions are recorded: business question, hypotheses, metrics, decision rules, scope, risks and assumptions. Other documents link here instead of repeating them. -->
-
 ---
 
 # Project Overview
@@ -14,10 +12,10 @@
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
 | Playbook | v3.16.1 |
-| Status | Phase 0 — Scoping |
+| Status | Phase 0 complete; Phase 1 next |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |
-| Last Updated | 2026-12-10 |
+| Last Updated | 2026-12-11 |
 
 ---
 
@@ -420,7 +418,7 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 # Planned Workflow
 
-- [ ] Phase 0 — Scoping & Project Setup
+- [x] Phase 0 — Scoping & Project Setup
 - [ ] Phase 1 — Data Loading, Cleaning & Exploration
 - [ ] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection

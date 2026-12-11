@@ -8,9 +8,9 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-12-10 |
-| Completed | |
+| Completed | 2026-12-11 |
 | Owner | Taofeek Salami |
 | Branch | `phase-0-scoping` |
 
@@ -108,6 +108,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 | Prior exposure check | Searched earlier chats for data rows seen before the rules were set | The author confirmed no other file was opened and no published rates were read |
 | Scaffolding check | Read the dry run and `new_project.py`, and found the module loop renaming the repository | The author fixed it in Playbook v3.16.1 and the dry run was repeated |
 | Connection test command | Wrote the DuckDB connection check | It failed on DuckDB 2.0.1 (`.fetchone()` removed); the author ran the corrected command and confirmed the output |
+| Supporting documents | Drafted the security notes, glossary, documentation index and README sections from the agreed decisions | The author corrected the glossary (AUC and KS spelled out) and the reproducibility step (unzipping), and reviewed each file in `git diff` |
 | This document | Drafted the text from the agreed decisions and the commit history | Reviewed by the author in `git diff` before commit |
 
 ---
@@ -116,49 +117,47 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 ## Business
 
-- [ ] Business problem clearly defined
-- [ ] Business question documented
-- [ ] Success criteria agreed
-- [ ] Stakeholders identified
-- [ ] Project scope established
+- [x] Business problem clearly defined: PROJECT_INFO.md → Business Problem
+- [x] Business question documented: PROJECT_INFO.md → Primary Business Question
+- [x] Success criteria agreed: PROJECT_INFO.md → Success Criteria
+- [x] Stakeholders identified: PROJECT_INFO.md → Stakeholders (roles, not a real organisation)
+- [x] Project scope established: PROJECT_INFO.md → Scope
 - [x] Decision rules set before data access (experiments) (not applicable: observational project, no randomised change)
-- [ ] Analysis rules set before any outcome data, each with its reason (observational projects)
+- [x] Analysis rules set before any outcome data, each with its reason (observational projects): PROJECT_INFO.md → Analysis Rules, committed 10–11 December 2026 before any outcome data was computed (Blinding)
 
 ## Data
 
-- [ ] Required dataset identified
-- [ ] Data ownership and licence confirmed
-- [ ] Data availability verified
+- [x] Required dataset identified: PROJECT_INFO.md → Available Data
+- [x] Data ownership and licence confirmed: Freddie Mac dataset terms recorded in PROJECT_INFO.md → Available Data and docs/security_notes.md
+- [x] Data availability verified: all 14 files present and their SHA-256 checksums matched (`new_project.py`, 10 December 2026)
 
 ## Technical
 
-- [ ] Repository structure created
-- [ ] Development environment configured
-- [ ] Version control initialised and pushed
-- [ ] Database connection verified
+- [x] Repository structure created: `new_project.py`, Playbook v3.16.1
+- [x] Development environment configured: `.venv` with Python 3.13.9 and `requirements.txt`
+- [x] Version control initialised and pushed: private repository, `phase-0-scoping` pushed
+- [x] Database connection verified: DuckDB 2.0.1, 11 December 2026 (Environment Setup)
 
 ## Documentation
 
-- [ ] PROJECT_INFO.md completed
-- [ ] README initialised: Progress, Reproducibility steps and Documentation table
-- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
-- [ ] Phase documentation updated
-- [ ] Assumption register started
-- [ ] Security notes started
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
+- [x] PROJECT_INFO.md completed
+- [x] README initialised: Progress, Reproducibility steps and Documentation table
+- [x] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
+- [x] Phase documentation updated
+- [x] Assumption register started: A-001 to A-005
+- [x] Security notes started
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 0` passes
 
 ## Credit Risk module
 
-Method detail: analyst-knowledge-base `04-credit-risk/`.
-
-- [ ] Define default before looking at default rates: the event (for example 90+ days past due, charge-off or repossession), the observation point and the outcome window. Write it into `PROJECT_INFO.md`; every rate in the project uses it.
-- [ ] Name the unit (borrower, loan or account) and the population exclusions.
-- [ ] List the money fields the data has (balance, limit, recoveries, losses). Without them, say in the charter that expected loss cannot be computed, rather than building a proxy and calling it exposure.
+- [x] Define default before looking at default rates: the event (for example 90+ days past due, charge-off or repossession), the observation point and the outcome window. Write it into `PROJECT_INFO.md`; every rate in the project uses it. PROJECT_INFO.md → Analysis Rules → Default; Observation point and outcome window
+- [x] Name the unit (borrower, loan or account) and the population exclusions. PROJECT_INFO.md → Analysis Rules → Unit; Population exclusions
+- [x] List the money fields the data has (balance, limit, recoveries, losses). Without them, say in the charter that expected loss cannot be computed, rather than building a proxy and calling it exposure. PROJECT_INFO.md → Available Data → Money fields; expected loss can be computed
 
 ---
 
 # Phase Outcome
 
-<!-- Two to four sentences: what Phase 0 settled and whether the project is ready for Phase 1. Note any checklist item moved to a later phase and why. -->
+Phase 0 fixed the question, scope, default definition, outcome window, population, samples, size rules, band edges, twelve metrics and the blinding statement in PROJECT_INFO.md before any outcome data was computed; the dated commits on `phase-0-scoping` show the order. DuckDB is set up and the dataset checksums match. Five data assumptions (A-001 to A-005) are open and are checked in Phase 1 and Phase 2. The project is ready for Phase 1.

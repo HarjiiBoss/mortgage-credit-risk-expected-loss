@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 0 in progress. Findings will be added when the project is complete.
+> **Status:** Phase 0 complete. Phase 1 (data loading and cleaning) is next; findings will be added when the project is complete.
 
 ---
 
@@ -44,7 +44,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 
 # Progress
 
-- [ ] Phase 0 — Scoping & Project Setup
+- [x] Phase 0 — Scoping & Project Setup
 - [ ] Phase 1 — Data Loading, Cleaning & Exploration
 - [ ] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection
@@ -111,9 +111,3 @@ mortgage-credit-risk-expected-loss/
 # License
 
 The code and documentation in this repository are released under the MIT License. The Freddie Mac data is not included and is subject to Freddie Mac's dataset terms: personal or internal use, with aggregated results publishable and no re-posting of the data.
-
----
-
-## Corrections
-
-<!-- Dated notes of any figure corrected after publication: what changed, old and new values, and why. Delete this section until there is one. -->

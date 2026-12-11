@@ -22,7 +22,7 @@ This register tracks every significant assumption in the project, from when it i
 
 | ID | Reason for High Risk | Mitigation Plan |
 |----|----------------------|-----------------|
-| | | |
+| A-005 | LGD feeds the expected loss rate that sets the cut-off; if unresolved defaults would lose more, the cut-off is set too low | Unresolved defaults counted by vintage in Phase 2; LGD reported by vintage; the limitation stated beside every expected loss figure |
 
 ---
 
