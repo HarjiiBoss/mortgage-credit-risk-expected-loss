@@ -15,7 +15,7 @@
 - [x] No database credentials committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
 - [x] No access tokens committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
 - [x] No confidential client data committed: not applicable, no client data is used
-- [ ] Personally identifiable information (PII) reviewed: no direct identifiers according to the user guide; checked against the files in Phase 1
+- [x] Personally identifiable information (PII) reviewed: no direct identifiers according to the user guide, confirmed against the files on 11 December 2026: every postal code has three characters, every `loan_id` has the documented PYYQnXXXXXXX form, and no seller or servicer name contains an "@", a web address or seven or more digits in a row (0 failing rows; `outputs/pii_check.csv`)
 - [x] Dataset anonymized where required: not required; the publisher removes direct identifiers
 
 ---

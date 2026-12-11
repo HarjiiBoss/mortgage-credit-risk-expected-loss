@@ -1,0 +1,5 @@
+check_name,failing_rows,rows_checked
+postal code not three characters,0,350000
+loan_id not in the documented PYYQnXXXXXXX form,0,350000
+"seller name with @, a web address or 7+ digits",0,350000
+"servicer name with @, a web address or 7+ digits",0,19007302

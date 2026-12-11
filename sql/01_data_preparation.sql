@@ -900,3 +900,28 @@ UNION ALL SELECT 'ltv', 'orig_rate', corr(ltv, orig_rate) FROM dev
 UNION ALL SELECT 'dti', 'orig_rate', corr(dti, orig_rate) FROM dev
 UNION ALL SELECT 'orig_upb', 'orig_rate', corr(orig_upb, orig_rate) FROM dev
 UNION ALL SELECT 'orig_term', 'orig_rate', corr(orig_term, orig_rate) FROM dev;
+
+-- @step 19: personal-data check
+-- =============================================================================
+-- Confirms from the files what the user guide says: no field identifies a
+-- borrower. Postal codes have three characters; loan_id has the documented
+-- form (product letter, two-digit year, Q, quarter, seven assigned digits);
+-- the free-text fields (seller and servicer names) hold no "@", web address
+-- or run of seven or more digits. Each value is a count of rows that fail.
+-- =============================================================================
+CREATE OR REPLACE TABLE check_pii AS
+SELECT 'postal code not three characters' AS check_name,
+       COUNT(*) FILTER (WHERE length(postal_code) <> 3) AS failing_rows, COUNT(*) AS rows_checked
+FROM raw_origination
+UNION ALL
+SELECT 'loan_id not in the documented PYYQnXXXXXXX form',
+       COUNT(*) FILTER (WHERE NOT regexp_full_match(loan_id, '[A-Z][0-9]{2}Q[1-4][0-9]{7}')), COUNT(*)
+FROM raw_origination
+UNION ALL
+SELECT 'seller name with @, a web address or 7+ digits',
+       COUNT(*) FILTER (WHERE regexp_matches(seller_name, '@|https?://|www\.|[0-9]{7,}')), COUNT(*)
+FROM raw_origination
+UNION ALL
+SELECT 'servicer name with @, a web address or 7+ digits',
+       COUNT(*) FILTER (WHERE regexp_matches(servicer_name, '@|https?://|www\.|[0-9]{7,}')), COUNT(*)
+FROM raw_performance;
