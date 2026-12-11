@@ -25,6 +25,7 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | 2.2 Portfolio overview | `sql/02_business_analysis.sql` steps 1–2 | `03_business_analysis.ipynb` | Loans, code 96 loans left out, Relief Refinance loans, original balance and medians of the main origination fields by vintage; no outcome (`p2_overview.csv`). Loans plus code 96 loans give 50,000 per vintage, and loans by sample match `sample_counts.csv` from Phase 1 |
 | 2.3 Default rates by vintage and band | `sql/02_business_analysis.sql` steps 3–4 | `03_business_analysis.ipynb` | 24-month default rate with defaults, loans, 95% Wilson interval and small-segment flag, by vintage and by band and era, and the expected-order check (`p2_default_by_vintage.csv`, `p2_default_by_band.csv`, `p2_default_by_band_vintage.csv`, `p2_expected_order.csv`) |
 | 2.4 Vintage curves | `sql/02_business_analysis.sql` step 5 | `03_business_analysis.ipynb` | Cumulative default rate by month since First Payment Date (months 1–24) for each vintage, drawn in two panels in the notebook (`p2_vintage_curves.csv`). Checked: no default falls outside months 1–24, and month 24 equals each vintage's 24-month default count |
+| 2.5 Roll rates | `sql/02_business_analysis.sql` step 6 | `03_business_analysis.ipynb` | Month-to-month transitions between arrears buckets and exits inside the outcome window, one matrix per era (`p2_roll_rates.csv`), with the transitions left out by era (`p2_roll_rate_checks.csv`). Checked: every transition is used or counted as left out, and each row's transitions add up to its total |
 
 ---
 
@@ -73,6 +74,26 @@ Source: `p2_default_by_band.csv` (by era) and `p2_expected_order.csv`. Flagged s
 - **Other fields (no expected order):** loans with mortgage insurance default at a higher rate than loans without, 6.88% against 2.55% in the crisis vintages and 0.77% against 0.46% post-crisis, an association only. Channel code T holds 65,235 crisis loans and none in 2018–2019.
 - **Expected-order check:** all 20 neighbouring pairs in the crisis vintages and 17 of 19 post-crisis are in the expected order; the two exceptions are the LTV and CLTV pairs above. "Not available" bands are left out of the check.
 
+## 3. Roll rates
+
+Share of loans in each bucket in month $t$ that are in each state in month $t+1$, months 1–24 of the window. Selected cells (full matrices in `p2_roll_rates.csv`):
+
+| From | To | Crisis | Modelling vintages | Post-crisis |
+|------|----|-------:|-------------------:|------------:|
+| 30 | Current (cure) | 39.02% | 55.38% | 57.73% |
+| 30 | 60 | 20.29% | 10.06% | 10.97% |
+| 60 | 90 | 46.43% | 31.66% | 31.88% |
+| 90 | Current (cure) | 6.60% | 12.22% | 15.73% |
+| 90 | 120+ | 68.80% | 52.63% | 54.24% |
+| 120+ | 120+ | 90.33% | 82.81% | 84.89% |
+| 90, loan-months in the row | | 5,881 | 589 | 483 |
+
+- In every era, more than half of the loans at 90 days are at 120+ the next month, and at most 15.73% return to current. A 30-day loan is far more likely to cure: 39.02% in the crisis vintages and more than 55% in the later ones.
+- Loans in the crisis vintages roll forward more and cure less at every stage than loans in the later vintages.
+- Credit events within the window are rare: the highest monthly rate is 3.83%, from 120+ in the crisis vintages.
+- Transitions left out because either month is a forbearance or disaster month: none in the crisis vintages, 3,310 of 2,149,621 in the modelling vintages and 36,290 of 1,874,121 post-crisis. Seven crisis transitions have no record for the next calendar month and are left out.
+
+Source: `p2_roll_rates.csv`, `p2_roll_rate_checks.csv`.
 ---
 
 # Charts
@@ -107,6 +128,9 @@ Source: `p2_default_by_band.csv` (by era) and `p2_expected_order.csv`. Flagged s
 - Vintage default rates include Relief Refinance and pandemic-window loans, so they are not the development or out-of-time default rates.
 - Band tables pool three crisis vintages and two post-crisis vintages; the per-vintage tables are in `p2_default_by_band_vintage.csv`.
 - Rates are compared descriptively; no difference here is tested.
+- The 90 and 120+ rows of the roll-rate matrices rest on fewer than 1,400 loan-months in the modelling and post-crisis eras (483 for the post-crisis 90 row), so those cells are less precise than the crisis ones.
+- The 2018–2019 windows cross Freddie Mac's change of accounting cycle in May 2019 (user guide), which may shift transitions around that month.
+- No crisis-era month carries a forbearance or disaster flag in the data, so the forbearance rule leaves nothing out for those vintages.
 
 ---
 
@@ -132,6 +156,12 @@ Source: `p2_default_by_band.csv` (by era) and `p2_expected_order.csv`. Flagged s
 - **Decision:** every default rate is reported with its defaults, loans and a 95% Wilson score interval ($z = 1.96$); segments under the minimum size are flagged (Analysis Rules → Minimum segment size).
 - **Alternatives considered:** the normal-approximation (Wald) interval has zero width when a segment has no defaults, so 0 of 300 would read as certain; the exact Clopper–Pearson interval is wider than needed at these sample sizes.
 - **How to read the result:** the interval shows how precisely a rate is measured. Where two bands' intervals overlap, the table is not read as showing a difference between them; this is not a significance test.
+
+### Roll-rate buckets and periods
+
+- **Decision:** buckets Current, 30, 60, 90 and 120+, with exits Paid off (code 01), Credit event (codes 02, 03, 09, 15 or status RA) and Other exit; transitions between consecutive calendar months inside the outcome window (months 1–24), one matrix per era; transitions where either month is a forbearance or disaster month left out and counted.
+- **Alternatives considered:** stopping at 90+ would hide what happens after the default point; following loans to the end of the data would mix ages and include the pandemic for the crisis loans; keeping forbearance months would show roll-forwards that the default rule does not count.
+- **How to read the result:** each row shows where loans in that bucket are one month later; a high 90 to 120+ share with little cure supports 90+ days as the default point.
 
 ### Expected-order check
 

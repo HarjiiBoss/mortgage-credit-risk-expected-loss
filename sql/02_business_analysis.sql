@@ -8,7 +8,8 @@ Last Updated : 2026-12-11
 
 Phase        : Phase 2 - Business Analysis
 Purpose      : Describe default by vintage and by band, with numerators,
-               denominators and 95% Wilson intervals, and vintage curves.
+               denominators and 95% Wilson intervals; vintage curves;
+               roll rates.
 Status       : Draft
 
 Business Question
@@ -197,3 +198,78 @@ SELECT
     COUNT(*) FILTER (WHERE defaulted AND date_diff('month', first_payment, default_month) + 1 NOT BETWEEN 1 AND 24)
         AS defaults_outside_months_1_24
 FROM p2_loans;
+
+-- @step 6: roll rates
+-- =============================================================================
+-- Month-to-month transitions inside the outcome window (months 1 to 24), one
+-- matrix per era. A loan's state in month t is its arrears bucket: Current (0),
+-- 30 (1), 60 (2), 90 (3) or 120+ (4 or more months delinquent). In month t + 1
+-- it is a bucket or an exit: Paid off (code 01), Credit event (code 02, 03, 09
+-- or 15, or status RA) or Other exit (any other code). Only consecutive calendar
+-- months count. Transitions where either month is a forbearance or disaster
+-- month are left out and counted (Analysis Rules -> Forbearance and disaster
+-- months).
+-- =============================================================================
+CREATE OR REPLACE TABLE p2_transitions AS
+WITH months AS (
+    SELECT
+        l.era, p.loan_id, p.period, p.month_on_book, p.status, p.months_delinquent,
+        p.zero_balance_code, p.forbearance_or_disaster,
+        LEAD(p.period) OVER w AS next_period,
+        LEAD(p.status) OVER w AS next_status,
+        LEAD(p.months_delinquent) OVER w AS next_months_delinquent,
+        LEAD(p.zero_balance_code) OVER w AS next_code,
+        LEAD(p.forbearance_or_disaster) OVER w AS next_forbearance
+    FROM clean_performance p
+    JOIN p2_loans l USING (loan_id)                  -- leaves out code 96 loans
+    WHERE p.month_on_book <= 24                      -- only window months are needed
+    WINDOW w AS (PARTITION BY p.loan_id ORDER BY p.period)
+)
+SELECT
+    era, loan_id, month_on_book,
+    CASE WHEN months_delinquent = 0 THEN 'Current'
+         WHEN months_delinquent = 1 THEN '30'
+         WHEN months_delinquent = 2 THEN '60'
+         WHEN months_delinquent = 3 THEN '90'
+         ELSE '120+' END AS from_bucket,
+    CASE WHEN next_period IS NULL OR next_period <> CAST(period + INTERVAL 1 MONTH AS DATE) THEN NULL
+         WHEN next_code = '01' THEN 'Paid off'
+         WHEN next_code IN ('02', '03', '09', '15') OR next_status = 'RA' THEN 'Credit event'
+         WHEN next_code IS NOT NULL THEN 'Other exit'
+         WHEN next_months_delinquent = 0 THEN 'Current'
+         WHEN next_months_delinquent = 1 THEN '30'
+         WHEN next_months_delinquent = 2 THEN '60'
+         WHEN next_months_delinquent = 3 THEN '90'
+         ELSE '120+' END AS to_state,                -- NULL: no record for the next calendar month
+    forbearance_or_disaster OR COALESCE(next_forbearance, false) AS forbearance_month
+FROM months
+WHERE month_on_book BETWEEN 1 AND 23                 -- month t + 1 is at most month 24
+  AND zero_balance_code IS NULL                      -- the loan is still active in month t
+  AND status <> 'RA';
+
+CREATE OR REPLACE TABLE p2_roll_rates AS
+WITH counted AS (
+    SELECT era, from_bucket, to_state, COUNT(*) AS transitions
+    FROM p2_transitions
+    WHERE to_state IS NOT NULL AND NOT forbearance_month
+    GROUP BY era, from_bucket, to_state
+)
+SELECT
+    era, from_bucket, to_state, transitions,
+    SUM(transitions) OVER (PARTITION BY era, from_bucket) AS from_total,
+    ROUND(100.0 * transitions / SUM(transitions) OVER (PARTITION BY era, from_bucket), 2) AS rate_pct
+FROM counted
+ORDER BY era, list_position(['Current', '30', '60', '90', '120+'], from_bucket),
+         list_position(['Current', '30', '60', '90', '120+', 'Paid off', 'Credit event', 'Other exit'], to_state);
+
+-- What was left out, by era.
+CREATE OR REPLACE TABLE p2_roll_rate_checks AS
+SELECT
+    era,
+    COUNT(*) AS transitions_in_window,
+    COUNT(*) FILTER (WHERE to_state IS NOT NULL AND NOT forbearance_month) AS transitions_used,
+    COUNT(*) FILTER (WHERE to_state IS NOT NULL AND forbearance_month) AS left_out_forbearance_or_disaster,
+    COUNT(*) FILTER (WHERE to_state IS NULL) AS left_out_no_next_month
+FROM p2_transitions
+GROUP BY era
+ORDER BY era;
