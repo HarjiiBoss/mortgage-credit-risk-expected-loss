@@ -177,24 +177,50 @@ Set before any outcome data was examined.
 
 | Metric | Business Meaning | Notes |
 |---------|------------------|-------|
-| | | |
+| 24-month default rate (primary) | Share of loans that default within 24 months of their first payment | Definition: Analysis Rules (Default; Observation point and outcome window) |
+| Expected loss rate by risk band (primary) | Expected credit loss per dollar lent in each risk band; what the cut-off acts on | An input to pricing, not a price; method set in Phase 3 |
+| Cumulative vintage default rate (secondary) | How defaults build up month by month after first payment, for each vintage | Months a vintage has not reached are left blank, not zero |
+| Roll rates (secondary) | Share of loans moving between arrears buckets from one month to the next | Buckets set in Phase 2 |
+| LGD (secondary) | Share of the balance at default that is lost, on resolved defaults | Definition: Analysis Rules (LGD; Resolved default) |
+| AUC and Gini (secondary) | How well the score ranks loans that defaulted above loans that did not | Gini = 2 × AUC − 1 |
+| KS (secondary) | Largest gap between the score distributions of defaulted and non-defaulted loans | Reported with AUC, not instead of it |
+| Decline, refer and accept shares at the cut-off; default rate among accepted loans (secondary) | How many applications the cut-off would turn away or refer, and the risk of those it accepts | Cut-off set in Phase 4 on training data |
+| Calibration (guardrail) | Predicted against observed default rate by score band | A score is not called a probability of default unless calibration holds |
+| PSI (guardrail) | Shift in the distribution of the score or a field against the development sample | Out-of-time results are read with their PSI; thresholds set in Phase 3 |
+| EAD (supporting) | Balance owed in the first default month | Definition: Analysis Rules (EAD) |
+| Late-payment rate, ever 60+ days (supporting) | Share of loans 60 or more days late at least once in the window | Kept separate from the default rate (Credit Risk module) |
 
 <!-- For each metric, add a block answering the ten questions of the Business Metric Design Framework (Playbook Principle 6). Phase 2 checks the unit, denominator and time window. -->
 
-## [Metric name] ([primary / secondary / guardrail])
+## 24-month default rate (primary)
 
 | Question | Answer |
 |----------|--------|
-| What is measured? | |
-| Why does it matter? | |
-| How is it calculated? | |
-| What is one unit? | |
-| What is the denominator? | |
-| Over what time window? | |
-| In what units or currency? | |
-| What assumptions exist? | |
-| What are the limitations? | |
-| How will decisions change? | |
+| What is measured? | The share of loans that meet the Default rule within their outcome window |
+| Why does it matter? | It is what the probability-of-default score predicts, and the basic measure of credit quality by vintage and segment |
+| How is it calculated? | Loans with a default in their window ÷ loans in the population whose window is fully observed, with a 95% Wilson interval. Loans that end early without defaulting stay in the denominator as not defaulted |
+| What is one unit? | One loan (`loan_id`) |
+| What is the denominator? | Loans in the population after the exclusions in Analysis Rules, whose 24-month window is fully observed (A-002) |
+| Over what time window? | From the loan's First Payment Date to 23 months after it, inclusive |
+| In what units or currency? | Percentage of loans |
+| What assumptions exist? | Delinquency status during forbearance (A-001); data reaching every 2019 window (A-002); no default in months before acquisition (A-003); few modifications before 90+ days (A-004) |
+| What are the limitations? | Counts loans, not borrowers; covers loans Freddie Mac acquired only; forbearance flags exist only from January 2014; months with status XX count toward neither outcome |
+| How will decisions change? | Bands and segments with a higher rate are candidates for decline or referral; differences between vintages are described, not attributed to a cause |
+
+## Expected loss rate by risk band (primary)
+
+| Question | Answer |
+|----------|--------|
+| What is measured? | Expected credit loss on the loans in a risk band, as a percentage of their original balance |
+| Why does it matter? | The cut-off is set on the loss a band is expected to cause, not only on how often it defaults; reported as an input to pricing, not a price |
+| How is it calculated? | Probability of default for the band × LGD × EAD, divided by the band's total original balance. How LGD and EAD are applied to loans at origination is set in Phase 3 (LGD, EAD and expected loss method) |
+| What is one unit? | One risk band of the scorecard |
+| What is the denominator? | Total original balance of the loans in the band |
+| Over what time window? | Default within the 24-month outcome window; losses followed to resolution |
+| In what units or currency? | Percentage of original balance (US dollars lost per $100 lent) |
+| What assumptions exist? | The score is calibrated (calibration guardrail); LGD measured on resolved defaults applies to the band's loans (to be registered in Phase 3) |
+| What are the limitations? | A 24-month expected loss, not a lifetime one; Actual Loss excludes modification costs; unresolved defaults are left out of LGD; amounts are nominal |
+| How will decisions change? | Bands above the cut-off criterion set in Phase 3 are declined or referred |
 
 ---
 
