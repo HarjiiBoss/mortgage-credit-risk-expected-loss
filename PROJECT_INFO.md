@@ -154,11 +154,9 @@ Set before any outcome data was examined.
 
 # Available Data
 
-<!-- Copy source, licence, access date and integrity check from data/raw/SOURCE.txt and data/raw/SHA256SUMS.txt (Playbook Phase 1 → Dataset Library). -->
-
 | Dataset | Source | Publisher/uploader | Refresh Frequency | Status |
 |----------|--------|--------------------|-------------------|--------|
-| | | | | |
+| Freddie Mac Single-Family Loan-Level Dataset, sample files: one origination file and one monthly performance file per origination year, 2006–2008 and 2016–2019 (14 pipe-delimited text files with no header row; July 2026 file layout) | [Freddie Mac Single-Family Loan-Level Dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset), sample files (free registration) | Freddie Mac | Updated with each release; the user guide describes it as a living dataset that may be corrected. This project uses the copy downloaded on 29 October 2026 | Downloaded 29 October 2026. Terms: personal or internal use; code and aggregated results may be published, no loan-level data or anything it can be recreated from. SHA-256 checked by `new_project.py` on 10 December 2026 against `data/raw/SHA256SUMS.txt`; the files are linked into `data/raw/` and not committed |
 
 **Money fields:** original UPB; Current Actual UPB, interest-bearing UPB and deferred (non-interest-bearing) UPB each month; Zero Balance Removal UPB; and, at property disposition, delinquent accrued interest, net sale proceeds, MI and non-MI recoveries, expenses (legal, maintenance, taxes and insurance, miscellaneous) and Actual Loss (filled for Zero Balance Codes 02, 03, 09 and 15). Modification costs are disclosed separately. A mortgage has no credit limit, so exposure is the balance. Expected loss can therefore be computed from real balances and losses (Analysis Rules: EAD, LGD, Resolved default). Field list from the July 2026 user guide; Phase 1 confirms each field is populated as documented.
 

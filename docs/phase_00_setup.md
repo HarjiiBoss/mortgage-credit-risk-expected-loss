@@ -1,8 +1,6 @@
 # Phase 0 — Scoping & Project Setup
 
-This document records what was done and decided during Phase 0. The scoping decisions themselves (business question, hypotheses, metrics, decision rules, scope, risks and assumptions) are kept in [PROJECT_INFO.md](../PROJECT_INFO.md) so they exist in one place only.
-
-<!-- Record what happened here and link to PROJECT_INFO.md for the decisions. Do not copy charter content into this file. -->
+This document records what was done and decided during Phase 0. The scoping decisions themselves (business question, analysis rules, metrics, scope, risks and assumptions) are kept in [PROJECT_INFO.md](../PROJECT_INFO.md) so they exist in one place only.
 
 ---
 
@@ -10,8 +8,8 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-10 |
 | Completed | |
 | Owner | Taofeek Salami |
 | Branch | `phase-0-scoping` |
@@ -20,13 +18,22 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 # Decisions Made
 
-<!-- One row per decision. State the decision in one line and point to the section of PROJECT_INFO.md that holds it. -->
-
 | Decision | Where it is recorded |
 |----------|----------------------|
-| | PROJECT_INFO.md → |
-
-<!-- For experiments, state whether all decision rules were set before the dataset was downloaded or examined. -->
+| Question and decision: decline or refer at an origination cut-off, with expected loss by risk band as an input to pricing | PROJECT_INFO.md → Primary Business Question |
+| What is covered and what is out of scope | PROJECT_INFO.md → Scope |
+| Default: 90+ days, REO acquisition, or a credit-loss termination (codes 02, 03, 09, 15) | PROJECT_INFO.md → Analysis Rules → Default |
+| Observation point at origination; 24-month window from First Payment Date | PROJECT_INFO.md → Analysis Rules → Observation point and outcome window |
+| Loans ending early without default count as not defaulted; forbearance and disaster months do not count toward 90+ | PROJECT_INFO.md → Analysis Rules → Loans that end early; Forbearance and disaster months |
+| Unit is the loan; code 96 defects excluded; Relief Refinance loans descriptive only | PROJECT_INFO.md → Analysis Rules → Unit; Population exclusions |
+| EAD, LGD and resolved default | PROJECT_INFO.md → Analysis Rules → EAD; LGD; Resolved default |
+| Development 2016, out-of-time 2017, with a minimum-defaults fallback | PROJECT_INFO.md → Analysis Rules → Development and out-of-time samples |
+| Minimum segment size and Wilson intervals | PROJECT_INFO.md → Analysis Rules → Minimum segment size |
+| Descriptive band edges and expected order | PROJECT_INFO.md → Analysis Rules → Descriptive bands |
+| What was seen before the rules were set | PROJECT_INFO.md → Analysis Rules → Blinding |
+| Twelve metrics and their roles | PROJECT_INFO.md → Planned Success Metrics |
+| Framing as a lender's credit-risk team; stakeholders as roles | PROJECT_INFO.md → Business Context; Stakeholders |
+| No formal hypothesis tests; experiment-only Decision Rules section removed | This document → Issues and Resolutions |
 
 ---
 
@@ -34,51 +41,74 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 | Component | Setting |
 |-----------|---------|
-| Repository | `mortgage-credit-risk-expected-loss`, created with `new_project.py` from Playbook v3.16.1 |
+| Repository | `mortgage-credit-risk-expected-loss`, created with `new_project.py` from Playbook v3.16.1 with `--module credit-risk` and `--extra-packages duckdb` |
 | Branching | Work on `phase-N-description` branches, merged into `main` by pull request |
-| Python | Version in a project virtual environment (`.venv`), packages from `requirements.txt` |
-| Database / warehouse | |
-| Authentication | |
-| Configuration | `.env` (not committed) holds local settings. `.env.example` is committed as a template |
-| Connection test | |
+| Python | 3.13.9 in a project virtual environment (`.venv`), packages from `requirements.txt` |
+| Database / warehouse | DuckDB 2.0.1, run inside the Python process; database file `data/processed/freddie_sflld.duckdb`, ignored by Git (`data/processed/*`) |
+| Authentication | None for the data: local files linked into `data/raw/` |
+| Configuration | No settings are read yet; `.env.example` holds only template comments and is removed in Phase 5 if that is still true |
+| Connection test | 11 December 2026: `duckdb.connect` opened `data/processed/freddie_sflld.duckdb` and `SELECT 1` returned `[(1,)]` (DuckDB 2.0.1); `git check-ignore` confirms the file is ignored |
 
 ---
 
 # Issues and Resolutions
 
-<!-- Problems met during setup and how each was resolved. Delete the row if there were none. -->
-
 | Issue | What happened | Resolution |
 |-------|---------------|------------|
-| | | |
-
----
-
-# Concept Notes
-
-<!-- Short explanations of concepts used for the first time in this project, written for a reader who has not met them. Delete this section if not needed. -->
+| Repository named after the module | In Playbook v3.16.0, `new_project.py --module` named the GitHub repository `credit-risk` (seen in the dry run) | Logged in issue #2; fixed in Playbook v3.16.1, and the project was scaffolded from v3.16.1 |
+| SQL engine package not added | The template `requirements.txt` has no DuckDB, and the Quick Start does not say how to add it for a file-based project | Added with `--extra-packages duckdb`; gap logged in issue #2 |
+| No playbook version in the charter | The PROJECT_INFO template has no field for the playbook version | Playbook row added to Project Overview; logged in issue #2 |
+| Experiment-only sections | The charter template carries Decision Rules and Hypotheses for experiments | Both removed: the project is observational and plans no formal tests |
+| EAD at termination | While defining the EAD metric, the first EAD rule did not cover loans whose first default month is their termination month, when the balance is removed | Rule amended before any data was read to use Zero Balance Removal UPB in that month |
+| Connection test failed on the first run | The check used `.fetchone()` on a query result; DuckDB 2.0 removed it from relations | Re-run with `.fetchall()`; notebooks use `.fetchall()` or `.df()` |
 
 ---
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
+### Default definition and outcome window
 
-### [Method, rule or definition]
+- **Decision:** a loan defaults at the first of: 90 or more days delinquent, REO acquisition, or termination with a credit-loss code (02, 03, 09, 15), within 24 months from First Payment Date. Loans that pay off or are sold as reperforming without an earlier default count as not defaulted.
+- **Alternatives considered:** 180 days delinquent matches loss more closely but gives fewer events and departs from the 90-day standard most lenders report against; credit events alone are rare and late. A 12-month window misses most mortgage default; a 36-month window would carry 2017 loans into 2020. Excluding loans that pay off early would raise the default rate.
+- **How to read the result:** every default rate in the project is a 24-month rate on this definition, so rates are comparable across vintages and bands but are not lifetime rates.
 
-- **Decision:** what was used, with its settings
-- **Alternatives considered:** and why they were not used
-- **How to read the result:** what the output means for the business question, and its limits
+### Forbearance and disaster months
+
+- **Decision:** months flagged for forbearance or disaster-related delinquency do not count toward the 90-day condition; credit events and REO acquisition still count.
+- **Alternatives considered:** counting every 90-day month would measure enrolment in the 2020–21 relief programmes; reporting the exclusion only as a sensitivity check would leave that effect in the headline rates.
+- **How to read the result:** 2018–2019 rates exclude relief-programme arrears; the number of loans the rule reclassifies is reported, and forbearance before January 2014 cannot be identified.
+
+### Population and samples
+
+- **Decision:** the unit is the loan; loans with a confirmed defect before any credit event are excluded; Relief Refinance loans are described but not used to build or test the score. The score is built on 2016 loans and tested on a random hold-out and on 2017 loans, with a fallback if 2016 has fewer than 300 defaults.
+- **Alternatives considered:** pooling 2016–2017 and testing on 2018 would test under pandemic conditions; building on crisis vintages would model lending that a current cut-off does not govern.
+- **How to read the result:** out-of-time results show how the score holds one year later under comparable conditions; crisis and later vintages show population shift, not score performance.
+
+### Exposure, loss and resolved defaults
+
+- **Decision:** EAD is the balance in the first default month (the removal balance when that month is the termination); LGD is Actual Loss ÷ EAD on resolved defaults, exposure-weighted; a default is resolved when it ends in a credit-loss termination with a recorded loss, or pays off after default at a loss of 0.
+- **Alternatives considered:** dividing by the removal balance would leave EAD and LGD on different bases; adding modification costs would mix a published figure with a constructed one; leaving out defaults that paid off would overstate LGD.
+- **How to read the result:** PD × LGD × EAD reconciles to recorded losses; LGD excludes modification costs and rests on resolved defaults, which may differ from those still unresolved (A-005).
+
+### Segment size and descriptive bands
+
+- **Decision:** a segment with fewer than 30 defaults or 300 loans is flagged; every rate carries a 95% Wilson interval. Bands use fixed underwriting thresholds, with the expected order written before any rate is seen.
+- **Alternatives considered:** a loan-count rule alone ignores how low mortgage default rates are; quintile bands would carry no meaning for a credit committee and would shift between vintages.
+- **How to read the result:** flagged segments are shown but not ranked; a band out of the expected order is explained, not smoothed away.
 
 ---
 
 # AI Assistance
 
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
-
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
-| | | |
+| Scope and workflow guide | Drafted the scope and the Project 12 workflow guide, with options for each decision | The author chose the framing and made four changes to the scope (decline or refer, the forbearance item, the out-of-time item, the publishing line) and moved knowledge-base references out of the public repository |
+| Analysis Rules, metric blocks and assumption register | Set out options and trade-offs for each rule, drafted the wording, and wrote the agreed text into `PROJECT_INFO.md` and `docs/assumption_register.md` | Each option was chosen by the author, several with corrections (credit-loss codes, window wording, A-002, the forbearance reason, the risks and constraints); each change was listed by section, read in `git diff` and committed by the author |
+| Dataset documentation facts | Read the July 2026 user guide for status codes, zero-balance codes, loss fields and flag dates | Recorded as documentation-based; each is checked against the data in Phase 1 |
+| Prior exposure check | Searched earlier chats for data rows seen before the rules were set | The author confirmed no other file was opened and no published rates were read |
+| Scaffolding check | Read the dry run and `new_project.py`, and found the module loop renaming the repository | The author fixed it in Playbook v3.16.1 and the dry run was repeated |
+| Connection test command | Wrote the DuckDB connection check | It failed on DuckDB 2.0.1 (`.fetchone()` removed); the author ran the corrected command and confirmed the output |
+| This document | Drafted the text from the agreed decisions and the commit history | Reviewed by the author in `git diff` before commit |
 
 ---
 
