@@ -420,3 +420,133 @@ FROM late
 JOIN raw_performance p ON p.loan_id = late.loan_id AND ym(p.period) = late.first_period
 GROUP BY 1, 2
 ORDER BY 1, 2;
+
+-- @step 9: origination profile, numeric fields
+-- =============================================================================
+-- Every numeric origination field by vintage: blanks, the user guide's
+-- "Not Available" code, values that are not numbers, values outside the
+-- documented range, and the minimum, median and maximum of the remaining values.
+-- Ranges and codes are from the July 2026 user guide; CLTV and LTV use the
+-- widest documented range (1-998), since the guide's narrower ranges apply to
+-- loans up to 2018 Q1 only. A field with no documented range has NULL bounds.
+-- =============================================================================
+CREATE OR REPLACE TABLE profile_numeric AS
+WITH spec(field, na_code, doc_min, doc_max) AS (
+    VALUES
+        ('fico',            '9999', 300,  850),
+        ('vantage_score_4', '9999', 300,  850),
+        ('mi_pct',          '999',  0,    55),
+        ('num_units',       '99',   1,    4),
+        ('cltv',            '999',  1,    998),
+        ('ltv',             '999',  1,    998),
+        ('dti',             '999',  0,    65),
+        ('num_borrowers',   '99',   1,    NULL),
+        ('orig_upb',        NULL,   NULL, NULL),
+        ('orig_rate',       NULL,   NULL, NULL),
+        ('orig_term',       NULL,   NULL, NULL)
+), long_values AS (
+    -- One row per loan and field; INCLUDE NULLS keeps blanks so they can be counted.
+    SELECT * FROM (
+        SELECT substr(source_file, 8, 4) AS vintage, fico, vantage_score_4, mi_pct, num_units,
+               cltv, ltv, dti, num_borrowers, orig_upb, orig_rate, orig_term
+        FROM raw_origination
+    ) UNPIVOT INCLUDE NULLS (value FOR field IN (
+        fico, vantage_score_4, mi_pct, num_units, cltv, ltv, dti, num_borrowers, orig_upb, orig_rate, orig_term
+    ))
+), typed AS (
+    SELECT l.vintage, l.field, l.value, s.na_code, s.doc_min, s.doc_max,
+           CASE WHEN l.value IS NOT NULL AND l.value IS DISTINCT FROM s.na_code
+                THEN TRY_CAST(l.value AS DOUBLE) END AS num
+    FROM long_values l JOIN spec s USING (field)
+)
+SELECT
+    vintage,
+    field,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE value IS NULL) AS blank,
+    COUNT(*) FILTER (WHERE value = na_code) AS na_code_count,
+    ANY_VALUE(na_code) AS na_code,
+    COUNT(*) FILTER (WHERE value IS NOT NULL AND value IS DISTINCT FROM na_code AND num IS NULL) AS not_numeric,
+    COUNT(*) FILTER (WHERE num < doc_min OR num > doc_max) AS outside_documented_range,
+    ANY_VALUE(doc_min) AS doc_min,
+    ANY_VALUE(doc_max) AS doc_max,
+    MIN(num) AS min_value,
+    MEDIAN(num) AS median_value,
+    MAX(num) AS max_value
+FROM typed
+GROUP BY vintage, field
+ORDER BY field, vintage;
+
+-- @step 10: origination profile, coded and text fields
+-- =============================================================================
+-- Value counts for the coded fields, blanks shown as "(blank)". Fields with
+-- many values (state, postal code, MSA, seller) get a count of distinct values
+-- and blanks instead.
+-- =============================================================================
+CREATE OR REPLACE TABLE profile_categorical AS
+WITH long_values AS (
+    SELECT * FROM (
+        SELECT substr(source_file, 8, 4) AS vintage, first_time_homebuyer, occupancy, channel,
+               prepay_penalty, amortization_type, property_type, loan_purpose, super_conforming,
+               special_program, harp_indicator, valuation_method, interest_only
+        FROM raw_origination
+    ) UNPIVOT INCLUDE NULLS (value FOR field IN (
+        first_time_homebuyer, occupancy, channel, prepay_penalty, amortization_type, property_type, loan_purpose, super_conforming, special_program, harp_indicator, valuation_method, interest_only
+    ))
+)
+SELECT vintage, field, COALESCE(value, '(blank)') AS value, COUNT(*) AS loans
+FROM long_values
+GROUP BY ALL
+ORDER BY field, value, vintage;
+
+CREATE OR REPLACE TABLE profile_text AS
+WITH long_values AS (
+    SELECT * FROM (
+        SELECT substr(source_file, 8, 4) AS vintage, property_state, postal_code, msa, seller_name
+        FROM raw_origination
+    ) UNPIVOT INCLUDE NULLS (value FOR field IN (
+        property_state, postal_code, msa, seller_name
+    ))
+)
+SELECT vintage, field,
+       COUNT(DISTINCT value) AS distinct_values,
+       COUNT(*) FILTER (WHERE value IS NULL) AS blank,
+       COUNT(*) FILTER (WHERE field = 'postal_code' AND value = '000') AS unknown_code_000
+FROM long_values
+GROUP BY ALL
+ORDER BY field, vintage;
+
+-- @step 11: CLTV below LTV
+-- =============================================================================
+-- Combined LTV includes every lien, so it cannot be below LTV. Counted where
+-- both are numbers and neither is the "Not Available" code.
+-- =============================================================================
+CREATE OR REPLACE TABLE check_cltv_ltv AS
+SELECT substr(source_file, 8, 4) AS vintage,
+       COUNT(*) FILTER (WHERE TRY_CAST(cltv AS DOUBLE) < TRY_CAST(ltv AS DOUBLE)) AS cltv_below_ltv,
+       COUNT(*) FILTER (WHERE TRY_CAST(cltv AS DOUBLE) IS NOT NULL AND cltv <> '999'
+                          AND TRY_CAST(ltv AS DOUBLE) IS NOT NULL AND ltv <> '999') AS both_available
+FROM raw_origination
+WHERE cltv <> '999' AND ltv <> '999'
+GROUP BY 1
+ORDER BY 1;
+
+-- @step 12: DTI "Not Available" and LTV or CLTV above 105, by Relief Refinance
+-- =============================================================================
+-- The user guide gives Relief Refinance (HARP) loans a DTI of 999 and allows
+-- them LTV and CLTV from 1 to 998, while other loans up to 2018 Q1 run 6-105
+-- (LTV). Counting these values for Relief Refinance and other loans separately
+-- shows how many fall in the scorecard population, which excludes Relief
+-- Refinance loans (Analysis Rules -> Population exclusions).
+-- =============================================================================
+CREATE OR REPLACE TABLE check_relief_refinance_values AS
+SELECT
+    substr(source_file, 8, 4) AS vintage,
+    CASE WHEN harp_indicator = 'Y' THEN 'Relief Refinance' ELSE 'Other' END AS loan_group,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE dti = '999') AS dti_not_available,
+    COUNT(*) FILTER (WHERE ltv <> '999' AND TRY_CAST(ltv AS DOUBLE) > 105) AS ltv_above_105,
+    COUNT(*) FILTER (WHERE cltv <> '999' AND TRY_CAST(cltv AS DOUBLE) > 105) AS cltv_above_105
+FROM raw_origination
+GROUP BY 1, 2
+ORDER BY 1, 2;

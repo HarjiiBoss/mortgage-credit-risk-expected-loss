@@ -75,7 +75,7 @@ Evaluate data quality before making any changes.
 
 ## Missing Values
 
-Summary:
+No origination field has blanks except MSA and special program, whose blanks have documented meanings (see Inconsistent Categories). Missing values arrive as the user guide's "Not Available" codes: DTI 999 for 31 to 2,528 loans per vintage, credit score 9999 for 0 to 46, and LTV, CLTV, borrowers and first-time buyer for 0 to 23 (`outputs/profile_numeric.csv`, `outputs/profile_categorical.csv`). In 2016–2019 the DTI code falls almost entirely on Relief Refinance loans: 2,525 of 2,528 in 2016, 1,804 of 1,806 in 2017, 511 of 513 in 2018 and 30 of 31 in 2019, leaving 1 to 3 per vintage in the scorecard population; in 2006–2008, which have no Relief Refinance loans, 1,026 to 1,124 per vintage (`outputs/relief_refinance_values.csv`). VantageScore 4.0 is "Not Available" for every loan. Each code becomes its own "Not available" category with a flag, never imputed (`docs/cleaning_log.md`).
 
 ---
 
@@ -93,13 +93,17 @@ Every delinquency status is a documented code (two or three digits, RA or XX). N
 
 ## Outliers
 
-Summary:
+No value lies outside the user guide's documented range in any field, no value expected to be numeric is non-numeric, and no CLTV is below its LTV (`outputs/profile_numeric.csv`, `outputs/cltv_below_ltv.csv`). Original terms run from 60 to 480 months in 2006–2008 and 96 to 360 months in 2016–2019, and original balances from $9,000 to $1,397,000; these are kept as recorded.
 
 ---
 
 ## Inconsistent Categories
 
-Summary:
+- MSA is blank for 4,574 to 11,356 loans per vintage; the user guide defines a blank as not in an MSA or unknown, so it becomes that category.
+- Special program is blank for every 2006–2008 loan and 44,331 to 48,942 per vintage in 2016–2019; it is disclosed only for loans funded on or after 1 March 2015, so a blank means "None or not disclosed".
+- Channel T (third party, not specified) appears only in 2006–2008 (29,538, 26,720 and 9,506 loans) and not from 2016, so channel categories are not comparable across eras.
+- LTV and CLTV above 105 occur in 2016–2018 only among Relief Refinance loans (LTV: 148, 90 and 24 loans), within the range the user guide allows them; CLTV above 105 also occurs for 4, 1 and 1 other loans in 2006–2008, within the 6–200 range documented for those years.
+- Amortization type (FRM), interest-only (N) and, in 2016–2019, prepayment penalty (N) have one value; valuation method is "Not Available" for every loan up to 2016. These five fields and VantageScore are left out of the analysis (`docs/cleaning_log.md` → Variables Removed).
 
 ---
 
