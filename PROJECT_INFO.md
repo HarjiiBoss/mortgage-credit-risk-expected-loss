@@ -63,26 +63,6 @@ A probability-of-default score built on origination fields is combined with loss
 
 ---
 
-# Decision Rules
-
-<!-- For experiments. Set before the data is downloaded or examined (Playbook Part II, Phase 0). Include: significance level, minimum effect of interest (δ) or why none could be justified, what each outcome means, whether guardrails can block the decision, and whether the author had seen published results for this dataset. Delete this section if the project does not test a change. -->
-
-Set before any data was examined.
-
-**Significance level:**
-
-**Minimum effect of interest:**
-
-| Outcome | Rule | Reason |
-|---------|------|--------|
-| | | |
-
-**Guardrail:**
-
-**Blinding:**
-
----
-
 # Analysis Rules
 
 Set before any outcome data was examined.

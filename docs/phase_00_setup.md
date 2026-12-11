@@ -91,7 +91,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 - [ ] Success criteria agreed
 - [ ] Stakeholders identified
 - [ ] Project scope established
-- [ ] Decision rules set before data access (experiments)
+- [x] Decision rules set before data access (experiments) (not applicable: observational project, no randomised change)
 - [ ] Analysis rules set before any outcome data, each with its reason (observational projects)
 
 ## Data
