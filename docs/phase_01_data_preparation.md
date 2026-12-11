@@ -1,16 +1,8 @@
 # Phase 1 — Data Loading, Cleaning & Exploration
 
-<!-- This document records all activities completed during **Phase 1 — Data Loading, Cleaning & Exploration**. The objective of this phase is to understand the available evidence, evaluate data quality, prepare the dataset for analysis, and generate initial hypotheses. -->
-
----
-
 # Phase Objective
 
-Understand the dataset before attempting to answer business questions.
-
-The purpose of exploratory work is **not** to produce business conclusions.
-
-It is to understand the evidence available for later analysis.
+Load the 14 sample files without changing them, check that they are the documented files in the documented shape, test the assumptions behind the Analysis Rules, and build a clean loan-level layer for Phase 2. No business conclusion is drawn in this phase.
 
 ---
 
@@ -18,50 +10,52 @@ It is to understand the evidence available for later analysis.
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-11 |
 | Completed | |
 | Owner | Taofeek Salami |
-| Last Updated | 2026-12-10 |
+| Last Updated | 2026-12-11 |
 
 ---
 
 # Data Acquisition
 
-Document every dataset used during this phase.
-
 | Dataset | Source | Owner | Extraction Date | Refresh Frequency | Notes |
 |----------|--------|-------|-----------------|-------------------|------|
-| | | | | | |
+| Freddie Mac Single-Family Loan-Level Dataset, sample files 2006–2008 and 2016–2019 | [Freddie Mac](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset), July 2026 file layout | Freddie Mac | 29 October 2026 | Updated with each release; this project uses the copy downloaded on 29 October 2026 | Pipe-delimited text, no header row; one origination file and one monthly performance file per vintage |
 
 ## Provenance
 
 | File | Licence | Original Publisher | SHA-256 Checksum | Download Date | Row Count |
 |------|---------|--------------------|------------------|---------------|-----------|
-| | | | | | |
+| `sample_2006/sample_orig_2006.txt`, `sample_perf_2006.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 3,206,738 |
+| `sample_2007/sample_orig_2007.txt`, `sample_perf_2007.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 3,015,985 |
+| `sample_2008/sample_orig_2008.txt`, `sample_perf_2008.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 2,459,814 |
+| `sample_2016/sample_orig_2016.txt`, `sample_perf_2016.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 3,421,458 |
+| `sample_2017/sample_orig_2017.txt`, `sample_perf_2017.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 2,837,053 |
+| `sample_2018/sample_orig_2018.txt`, `sample_perf_2018.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 2,089,132 |
+| `sample_2019/sample_orig_2019.txt`, `sample_perf_2019.txt` | Freddie Mac dataset terms | Freddie Mac | Matches `data/raw/SHA256SUMS.txt` | 29 October 2026 | 50,000; 1,977,122 |
 
-<!-- The loading notebook stops if the checksum differs (Playbook Phase 1 → Data Provenance). -->
+Checksums are checked by `notebooks/01_data_loading.ipynb`, which stops on any difference (checked 11 December 2026). Row counts are origination rows; performance rows, from `outputs/raw_row_counts.csv`.
 
 ---
 
 # Dataset Overview
 
-Provide a high-level description of the dataset and its relevance to the business problem.
+Each vintage file holds a random sample of 50,000 loans that Freddie Mac acquired, with one row per loan of the details known at origination. Its performance file holds one row per loan per reporting month, from acquisition until the loan leaves the data, with the balance, delinquency status, workout flags and, for credit-event terminations, the loss components. The origination fields are the candidate predictors for the scorecard; the performance fields give the default, EAD and LGD defined in PROJECT_INFO.md → Analysis Rules. The raw layer keeps every value as text (`raw_origination`, `raw_performance` in `data/processed/freddie_sflld.duckdb`).
 
 ---
 
 # Initial Data Profiling
 
-Record the initial characteristics of the dataset before any modifications.
-
 | Item | Value |
 |------|-------|
-| Row Count | |
-| Column Count | |
-| Observation Unit | |
-| Time Coverage | |
-| Target Variable | |
-| Primary Identifier | |
+| Row Count | 50,000 loans per vintage file; 1,977,122 to 3,421,458 loan-months per performance file (`outputs/raw_row_counts.csv`) |
+| Column Count | 31 origination fields and 35 performance fields, as documented, plus `source_file` |
+| Observation Unit | Loan (origination); loan-month (performance) |
+| Time Coverage | Reporting months 2006-01 to 2026-06; First Payment Dates 2006-02 to 2021-06 (`outputs/raw_date_check.csv`) |
+| Target Variable | Default within the 24-month outcome window (PROJECT_INFO.md → Analysis Rules); built in the clean layer, not in the raw data |
+| Primary Identifier | `loan_id` (origination); `loan_id` and `period` (performance) |
 
 ---
 
@@ -87,13 +81,13 @@ Summary:
 
 ## Duplicate Records
 
-Summary:
+`loan_id` is unique within each origination file and across all seven, `loan_id` and `period` never repeat in the performance files, and every loan appears in both its origination and its performance file (`outputs/key_checks.csv`; the notebook stops on any repeated key).
 
 ---
 
 ## Invalid Values
 
-Summary:
+Every delinquency status is a documented code (two or three digits, RA or XX). No month inside any outcome window has status XX, so the XX part of the outcome-window rule does not apply (`outputs/structural_checks.csv`). The origination fields' coded values are reviewed with missing values.
 
 ---
 
@@ -111,7 +105,12 @@ Summary:
 
 ## Timestamp Integrity
 
-Summary:
+Every value of the six YYYYMM fields parses with the format `%Y%m` (0 failures; `outputs/raw_date_check.csv`). Points found:
+
+- First Payment Dates run past the origination year (to 2020-10 in the 2016 file and 2020-05 in the 2017 file); for modified, converted and construction-to-permanent loans the user guide resets the date to that event. Windows reaching March 2020: 5 loans from 2016 and 80 from 2017, left out of the development and out-of-time samples (Analysis Rules, revision 1.1).
+- Reporting months before the First Payment Date: 41,460 to 45,926 per vintage, outside every window; all but 0 to 35 per vintage are coded 00.
+- The Zero Balance Effective Date is later than its record's reporting month for 21 to 67 loans per vintage, and later than the last reporting month (2026-06) for 0 to 9; a termination is dated by its record's reporting month (Analysis Rules, revision 1.1).
+- The Due Date of Last Paid Installment is filled on 5,632 to 38,472 loan-months per vintage and falls after the reporting month on 130 to 1,459 of them; no rule uses it.
 
 ---
 
@@ -123,7 +122,7 @@ Summary:
 
 ## Other Data Quality Issues
 
-Summary:
+1,253 to 4,173 loans per vintage are first reported after their First Payment Date, so their earlier months are not in the data; all but 0 to 9 per vintage were current at their first record (A-003, `outputs/late_first_record.csv`). 63 to 516 loans per vintage end with Zero Balance Code 96 and are excluded; 2,525, 1,804, 511 and 30 Relief Refinance loans in the 2016–2019 vintages (none in 2006–2008) are kept for description only (Analysis Rules → Population exclusions).
 
 ---
 
@@ -257,23 +256,26 @@ Identify risks that may influence interpretation or later modelling.
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
+### Raw layer as text, with an independent line check
 
-### [Method, rule or definition]
+- **Decision:** the 14 files are loaded into DuckDB with every column as text, named from the July 2026 file layout, with quote handling off and a strict field count; each file is then read a second time as whole lines to count lines and separators.
+- **Alternatives considered:** letting DuckDB detect types would convert codes such as "01" to numbers and could turn bad values into blanks; loading into pandas would not fit the files comfortably in memory. Trusting the parser alone would leave its own errors unchecked.
+- **How to read the result:** the raw layer holds exactly what the files hold; every later conversion is a separate, counted step.
 
-- **Decision:** what was used, with its settings
-- **Alternatives considered:** and why they were not used
-- **How to read the result:** what the output means for the business question, and its limits
+### Structural checks before any outcome
+
+- **Decision:** keys, coverage, window observability, exclusions, date anomalies and the evidence for A-001 to A-004 are counted before any default rate; two rules were clarified from these counts (revision 1.1).
+- **Alternatives considered:** checking these alongside the first default rates would let the rates influence how the anomalies are handled.
+- **How to read the result:** the counts show how much each rule affects; the rule changes were made without sight of any outcome.
 
 ---
 
 # AI Assistance
 
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
-
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
-| | | |
+| Loading and structural-check SQL and notebooks | Wrote `sql/01_data_preparation.sql` steps 1–8 and the two notebooks, and tested the SQL on made-up rows | The author ran both notebooks from a restarted kernel; every check passed or was counted, `check_notebooks.py` reported no problems, and the column order was checked against the July 2026 file layout |
+| Reading the results | Read the saved notebook outputs and proposed the rule clarifications and assumption statuses | The author chose each option; the figures quoted here come from the files in `outputs/` |
 
 ---
 
