@@ -46,7 +46,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 | Python | 3.13.9 in a project virtual environment (`.venv`), packages from `requirements.txt` |
 | Database / warehouse | DuckDB 2.0.1, run inside the Python process; database file `data/processed/freddie_sflld.duckdb`, ignored by Git (`data/processed/*`) |
 | Authentication | None for the data: local files linked into `data/raw/` |
-| Configuration | No settings are read yet; `.env.example` holds only template comments and is removed in Phase 5 if that is still true |
+| Configuration | None: the project reads no settings or credentials (configuration files removed in Phase 2) |
 | Connection test | 11 December 2026: `duckdb.connect` opened `data/processed/freddie_sflld.duckdb` and `SELECT 1` returned `[(1,)]` (DuckDB 2.0.1); `git check-ignore` confirms the file is ignored |
 
 ---

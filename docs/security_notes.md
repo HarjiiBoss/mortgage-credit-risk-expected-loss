@@ -22,8 +22,7 @@
 
 # Environment Configuration
 
-- [x] `.env` file created (if required): created from `.env.example`; the project reads no settings yet
-- [x] `.env` included in `.gitignore`
+- [x] No configuration file needed: the project reads no settings or credentials
 - [x] Secrets loaded securely: not applicable, the project uses no credentials
 - [x] Local environment tested: DuckDB connection test, 11 December 2026 (docs/phase_00_setup.md)
 
@@ -31,7 +30,7 @@
 
 # Repository Security
 
-- [x] `.gitignore` verified: raw and processed data, `.env`, and DuckDB database files are ignored; `git check-ignore` confirmed the database file on 11 December 2026
+- [x] `.gitignore` verified: raw and processed data and DuckDB database files are ignored; `git check-ignore` confirmed the database file on 11 December 2026
 - [x] Raw data excluded where appropriate: the sample files are linked into `data/raw/` and ignored; only `SOURCE.txt` and `SHA256SUMS.txt` are committed
 - [ ] Processed data reviewed before commit: checked at each phase close
 - [x] Large files handled appropriately: the pre-commit hook blocks files over 5 MB

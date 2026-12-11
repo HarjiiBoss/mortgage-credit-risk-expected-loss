@@ -84,7 +84,6 @@ mortgage-credit-risk-expected-loss/
 ├── sql/               # SQL scripts, run in numbered order
 ├── tableau/           # Dashboard files
 ├── tools/             # Check tools copied from the Data Analysis Playbook
-├── .env.example       # Template for local configuration
 ├── PROJECT_INFO.md    # Project charter
 ├── README.md
 └── requirements.txt

@@ -7,7 +7,6 @@ scipy
 statsmodels
 scikit-learn
 jupyterlab
-python-dotenv
 sqlalchemy
 openpyxl
 pre-commit
