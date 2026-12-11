@@ -9,7 +9,7 @@ Last Updated : 2026-12-11
 Phase        : Phase 2 - Business Analysis
 Purpose      : Describe default by vintage and by band, with numerators,
                denominators and 95% Wilson intervals; vintage curves;
-               roll rates.
+               roll rates; late-payment rate; the forbearance rule's effect.
 Status       : Draft
 
 Business Question
@@ -273,3 +273,74 @@ SELECT
 FROM p2_transitions
 GROUP BY era
 ORDER BY era;
+
+-- @step 7: late-payment rate and the forbearance rule's effect
+-- =============================================================================
+-- Late-payment rate, ever 60+ days (PROJECT_INFO.md -> Planned Success Metrics):
+-- loans 60 or more days delinquent (status 02 or higher, or RA) in at least one
+-- window month that is not a forbearance or disaster month. Reported under its
+-- own name; it is not a default rate.
+-- Forbearance rule effect: the Default rule recomputed as if forbearance and
+-- disaster months counted toward condition (a), compared with the rule as set.
+-- =============================================================================
+-- A loan first reported after its window ended has no window month; it stays in
+-- the population as not late and not defaulted, as in the Default rule (A-003).
+CREATE OR REPLACE TABLE p2_loan_window_flags AS
+SELECT
+    l.vintage, l.era, l.loan_id, l.defaulted, l.default_month,
+    COUNT(p.period) AS window_months,
+    COALESCE(BOOL_OR((p.months_delinquent >= 2 OR p.status = 'RA') AND NOT p.forbearance_or_disaster), false)
+        AS late_60,
+    -- First default month if forbearance and disaster months counted (conditions a, b, c).
+    MIN(p.period) FILTER (WHERE p.months_delinquent >= 3 OR p.status = 'RA'
+                             OR p.zero_balance_code IN ('02', '03', '09', '15'))
+        AS default_month_without_rule
+FROM p2_loans l
+LEFT JOIN clean_performance p ON p.loan_id = l.loan_id AND p.in_window
+GROUP BY l.vintage, l.era, l.loan_id, l.defaulted, l.default_month;
+
+-- Loans with no window month, by vintage: those first reported after the window
+-- ended (with how late), and those with no performance record at all from the
+-- First Payment Date on.
+CREATE OR REPLACE TABLE p2_no_window_loans AS
+SELECT
+    f.vintage,
+    COUNT(*) AS loans_without_window_month,
+    COUNT(*) FILTER (WHERE first_record.month_on_book IS NOT NULL) AS first_reported_after_window,
+    COUNT(*) FILTER (WHERE first_record.month_on_book IS NULL) AS no_performance_record,
+    MIN(first_record.month_on_book) AS earliest_first_record_month,
+    MAX(first_record.month_on_book) AS latest_first_record_month
+FROM p2_loan_window_flags f
+LEFT JOIN (SELECT loan_id, MIN(month_on_book) AS month_on_book
+           FROM clean_performance GROUP BY loan_id) first_record USING (loan_id)
+WHERE f.window_months = 0
+GROUP BY f.vintage
+ORDER BY f.vintage;
+
+CREATE OR REPLACE TABLE p2_late_payment_by_vintage AS
+SELECT
+    vintage, era,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE late_60) AS late_60_loans,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE late_60) / COUNT(*), 2) AS late_60_rate_pct,
+    ROUND(100 * wilson_lo(COUNT(*) FILTER (WHERE late_60)::DOUBLE, COUNT(*)::DOUBLE), 2) AS ci_low_pct,
+    ROUND(100 * wilson_hi(COUNT(*) FILTER (WHERE late_60)::DOUBLE, COUNT(*)::DOUBLE), 2) AS ci_high_pct,
+    COUNT(*) FILTER (WHERE late_60 AND NOT defaulted) AS late_60_not_defaulted,
+    COUNT(*) FILTER (WHERE defaulted AND NOT late_60) AS defaulted_not_late_60
+FROM p2_loan_window_flags
+GROUP BY vintage, era
+ORDER BY vintage;
+
+CREATE OR REPLACE TABLE p2_forbearance_effect AS
+SELECT
+    vintage, era,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE defaulted) AS defaults_with_rule,
+    COUNT(*) FILTER (WHERE default_month_without_rule IS NOT NULL) AS defaults_without_rule,
+    COUNT(*) FILTER (WHERE default_month_without_rule IS NOT NULL AND NOT defaulted) AS reclassified_not_defaulted,
+    COUNT(*) FILTER (WHERE defaulted AND default_month_without_rule < default_month) AS default_month_later_with_rule,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE defaulted) / COUNT(*), 2) AS default_rate_with_rule_pct,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE default_month_without_rule IS NOT NULL) / COUNT(*), 2) AS default_rate_without_rule_pct
+FROM p2_loan_window_flags
+GROUP BY vintage, era
+ORDER BY vintage;

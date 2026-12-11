@@ -1,0 +1,8 @@
+vintage,era,loans,late_60_loans,late_60_rate_pct,ci_low_pct,ci_high_pct,late_60_not_defaulted,defaulted_not_late_60
+2006,crisis,49772,1589,3.19,3.04,3.35,688,0
+2007,crisis,49484,3135,6.34,6.12,6.55,925,2
+2008,crisis,49620,2426,4.89,4.7,5.08,670,1
+2016,modelling vintages,49937,483,0.97,0.89,1.06,235,0
+2017,modelling vintages,49895,617,1.24,1.14,1.34,301,0
+2018,"post-crisis, descriptive",49883,563,1.13,1.04,1.23,268,0
+2019,"post-crisis, descriptive",49877,473,0.95,0.87,1.04,209,0

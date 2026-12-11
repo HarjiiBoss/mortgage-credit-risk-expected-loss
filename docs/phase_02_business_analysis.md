@@ -26,6 +26,8 @@ All queries run against the clean layer (`clean_loans`, `clean_performance`) bui
 | 2.3 Default rates by vintage and band | `sql/02_business_analysis.sql` steps 3–4 | `03_business_analysis.ipynb` | 24-month default rate with defaults, loans, 95% Wilson interval and small-segment flag, by vintage and by band and era, and the expected-order check (`p2_default_by_vintage.csv`, `p2_default_by_band.csv`, `p2_default_by_band_vintage.csv`, `p2_expected_order.csv`) |
 | 2.4 Vintage curves | `sql/02_business_analysis.sql` step 5 | `03_business_analysis.ipynb` | Cumulative default rate by month since First Payment Date (months 1–24) for each vintage, drawn in two panels in the notebook (`p2_vintage_curves.csv`). Checked: no default falls outside months 1–24, and month 24 equals each vintage's 24-month default count |
 | 2.5 Roll rates | `sql/02_business_analysis.sql` step 6 | `03_business_analysis.ipynb` | Month-to-month transitions between arrears buckets and exits inside the outcome window, one matrix per era (`p2_roll_rates.csv`), with the transitions left out by era (`p2_roll_rate_checks.csv`). Checked: every transition is used or counted as left out, and each row's transitions add up to its total |
+| 2.6 Late-payment rate | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Share of loans 60 or more days delinquent at least once in the window, forbearance and disaster months not counted, by vintage with 95% Wilson intervals (`p2_late_payment_by_vintage.csv`). Loans with no window month counted by vintage (`p2_no_window_loans.csv`) |
+| 2.7 Forbearance rule effect | `sql/02_business_analysis.sql` step 7 | `03_business_analysis.ipynb` | Default rule recomputed as if forbearance and disaster months counted, against the rule as set, by vintage (`p2_forbearance_effect.csv`). Checked: loan and default counts match step 2.3, and defaults without the rule equal defaults with it plus the loans reclassified |
 
 ---
 
@@ -94,6 +96,42 @@ Share of loans in each bucket in month $t$ that are in each state in month $t+1$
 - Transitions left out because either month is a forbearance or disaster month: none in the crisis vintages, 3,310 of 2,149,621 in the modelling vintages and 36,290 of 1,874,121 post-crisis. Seven crisis transitions have no record for the next calendar month and are left out.
 
 Source: `p2_roll_rates.csv`, `p2_roll_rate_checks.csv`.
+
+## 4. Late-payment rate (ever 60+ days)
+
+This is not a default rate: it counts loans that reached 60 or more days delinquent in the window, including those that cured.
+
+| Vintage | Late 60+ | Loans | Late-payment rate | 95% interval | Late 60+, not defaulted |
+|---------|---------:|------:|------------------:|-------------:|------------------------:|
+| 2006 | 1,589 | 49,772 | 3.19% | 3.04–3.35% | 688 |
+| 2007 | 3,135 | 49,484 | 6.34% | 6.12–6.55% | 925 |
+| 2008 | 2,426 | 49,620 | 4.89% | 4.70–5.08% | 670 |
+| 2016 | 483 | 49,937 | 0.97% | 0.89–1.06% | 235 |
+| 2017 | 617 | 49,895 | 1.24% | 1.14–1.34% | 301 |
+| 2018 | 563 | 49,883 | 1.13% | 1.04–1.23% | 268 |
+| 2019 | 473 | 49,877 | 0.95% | 0.87–1.04% | 209 |
+
+- In every vintage the late-payment rate is about 1.4 to 2.0 times the 24-month default rate; the difference is loans that reached 60+ days and did not default in the window.
+- Three crisis defaults (2 in 2007, 1 in 2008) never reached 60+ days; they defaulted through a termination code.
+
+Source: `p2_late_payment_by_vintage.csv`.
+
+## 5. Effect of the forbearance rule
+
+The Default rule does not count forbearance and disaster months toward the 90+ condition. Recomputed as if those months counted:
+
+| Vintage | Defaults with the rule | Defaults without it | Loans reclassified as not defaulted | Defaults moved to a later month | Rate with / without |
+|---------|-----------------------:|--------------------:|------------------------------------:|--------------------------------:|--------------------:|
+| 2006–2008 | 4,870 | 4,870 | 0 | 0 | unchanged |
+| 2016 | 248 | 326 | 78 | 52 | 0.50% / 0.65% |
+| 2017 | 316 | 391 | 75 | 54 | 0.63% / 0.78% |
+| 2018 | 295 | 1,257 | 962 | 44 | 0.59% / 2.52% |
+| 2019 | 264 | 2,269 | 2,005 | 117 | 0.53% / 4.55% |
+
+- The rule changes no crisis-vintage outcome: forbearance flags exist only from January 2014 (dataset documentation).
+- For 2018 and 2019 the rule separates default rates of 0.59% and 0.53% from 2.52% and 4.55%; with the rule, both are within 0.1 percentage points of the 2016–2017 rates. The 2018–2019 rates are read together with this table.
+
+Source: `p2_forbearance_effect.csv`.
 ---
 
 # Charts
@@ -119,6 +157,7 @@ Source: `p2_roll_rates.csv`, `p2_roll_rate_checks.csv`.
 - Step 3.2: fix a minimum number of defaults per weight-of-evidence bin before any binning.
 - Step 3.2: whether weight-of-evidence binning on the development sample merges LTV and CLTV 61–70 with 71–80 if the same flatness appears there.
 - Step 3.2: no 2018–2019 loan has a DTI above 50; check the dataset documentation before DTI is scored and monitored against those vintages.
+- Step 3.2: whether loans with no observed window month (28 to 353 per vintage, `p2_no_window_loans.csv`) are left out of the development and out-of-time samples. They are in every Phase 2 rate as not defaulted, under the Default rule and A-003; their window outcome is assumed, not observed.
 - Step 3.4: set the loss-severity cap rule on principle, before Phase 4 computes expected loss. Phase 2 reports loss severity uncapped.
 
 ---
@@ -130,7 +169,8 @@ Source: `p2_roll_rates.csv`, `p2_roll_rate_checks.csv`.
 - Rates are compared descriptively; no difference here is tested.
 - The 90 and 120+ rows of the roll-rate matrices rest on fewer than 1,400 loan-months in the modelling and post-crisis eras (483 for the post-crisis 90 row), so those cells are less precise than the crisis ones.
 - The 2018–2019 windows cross Freddie Mac's change of accounting cycle in May 2019 (user guide), which may shift transitions around that month.
-- No crisis-era month carries a forbearance or disaster flag in the data, so the forbearance rule leaves nothing out for those vintages.
+- No crisis-era month carries a forbearance or disaster flag: the flags exist only from January 2014 (dataset documentation), so the forbearance rule leaves nothing out for those vintages.
+- 28 to 353 loans per vintage have no month inside their window and count as not defaulted and not late: 27 to 335 per vintage (2006–2017) are first reported 25 to 149 months after their First Payment Date, and 18 to 66 per vintage have records only before their First Payment Date (`p2_no_window_loans.csv`; every loan has performance records, `key_checks.csv`).
 
 ---
 
