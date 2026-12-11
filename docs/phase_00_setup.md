@@ -148,7 +148,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 - [x] Security notes started
 - [x] Methods Explained filled in for every method, rule or definition used in this phase
 - [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 0` passes
+- [x] `python3 tools/check_phase.py 0` passes: 11 December 2026, all checks PASS
 
 ## Credit Risk module
 

@@ -10,10 +10,10 @@
 
 # Sensitive Information Review
 
-- [ ] No passwords committed
-- [ ] No API keys committed
-- [ ] No database credentials committed
-- [ ] No access tokens committed
+- [x] No passwords committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
+- [x] No API keys committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
+- [x] No database credentials committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
+- [x] No access tokens committed: `check_phase.py 0` ran every pre-commit hook on every file, including detect private key and Detect secrets, all passed (11 December 2026)
 - [x] No confidential client data committed: not applicable, no client data is used
 - [ ] Personally identifiable information (PII) reviewed: no direct identifiers according to the user guide; checked against the files in Phase 1
 - [x] Dataset anonymized where required: not required; the publisher removes direct identifiers
