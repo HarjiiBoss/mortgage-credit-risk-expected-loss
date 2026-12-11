@@ -61,11 +61,14 @@ Each vintage file holds a random sample of 50,000 loans that Freddie Mac acquire
 
 # Variable Summary
 
-Document the major variable groups within the dataset.
-
 | Variable Group | Description |
 |---------------|-------------|
-| | |
+| Borrower | Credit score, DTI, number of borrowers, first-time homebuyer; known at origination |
+| Loan | Original balance, rate, term, LTV, CLTV, mortgage insurance %, purpose, channel, seller, special program, super-conforming flag; known at origination |
+| Property | Property type, units, occupancy, state, three-digit postal code, MSA; known at origination |
+| Monthly performance | Balance, delinquency status, loan age, modification and workout flags, forbearance and disaster flags, Estimated LTV, current rate, servicer; recorded after origination |
+| Termination and loss | Zero Balance Code and date, removal balance, accrued interest, sale proceeds, recoveries, expenses, Actual Loss, modification costs; recorded at the loan's end |
+| Clean-layer outcome | Default flag, month and condition, EAD, resolved, loss, LGD, sample (`clean_loans`) |
 
 ---
 
@@ -120,7 +123,12 @@ Every value of the six YYYYMM fields parses with the format `%Y%m` (0 failures; 
 
 ## Potential Data Leakage
 
-Summary:
+The score may use only fields known when the loan is originated (Analysis Rules → Observation point and outcome window). Fields that fail that test, and are never predictors:
+
+- Every monthly performance field: balances, delinquency status, loan age, remaining months, modification and step-rate flags, payment deferral, forbearance and disaster flags, Estimated LTV, current rate, servicer name, and all zero-balance and loss fields.
+- The outcome fields built from them in the clean layer: default flag, default month and condition, EAD, final record, resolved, loss and LGD.
+- First Payment Date and Maturity Date: the user guide resets the First Payment Date to the modification, conversion or construction-to-permanent date for those loans, so both can carry information from after origination. They define the outcome window and are not predictors.
+- Sample and exclusion flags (`sample`, `pandemic_window`, `defect_96`): they describe how the data is split, not the borrower. Relief Refinance loans are outside the scorecard population, so `relief_refinance` and the Pre-HARP loan number do not enter the score either.
 
 ---
 
@@ -180,33 +188,31 @@ Confirm supporting documentation has been maintained throughout this phase.
 
 ## Univariate Analysis
 
-Summarize key distributional characteristics.
+Development sample, 71,117 loans (`outputs/dev_profile_numeric.csv`, `outputs/dev_profile_categories.csv`):
 
--
-
--
-
--
+- Credit score runs from 600 to 834 with a median of 757; 31.7% of loans are 780 and above, and 38 loans are below 620.
+- LTV has a median of 79 and a maximum of 100; 40.1% of loans are in the 71–80 band and 1.8% above 95. CLTV reaches 105.
+- DTI runs from 1 to 50 with a median of 36; 28.0% of loans are in the 37–43 band.
+- Original rate runs from 2.25% to 6.0% (median 3.875%); 72.9% of loans have no mortgage insurance.
+- Most loans are 360-month terms (the 25th percentile is 360), single-unit (97.7%) and owner-occupied (88.4%).
+- "Not available" values are rare in this sample: 4 credit scores, 3 DTIs and 2 first-time-buyer flags.
 
 ---
 
 ## Bivariate Analysis
 
-Summarize important relationships identified between variables.
+Pearson correlations between origination fields in the development sample (`outputs/dev_correlations.csv`); no outcome is involved:
 
--
-
--
-
--
+- LTV and CLTV: 0.986. They carry almost the same information.
+- LTV and mortgage insurance %: 0.648; term and rate: 0.581.
+- Credit score and rate: −0.256; credit score and DTI: −0.164; LTV and rate: 0.228.
+- Balance and rate: −0.015.
 
 ---
 
 ## Multivariate Analysis (if applicable)
 
-Summarize higher-order relationships explored during EDA.
-
--
+Not carried out in Phase 1; relationships between predictors are handled when predictors are chosen in Phase 3.
 
 -
 
@@ -216,29 +222,16 @@ Summarize higher-order relationships explored during EDA.
 
 # Initial Observations
 
-Record observations supported directly by the data.
-
-These observations should describe patterns rather than explain causes.
-
--
-
--
-
--
+- Some bands are small in the development sample: credit score below 620 (38 loans), co-operative (121) and manufactured housing (206) property types, and the "Not available" categories; they fall under the minimum segment size rule.
+- LTV and CLTV are nearly interchangeable in the development sample (correlation 0.986).
+- Channel T and special-program disclosure exist only in some vintages, so those categories are not comparable across eras.
+- DTI reaches 65 in 2006–2008 and 50 in 2016–2019 (`outputs/profile_numeric.csv`).
 
 ---
 
 # Initial Hypotheses
 
-Document hypotheses generated during exploration.
-
-These should guide later analysis and should **not** be presented as conclusions.
-
--
-
--
-
--
+None added from the data. The expected order of default rates across bands was fixed before any data was read (PROJECT_INFO.md → Analysis Rules → Descriptive bands) and is checked in Phase 2.
 
 ---
 

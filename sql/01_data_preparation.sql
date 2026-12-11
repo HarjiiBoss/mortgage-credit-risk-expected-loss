@@ -833,3 +833,70 @@ FROM no_ead n
 LEFT JOIN earlier e USING (loan_id)
 GROUP BY n.vintage
 ORDER BY n.vintage;
+
+-- @step 18: development sample profile (no outcome)
+-- =============================================================================
+-- Distributions of the origination fields in the development sample only, so
+-- what is learned here is learned from the data the score is built on. No
+-- default flag, default month, EAD, loss or LGD is read in this step.
+-- =============================================================================
+-- One row per development loan and numeric field; empty values are the "Not available" codes.
+CREATE OR REPLACE TABLE dev_numeric_long AS
+SELECT * FROM (
+    SELECT credit_score, ltv, cltv, dti, orig_upb, orig_rate, orig_term, mi_pct, num_units, num_borrowers
+    FROM clean_loans
+    WHERE sample = 'development'
+) UNPIVOT INCLUDE NULLS (value FOR field IN (
+    credit_score, ltv, cltv, dti, orig_upb, orig_rate, orig_term, mi_pct, num_units, num_borrowers
+));
+
+CREATE OR REPLACE TABLE dev_profile_numeric AS
+SELECT
+    field,
+    COUNT(*) AS loans,
+    COUNT(*) FILTER (WHERE value IS NULL) AS not_available,
+    MIN(value) AS min_value,
+    quantile_cont(value, 0.25) AS p25,
+    MEDIAN(value) AS median_value,
+    quantile_cont(value, 0.75) AS p75,
+    MAX(value) AS max_value
+FROM dev_numeric_long
+GROUP BY field
+ORDER BY field;
+
+-- Loans per category of every band and coded field in the development sample.
+CREATE OR REPLACE TABLE dev_profile_categories AS
+SELECT field, category, COUNT(*) AS loans
+FROM (
+    SELECT credit_score_band, ltv_band, cltv_band, dti_band, loan_amount_band, units_band,
+           borrowers_band, mortgage_insurance, first_time_homebuyer, occupancy, channel,
+           property_type, loan_purpose, special_program, super_conforming,
+           CASE WHEN msa = 'Not in an MSA or unknown' THEN msa ELSE 'In an MSA' END AS msa_group
+    FROM clean_loans
+    WHERE sample = 'development'
+) UNPIVOT (category FOR field IN (
+    credit_score_band, ltv_band, cltv_band, dti_band, loan_amount_band, units_band,
+    borrowers_band, mortgage_insurance, first_time_homebuyer, occupancy, channel,
+    property_type, loan_purpose, special_program, super_conforming, msa_group
+))
+GROUP BY ALL
+ORDER BY field, category;
+
+-- Pearson correlations between the numeric fields in the development sample,
+-- on loans where both values are available. Pairs that move together closely
+-- (LTV and CLTV, for example) matter when predictors are chosen in Phase 3.
+CREATE OR REPLACE TABLE dev_correlations AS
+WITH dev AS (
+    SELECT credit_score, ltv, cltv, dti, orig_upb, orig_rate, orig_term, mi_pct
+    FROM clean_loans WHERE sample = 'development'
+)
+SELECT 'credit_score' AS field_1, 'ltv' AS field_2, corr(credit_score, ltv) AS correlation FROM dev
+UNION ALL SELECT 'credit_score', 'dti', corr(credit_score, dti) FROM dev
+UNION ALL SELECT 'credit_score', 'orig_rate', corr(credit_score, orig_rate) FROM dev
+UNION ALL SELECT 'ltv', 'cltv', corr(ltv, cltv) FROM dev
+UNION ALL SELECT 'ltv', 'mi_pct', corr(ltv, mi_pct) FROM dev
+UNION ALL SELECT 'ltv', 'dti', corr(ltv, dti) FROM dev
+UNION ALL SELECT 'ltv', 'orig_rate', corr(ltv, orig_rate) FROM dev
+UNION ALL SELECT 'dti', 'orig_rate', corr(dti, orig_rate) FROM dev
+UNION ALL SELECT 'orig_upb', 'orig_rate', corr(orig_upb, orig_rate) FROM dev
+UNION ALL SELECT 'orig_term', 'orig_rate', corr(orig_term, orig_rate) FROM dev;
