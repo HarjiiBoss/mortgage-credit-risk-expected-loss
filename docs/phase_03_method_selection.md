@@ -10,8 +10,8 @@ This document records the methods chosen for Phase 4 and why. The business quest
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-12 |
 | Completed | |
 | Owner | Taofeek Salami |
 | Branch | `phase-3-method-selection` |
@@ -20,17 +20,23 @@ This document records the methods chosen for Phase 4 and why. The business quest
 
 # Timing of These Choices
 
-<!-- When the methods were chosen relative to the Phase 2 results, and which rules were already fixed in Phase 0 and are not changed here. Choose the standard method for the type of data, not one selected for the result. -->
+Every choice here is made after Phase 2. Phase 2 showed default rates by band for the crisis (2006–2008) and post-crisis (2018–2019) vintages only; no default rate by predictor has been computed on the development or out-of-time samples (2016–2017). The rules fixed in Phase 0 (PROJECT_INFO.md → Analysis Rules) are not changed here unless a revision is recorded.
+
+| Date | Choice | Phase 2 results it could draw on |
+|------|--------|----------------------------------|
+| 2026-12-12 | Minimum per weight-of-evidence bin: 30 defaults and 5% of training loans | None by predictor for 2016–2017; the number matches the Phase 0 minimum segment size |
 
 ---
 
 # Selected Methods
 
-<!-- One row per remaining question. Use the simplest method that answers it (Principle 2). Add a block below the table for any method that needs its settings explained. -->
-
 | Question | Method | Role |
 |----------|--------|------|
-| | | Primary / secondary / guardrail / exploratory |
+| 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below; further settings to follow in step 3.2) | Primary |
+
+**Scorecard settings**
+
+- Every weight-of-evidence bin holds at least 30 defaults and at least 5% of training loans. Bins below either minimum are merged with a neighbouring bin before any weight of evidence is used.
 
 ---
 
@@ -78,13 +84,11 @@ This document records the methods chosen for Phase 4 and why. The business quest
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
+### Minimum defaults and loans per weight-of-evidence bin
 
-### [Method, rule or definition]
-
-- **Decision:** what was used, with its settings
-- **Alternatives considered:** and why they were not used
-- **How to read the result:** what the output means for the business question, and its limits
+- **Decision:** at least 30 defaults and at least 5% of training loans in every bin, fixed before any binning.
+- **Alternatives considered:** 20 defaults per bin allows finer bins but gives each bin a less stable weight of evidence and departs from the project's Phase 0 minimum of 30; a 5% share of loans alone would leave low-risk bins with about 15 defaults or fewer at a default rate near 0.5%.
+- **How to read the result:** a bin's weight of evidence rests on at least 30 defaults, so one default more or less moves it by about 0.03. The rule caps each variable at about 8 bins when training holds about 250 defaults.
 
 ---
 
