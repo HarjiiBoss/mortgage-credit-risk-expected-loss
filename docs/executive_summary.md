@@ -87,6 +87,6 @@ On out-of-time loans, declining the riskiest band would have turned away 64 of t
 
 # Executive Takeaway
 
-An application score built from seven origination fields ranks mortgage default risk on later loans it never saw (AUC 0.809), and its predicted default rate fell within the observed interval in every risk band. Declining the riskiest tenth of applications and referring the next would have cut the accepted default rate from 0.552% to 0.226%.
+An application score built from seven origination fields ranks mortgage default risk on later loans it never saw (AUC 0.809), and its predicted default rate fell within the observed interval in every risk band. Declining the riskiest of ten risk bands (12.1% of later applications) and referring the next would have cut the accepted default rate from 0.552% to 0.226%.
 
 The committee should choose among three such options with their costs in view, and price at both post-crisis and crisis loss severity: the level of expected loss, unlike the ranking, depends on which period's losses are assumed.
