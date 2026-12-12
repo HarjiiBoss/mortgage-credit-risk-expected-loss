@@ -1,8 +1,6 @@
 # Phase 3 — Analytical Method Selection
 
-This document records the methods chosen for Phase 4 and why. The business question, metrics and rules are in [PROJECT_INFO.md](../PROJECT_INFO.md); the descriptive results that raised these questions are in [phase_02_business_analysis.md](phase_02_business_analysis.md).
-
-<!-- Replace the paragraph above with two or three sentences: which questions remain after Phase 2 and what makes a method necessary for them (for example, observations that are not independent). -->
+Phase 2 described what happened; questions 5 to 7 (PROJECT_INFO.md → Supporting Analytical Questions) ask what a score built at origination would predict, what expected loss each risk band carries, and how far later populations differ from the one the score is built on. Answering them needs a model tested on loans it was not built on, so this document fixes the scorecard, validation, expected loss and cut-off methods before any binning or fitting. The descriptive results that raised the questions are in [phase_02_business_analysis.md](phase_02_business_analysis.md).
 
 ---
 
@@ -10,9 +8,9 @@ This document records the methods chosen for Phase 4 and why. The business quest
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-12-12 |
-| Completed | |
+| Completed | 2026-12-12 |
 | Owner | Taofeek Salami |
 | Branch | `phase-3-method-selection` |
 
@@ -40,6 +38,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | LGD estimation sample: resolved defaults in the training part of the development sample; crisis-vintage LGD as a downturn sensitivity | Phase 2 counts and median LGD by vintage; the choice follows period matching and the split rule |
 | 2026-12-12 | One exposure-weighted LGD for every risk band; no segments, no model | The Phase 2 count of 2016–2017 credit-event resolutions (82), against the 30-default minimum segment size |
 | 2026-12-12 | EAD at origination: factor of total EAD ÷ total original balance over training defaults, applied to each loan's original balance | None; no EAD has been summarised for 2016–2017 |
+| 2026-12-12 | Cut-off basis: 10 risk bands (training score deciles); options declining the riskiest 1, 2 or 3 bands and referring the next; no single cut-off recommended | None; no score exists. The basis follows the Scope (no margin data) and the Objectives (options for the credit policy committee) |
 
 ---
 
@@ -49,6 +48,8 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 |----------|--------|------|
 | 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below) | Primary |
 | 6. What expected loss rate does each risk band carry? | Expected loss by risk band: PD from the calibrated score × LGD × EAD (settings below) | Primary |
+| 6. What decline, refer and accept shares and accepted default rate would each cut-off option give? | Strategy table on the risk bands: three cut-off options (settings below) | Secondary |
+| 7. How far do the out-of-time, 2018–2019 and crisis populations differ from the development sample? | Population stability index of the score and of each selected field (Validation Plan) | Guardrail |
 
 **LGD and expected loss settings**
 
@@ -56,6 +57,11 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 - Estimation sample: resolved defaults in the training part of the development sample, exposure-weighted, paid-off defaults at a loss of 0, with a bootstrap interval. Sensitivity in Phase 4: expected loss recomputed with the crisis vintages' LGD as a downturn view.
 - EAD at origination: an EAD factor, total EAD ÷ total original balance over defaulted loans in the training part of the development sample, reported with a bootstrap interval; each loan's EAD is the factor × its original balance. Expected loss rate for a band: $\sum_{i} \text{PD}_i \times \text{LGD} \times \text{EAD}_i \,/\, \sum_{i} \text{Original balance}_i$ over the band's loans.
 - One LGD for every risk band, with no segments and no model. Phase 4 also describes the resolved training defaults' LGD by risk band, flagged where a band is under the minimum segment size.
+
+**Cut-off settings**
+
+- Risk bands: 10 equal-size bands of the application score, fixed on training scores; the same bands are used for calibration and PSI.
+- Cut-off options: decline the riskiest 1, 2 or 3 bands and refer the next band in each case. For each option, on training, hold-out and out-of-time: decline, refer and accept shares; default rate among accepted loans with its 95% Wilson interval; expected loss rate of accepted loans; share of total expected loss in the declined and referred bands. No single cut-off is recommended: the credit policy committee chooses.
 
 **Scorecard settings**
 
@@ -103,14 +109,20 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 # Methods Considered and Not Used
 
-<!-- One line each: the method and why it was not used. -->
-
-- **[Method]:** reason
+- **Gradient boosting or random forests for PD:** may rank slightly better, but give no points table a credit committee can read bin by bin, and their probabilities need separate calibration.
+- **Survival models (time to default):** answer when a loan defaults; the decision here needs whether it defaults within 24 months, which logistic regression answers directly.
+- **Roll-rate (Markov) projection of losses:** forecasts an existing book's losses month by month; the question is a decision at origination, before any payment history exists.
+- **IFRS 9 staging and lifetime expected credit loss:** an accounting provision for loans already on the book; the expected loss here is a 24-month input to origination pricing.
+- **Reject inference:** would estimate how declined applications would have performed, but the data holds only loans Freddie Mac acquired, with no declined applications to infer from.
+- **Beta regression or a two-stage model for LGD:** needs far more than about 40 credit-event resolutions in training.
+- **Hosmer–Lemeshow test, stepwise selection, class weighting and over-sampling (SMOTE), DeLong intervals:** considered and not used; reasons in Methods Explained.
 
 ---
 
 # Limitations
 
+- The data holds only loans Freddie Mac acquired: applications that were declined, or approved and not sold to Freddie Mac, are not in it, so the score is built and tested on accepted loans only.
+- The score and expected loss describe what predicted default and loss in 2016–2017 loans; they are associations, not causes, and the score is not shown to work for loans made in different conditions beyond the out-of-time and PSI results.
 - LGD rests on resolved defaults only; about a third of 2016–2017 defaults are unresolved (A-005), so the base-case LGD describes the resolved ones.
 - The hold-out holds about 10 defaults per score decile, so each decile's interval is wide: the calibration check catches large errors in level or shape, not small ones.
 - Leaving location out of the score does not by itself show the score is fair: fields such as loan amount can still differ by location. The data holds no protected characteristics of borrowers, so no fair-lending test of the score can be run.
@@ -118,6 +130,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Cut-off options rather than a single cut-off
+
+- **Decision:** a strategy table of three cut-off options on 10 training-score risk bands, each reported with its shares, accepted default rate, expected loss rate of accepted loans and share of expected loss removed.
+- **Alternatives considered:** an expected-loss threshold for declining a band needs a margin the data does not hold, so its value would be invented; a target accepted default rate is equally arbitrary without the committee's risk appetite and leaves out loss severity.
+- **How to read the result:** each option shows what the cut-off costs in lending declined or referred against the expected loss it removes. Choosing among them is the credit policy committee's decision; profit is out of scope.
 
 ### EAD factor at origination
 
@@ -217,7 +235,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
-| | | |
+| Method options and the text of this document | Claude drafted the options for each decision, with one recommended, and wrote the agreed text | Each method decided by the author one at a time; counts quoted from Phase 1 and Phase 2 outputs; DTI range checked against the July 2026 user guide |
 
 ---
 
@@ -225,20 +243,20 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 Proceed only when:
 
-- [ ] The remaining questions need more than description, and each has a method
-- [ ] Each method is the simplest appropriate approach, with alternatives and reasons recorded
-- [ ] Assumptions of each method stated with their status
-- [ ] Validation plan defined: primary comparison, how the other comparisons are handled, and random seeds
-- [ ] Timing of the choices relative to the Phase 2 results disclosed
-- [ ] Expected outputs align with the business decision
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
-- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
-- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 3` passes (includes every notebook run from a fresh kernel)
+- [x] The remaining questions need more than description, and each has a method: questions 5 to 7 in Selected Methods
+- [x] Each method is the simplest appropriate approach, with alternatives and reasons recorded: Methods Explained and Methods Considered and Not Used
+- [x] Assumptions of each method stated with their status
+- [x] Validation plan defined: primary comparison, how the other comparisons are handled, and random seeds
+- [x] Timing of the choices relative to the Phase 2 results disclosed: dated table of 17 choices, each with what Phase 2 could have shown
+- [x] Expected outputs align with the business decision: expected loss by risk band and the cut-off options for the credit policy committee
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] README updated: Progress, Reproducibility steps and Documentation table (no new notebook, so no new Reproducibility step)
+- [x] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
+- [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
+- [x] `python3 tools/check_phase.py 3` passes (includes every notebook run from a fresh kernel): every line PASS, 12 December 2026
 
 ---
 
 # Phase Outcome
 
-<!-- Two to four sentences: the methods chosen and what Phase 4 will run. -->
+Phase 4 builds a weight-of-evidence scorecard by unweighted logistic regression on 14 candidate fields, with bins and variables chosen by fixed rules on a 70% training sample, and tests it on a 30% hold-out and the 2017 Q3–Q4 out-of-time sample. The score is usable when its out-of-time AUC is at least 0.70 and it meets the calibration criterion. Expected loss by risk band combines its PD with one LGD and an EAD factor from training defaults, and three cut-off options are set out for the credit policy committee.
