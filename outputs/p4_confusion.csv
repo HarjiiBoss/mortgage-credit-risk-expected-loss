@@ -1,0 +1,13 @@
+sample,option,flagged,true_pos,false_pos,false_neg,true_neg,recall_pct,precision_pct
+hold-out,decline 1 band(s),declined,51,2055,61,19037,45.54,2.42
+hold-out,decline 1 band(s),declined or referred,71,4263,41,16829,63.39,1.64
+hold-out,decline 2 band(s),declined,71,4263,41,16829,63.39,1.64
+hold-out,decline 2 band(s),declined or referred,86,6398,26,14694,76.79,1.33
+hold-out,decline 3 band(s),declined,86,6398,26,14694,76.79,1.33
+hold-out,decline 3 band(s),declined or referred,97,8513,15,12579,86.61,1.13
+out-of-time,decline 1 band(s),declined,64,2872,70,21283,47.76,2.18
+out-of-time,decline 1 band(s),declined or referred,92,5568,42,18587,68.66,1.63
+out-of-time,decline 2 band(s),declined,92,5568,42,18587,68.66,1.63
+out-of-time,decline 2 band(s),declined or referred,105,8128,29,16027,78.36,1.28
+out-of-time,decline 3 band(s),declined,105,8128,29,16027,78.36,1.28
+out-of-time,decline 3 band(s),declined or referred,119,10799,15,13356,88.81,1.09

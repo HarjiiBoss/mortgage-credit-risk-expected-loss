@@ -26,12 +26,13 @@ This document records the analyses run in Phase 4 and their results. The methods
 | Random Hold-Out (`04_scorecard.ipynb`) | 70,677 development loans split into training (49,473 loans, 261 defaults) and hold-out (21,204 loans, 112 defaults); out-of-time 24,289 loans, 134 defaults (`p4_part_counts.csv`) | 30% stratified on the default flag, seed 20261212, loans sorted by `loan_id` first; checked: every loan in one part, 70/30 split, training and hold-out default rates equal (0.528%) |
 | Binning and Weight of Evidence (`04_scorecard.ipynb`) | The 14 candidate fields binned on training loans only; WoE and information value per field (`p4_bins.csv`, `p4_information_value.csv`) | Phase 3 binning rules: 20 equal-size fine classes merged to at least 30 defaults and 5% of training loans and to one direction (Phase 0 direction for credit score, LTV, CLTV and DTI); coded fields merged by default rate. Checked: every loan in one bin per field, counts add to 49,473 loans and 261 defaults, every bin at the minimum, numeric bins monotonic |
 | Variable Selection, Model and Points (`04_scorecard.ipynb`) | Seven fields selected; logistic regression on their WoE values; points per bin (`p4_selection.csv`, `p4_model.csv`, `p4_points.csv`) | Phase 3 selection rule, in order; unweighted, unpenalised `statsmodels` Logit; points at 600 for 50:1 odds and 20 to double the odds. Checked: mean predicted PD equals the training default rate; one loan's points added by hand equal the score from the model (644.7815); every rounded training score within half a point per field |
+| Validation on the Hold-Out and Out-of-Time Samples (`04_scorecard.ipynb`) | The fixed scorecard scored on the hold-out and out-of-time samples, read here for the first time: discrimination, calibration by risk band, recall and precision at the cut-off options, and PSI (`p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.csv`, `p4_confusion.csv`, `p4_psi.csv`) | Phase 3 validation plan: risk bands fixed on training scores; stratified bootstrap with 2,000 resamples, seed 20261212; Wilson intervals; PSI against 0.10 and 0.25. Checked: every hold-out and out-of-time loan covered by the training bins |
 
 ---
 
 # Decision
 
-<!-- The outcome the rules fixed in Phase 0 give, in one or two sentences, including "collect more evidence" where that is the result. -->
+The application score meets the primary comparison set in Phase 3: on the out-of-time sample its AUC is 0.809 (95% interval 0.774–0.841), above the 0.70 threshold, and it meets the calibration criterion. Its predicted PD can therefore be used for expected loss by risk band and the cut-off options, for loans like those originated in 2016–2017.
 
 ---
 
@@ -39,7 +40,33 @@ This document records the analyses run in Phase 4 and their results. The methods
 
 <!-- One subsection per question, primary first. Effect sizes with confidence intervals before p-values; practical significance against the threshold set in advance; corrected and exploratory comparisons kept apart. -->
 
-## [Primary question]
+## 5. How well does the score rank and predict default? (primary)
+
+| Sample | Loans | Defaults | AUC (95% interval) | Gini | KS (95% interval) |
+|--------|------:|---------:|-------------------:|-----:|------------------:|
+| Training | 49,473 | 261 | 0.822 (0.798–0.845) | 0.644 | 0.511 (0.470–0.569) |
+| Hold-out | 21,204 | 112 | 0.810 (0.773–0.845) | 0.619 | 0.488 (0.432–0.576) |
+| Out-of-time | 24,289 | 134 | 0.809 (0.775–0.841) | 0.617 | 0.466 (0.422–0.546) |
+
+- The out-of-time AUC of 0.809 is above the 0.70 threshold, and the whole 95% interval is above it. It is 0.001 below the hold-out AUC, under the 0.05 flag.
+- Calibration: on the out-of-time sample the mean predicted PD is 0.605% against an observed 0.552% (95% Wilson interval 0.466–0.653%), and all 10 risk bands have their mean predicted PD inside their interval. On the hold-out, 0.533% against 0.528% (0.439–0.635%), with 9 of 10 bands inside (band 7: predicted 0.117%, observed 0.280%, interval 0.128–0.610%). Both meet the criterion. On the out-of-time sample the predicted PD is above the observed rate overall and in the riskiest band (2.563% against 2.180%), inside the intervals.
+- Recall and precision at the cut-off options (out-of-time): declining the riskiest band (2,936 loans, 12.1%) flags 64 of 134 defaults (recall 47.8%, precision 2.18%); declining two bands flags 92 (68.7%); three bands, 105 (78.4%). Adding the referred band raises recall to 68.7%, 78.4% and 88.8%. Hold-out recall is 1.6 to 5.3 points lower for the same options (`p4_confusion.csv`).
+
+Sources: `p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.csv`, `p4_confusion.csv`.
+
+## 7. How far do other populations differ from the development sample?
+
+| Comparison | PSI, application score | Fields above 0.10 |
+|------------|-----------------------:|-------------------|
+| Hold-out | 0.0004 | None |
+| Out-of-time | 0.0150 | None (highest: loan purpose 0.058) |
+| 2018–2019 vintages | 0.0147 | None (highest: loan purpose 0.058) |
+| Crisis vintages | 0.0522 | Credit score 0.132, original loan amount 0.151 (moderate shift) |
+
+- Every score PSI is below 0.10, so the out-of-time results come from a stable population.
+- The crisis vintages' score distribution is stable at 0.052 even though two of its fields show a moderate shift; crisis and post-crisis PSI describes population shift and is not a test of the score (Phase 3). 76 crisis loans and 1 loan from 2018–2019 have a value the training bins do not cover and are left out of PSI.
+
+Source: `p4_psi.csv`.
 
 ## Model (predictive models only)
 
@@ -61,7 +88,7 @@ Every coefficient is negative, as WoE coding requires. Three fields have p-value
 
 **Bins worth noting.** Missing credit scores join the band above 750, and missing DTI the band at 28 or below, because those bins are closest to them in training default rate (Phase 3 rule). Occupancy and term each collapsed to one bin: investor and second-home loans are each under 5% of training loans, and almost every loan has a 360-month term.
 
-Hold-out and out-of-time performance follow in step 4.4.
+Hold-out and out-of-time performance are under question 5 above.
 
 ---
 
