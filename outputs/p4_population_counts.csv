@@ -1,0 +1,3 @@
+sample,loans_in_sample,left_out_no_window_month,loans_kept,defaults_kept
+development,71117,440,70677,373
+out-of-time,24309,20,24289,134
