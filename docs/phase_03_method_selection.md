@@ -26,6 +26,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 |------|--------|----------------------------------|
 | 2026-12-12 | Minimum per weight-of-evidence bin: 30 defaults and 5% of training loans | None by predictor for 2016–2017; the number matches the Phase 0 minimum segment size |
 | 2026-12-12 | Loans with no window month left out of the development and out-of-time samples (PROJECT_INFO.md revision 1.3) | Their count by vintage (`p2_no_window_loans.csv`); they have no observed window outcome |
+| 2026-12-12 | Binning: 20 equal-size fine classes, merged to the bin minimum and to the Phase 0 direction for credit score, LTV, CLTV and DTI | The post-crisis LTV and CLTV 61–70 to 71–80 pair (Phase 2); the rule applies the direction set in Phase 0 rather than a choice for that pair |
 
 ---
 
@@ -39,6 +40,9 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 - Every weight-of-evidence bin holds at least 30 defaults and at least 5% of training loans. Bins below either minimum are merged with a neighbouring bin before any weight of evidence is used.
 - The development and out-of-time samples hold only loans with at least one performance month inside their window (revision 1.3); the loans left out are counted by sample when the samples are drawn in Phase 4.
+- Numeric fields: 20 equal-size fine classes on training loans, then neighbouring classes merged until every bin meets the minimum and the weight of evidence moves in one direction. For credit score, LTV, CLTV and DTI the direction is the one fixed in Phase 0 (PROJECT_INFO.md → Analysis Rules → Descriptive bands); for any other numeric field it is the direction the training data shows.
+- Coded fields: one bin per code; a code below the minimum is merged with the code closest to it in training default rate. A "Not available" category is its own bin if it meets the minimum, and is otherwise merged the same way.
+- DTI: every 2016–2019 vintage, development sample included, records DTI from 1 to 50 (`outputs/profile_numeric.csv`, `outputs/dev_profile_numeric.csv`); the July 2026 user guide documents 0–65% and gives no reason for the 50 ceiling. DTI is binned as recorded; its top bin is open-ended, so crisis-vintage loans above 50 fall in it when population stability is measured.
 
 ---
 
@@ -85,6 +89,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Binning with a fixed direction
+
+- **Decision:** fine classing into 20 equal-size groups on training loans, then coarse classing by merging neighbours until each bin meets the minimum and the weight of evidence is monotonic; the direction for credit score, LTV, CLTV and DTI is the Phase 0 expected order. Coded fields keep one bin per code, merging small codes with the code closest in training default rate.
+- **Alternatives considered:** letting the training data choose every direction would set aside a rule written before the data was read and can follow noise; equal-size bins with no direction constraint can give points that rise and fall across neighbouring bins, which fits noise and cannot be explained to a credit committee.
+- **How to read the result:** each variable's points move one way across its bins. A pair of bands that is flat or reversed in training, such as LTV 61–70 and 71–80 in the post-crisis vintages, is merged rather than given points in the wrong direction.
 
 ### Minimum defaults and loans per weight-of-evidence bin
 
