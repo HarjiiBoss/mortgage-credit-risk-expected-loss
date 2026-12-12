@@ -12,7 +12,7 @@
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
 | Playbook | v3.16.1 |
-| Status | Phase 3 complete; Phase 4 in progress |
+| Status | Phase 4 complete; Phase 5 next |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |
 | Last Updated | 2026-12-12 |

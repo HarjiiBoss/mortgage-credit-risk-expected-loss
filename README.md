@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 3 complete. Phase 4 (scorecard, validation and expected loss) is in progress; findings will be added when the project is complete.
+> **Status:** Phase 4 complete. Phase 5 (reporting and publication) is next; findings will be added when the project is complete.
 
 ---
 
@@ -48,7 +48,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 - [x] Phase 1 — Data Loading, Cleaning & Exploration
 - [x] Phase 2 — Business Analysis
 - [x] Phase 3 — Analytical Method Selection
-- [ ] Phase 4 — Advanced Analytics & Modelling
+- [x] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
 
 ---
@@ -67,6 +67,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 3. Create the processed-data folder if it is missing (empty folders are not committed): `mkdir -p data/processed`.
 4. Start Jupyter from the same environment (`jupyter lab`) and run, each with Kernel → Restart Kernel and Run All Cells: `notebooks/01_data_loading.ipynb` (checksums and the raw layer in `data/processed/freddie_sflld.duckdb`), then `notebooks/02_cleaning_eda.ipynb` (checks and the clean layer). Both run the SQL in `sql/01_data_preparation.sql` step by step.
 5. Run `notebooks/03_business_analysis.ipynb` the same way. It runs `sql/02_business_analysis.sql` step by step, saves the Phase 2 tables to `outputs/` (`p2_` files) and ends with checks that re-read them.
+6. Run `notebooks/04_scorecard.ipynb` the same way. It runs `sql/03_modelling.sql` step by step, draws the training, hold-out and out-of-time samples (seed 20261212), builds and validates the application score, and saves aggregated results to `outputs/` (`p4_` files). The bootstraps make it take a few minutes.
 
 ---
 
@@ -101,6 +102,7 @@ mortgage-credit-risk-expected-loss/
 | [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: loading, structural checks, cleaning, reconciliation and exploration |
 | [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: default rates by vintage and band, vintage curves, roll rates, late payments, the forbearance rule's effect and losses |
 | [docs/phase_03_method_selection.md](docs/phase_03_method_selection.md) | Phase 3 record: scorecard, validation plan, expected loss and cut-off methods, fixed before any model |
+| [docs/phase_04_advanced_analysis.md](docs/phase_04_advanced_analysis.md) | Phase 4 record: the application score, its validation, expected loss by risk band, cut-off options and sensitivity checks |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
 | [docs/project_glossary.md](docs/project_glossary.md) | Terms used in the project |

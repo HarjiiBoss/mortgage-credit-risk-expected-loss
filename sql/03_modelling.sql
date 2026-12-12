@@ -7,8 +7,8 @@ Date Created : 2026-12-12
 Last Updated : 2026-12-12
 
 Phase        : Phase 4 - Advanced Analytics & Modelling
-Purpose      : Build the modelling population and the samples the scorecard
-               is trained and tested on.
+Purpose      : Build the modelling population, the samples the scorecard
+               is trained and tested on, and the sensitivity outcomes.
 Status       : Draft
 
 Business Question
@@ -63,3 +63,42 @@ SELECT
 FROM p4_population
 GROUP BY sample
 ORDER BY sample;
+
+-- @step 2: sensitivity outcomes and downturn LGD
+-- =============================================================================
+-- Sensitivity checks fixed in the Phase 3 validation plan before the samples
+-- were drawn. For out-of-time loans, alternative outcomes over the same window:
+--   main            the Default rule as set (recomputed, to check it matches)
+--   default_180     condition (a) at 180+ days (status 06 or higher) instead of 90+
+--   forbearance     forbearance and disaster months counted toward condition (a)
+--   early_payoff    paid off (code 01) inside the window without defaulting
+-- A blank Zero Balance Code counts as no code (COALESCE), so every flag is true or false.
+-- Conditions (b) RA and (c) Zero Balance Codes 02, 03, 09, 15 apply in all.
+-- Downturn LGD: exposure-weighted, floored at 0, over resolved defaults of the
+-- crisis vintages (2006-2008), code 96 loans left out.
+-- =============================================================================
+CREATE OR REPLACE TABLE p4_sensitivity_outcomes AS
+SELECT
+    p.loan_id,
+    COALESCE(p.defaulted, false) AS defaulted,
+    BOOL_OR((c.months_delinquent >= 3 AND NOT c.forbearance_or_disaster)
+            OR c.status = 'RA' OR COALESCE(c.zero_balance_code IN ('02', '03', '09', '15'), false)) AS main,
+    BOOL_OR((c.months_delinquent >= 6 AND NOT c.forbearance_or_disaster)
+            OR c.status = 'RA' OR COALESCE(c.zero_balance_code IN ('02', '03', '09', '15'), false)) AS default_180,
+    BOOL_OR(c.months_delinquent >= 3
+            OR c.status = 'RA' OR COALESCE(c.zero_balance_code IN ('02', '03', '09', '15'), false)) AS forbearance,
+    COALESCE(BOOL_OR(c.zero_balance_code = '01'), false) AS paid_off_in_window
+FROM p4_population p
+JOIN p4_parts s USING (loan_id)
+JOIN clean_performance c ON c.loan_id = p.loan_id AND c.in_window
+WHERE s.part = 'out-of-time'
+GROUP BY p.loan_id, p.defaulted;
+
+CREATE OR REPLACE TABLE p4_downturn_lgd AS
+SELECT
+    COUNT(*) AS resolved_defaults,
+    COUNT(*) FILTER (WHERE final_code <> '01') AS credit_events,
+    SUM(ead * GREATEST(loss / ead, 0)) / SUM(ead) AS lgd
+FROM clean_loans
+WHERE vintage IN ('2006', '2007', '2008') AND NOT defect_96
+  AND defaulted AND resolved AND ead > 0;
