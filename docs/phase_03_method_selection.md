@@ -32,6 +32,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Logistic regression: unweighted and unpenalised, by maximum likelihood (`statsmodels` Logit), no resampling | The overall default rates by vintage (about 0.5% in 2016–2017); no model has been fitted |
 | 2026-12-12 | Points: 600 at odds of 50:1, 20 points to double the odds, whole points per bin | None; a linear rescaling does not change any ranking or validation measure |
 | 2026-12-12 | Random hold-out: 30% of the development sample, stratified on the default flag, seed 20261212 | The development sample's size and approximate default count; no outcome by predictor |
+| 2026-12-12 | Calibration criterion: overall mean predicted PD inside the observed rate's 95% Wilson interval, and inside the interval in at least 8 of 10 score deciles, on each of the hold-out and the out-of-time sample | None; no score exists |
 
 ---
 
@@ -76,6 +77,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Validation Activity | Purpose |
 |---------------------|---------|
 | Random hold-out: 30% of the development sample, stratified on the default flag, split off before any binning and untouched until the score is fixed | Tests whether the score generalises to loans like those it was built on; separates overfitting from a change over time |
+| Calibration on the hold-out and the out-of-time sample: (1) overall mean predicted PD inside the 95% Wilson interval of the overall observed default rate; (2) mean predicted PD inside the decile's Wilson interval in at least 8 of 10 score deciles. Both must hold on a sample for the score to be called a PD on it; the result is reported either way | The calibration guardrail (PROJECT_INFO.md): expected loss needs the predicted level of risk to be right |
 
 <!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
@@ -91,11 +93,18 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 # Limitations
 
+- The hold-out holds about 10 defaults per score decile, so each decile's interval is wide: the calibration check catches large errors in level or shape, not small ones.
 - Leaving location out of the score does not by itself show the score is fair: fields such as loan amount can still differ by location. The data holds no protected characteristics of borrowers, so no fair-lending test of the score can be run.
 
 ---
 
 # Methods Explained
+
+### Calibration criterion
+
+- **Decision:** on each of the hold-out and the out-of-time sample, the score is calibrated when the overall mean predicted PD lies inside the 95% Wilson interval of the observed default rate and, in at least 8 of 10 score deciles, the decile's mean predicted PD lies inside its Wilson interval.
+- **Alternatives considered:** the Hosmer–Lemeshow test depends heavily on sample size and on how bands are formed, so it can reject small gaps in large samples and pass large ones when defaults are few; judging the plot by eye sets no rule in advance.
+- **How to read the result:** passing on a sample means the score can be read as a 24-month PD for loans like that sample; failing means it still ranks loans, but its level is not used as a PD there. Allowing two decile misses covers the occasional miss expected from 95% intervals.
 
 ### Random hold-out
 
