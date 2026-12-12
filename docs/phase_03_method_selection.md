@@ -39,6 +39,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | LGD floored at 0, not capped above 1 | Phase 2 uncapped LGD: 263 crisis and 5 later credit-event resolutions above 1, 2 to 25 per vintage below 0; the rule follows the LGD definition and the Basel floor, not those counts |
 | 2026-12-12 | LGD estimation sample: resolved defaults in the training part of the development sample; crisis-vintage LGD as a downturn sensitivity | Phase 2 counts and median LGD by vintage; the choice follows period matching and the split rule |
 | 2026-12-12 | One exposure-weighted LGD for every risk band; no segments, no model | The Phase 2 count of 2016–2017 credit-event resolutions (82), against the 30-default minimum segment size |
+| 2026-12-12 | EAD at origination: factor of total EAD ÷ total original balance over training defaults, applied to each loan's original balance | None; no EAD has been summarised for 2016–2017 |
 
 ---
 
@@ -47,12 +48,13 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Question | Method | Role |
 |----------|--------|------|
 | 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below) | Primary |
-| 6. What expected loss rate does each risk band carry? | Expected loss by risk band: PD from the calibrated score × LGD × EAD (settings below; further settings to follow in step 3.4) | Primary |
+| 6. What expected loss rate does each risk band carry? | Expected loss by risk band: PD from the calibrated score × LGD × EAD (settings below) | Primary |
 
 **LGD and expected loss settings**
 
 - Loss severity: each resolved default's LGD is $\max(\text{Actual Loss}/\text{EAD},\ 0)$: floored at 0, not capped above 1.
 - Estimation sample: resolved defaults in the training part of the development sample, exposure-weighted, paid-off defaults at a loss of 0, with a bootstrap interval. Sensitivity in Phase 4: expected loss recomputed with the crisis vintages' LGD as a downturn view.
+- EAD at origination: an EAD factor, total EAD ÷ total original balance over defaulted loans in the training part of the development sample, reported with a bootstrap interval; each loan's EAD is the factor × its original balance. Expected loss rate for a band: $\sum_{i} \text{PD}_i \times \text{LGD} \times \text{EAD}_i \,/\, \sum_{i} \text{Original balance}_i$ over the band's loans.
 - One LGD for every risk band, with no segments and no model. Phase 4 also describes the resolved training defaults' LGD by risk band, flagged where a band is under the minimum segment size.
 
 **Scorecard settings**
@@ -116,6 +118,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### EAD factor at origination
+
+- **Decision:** EAD at origination is an observed factor, total EAD over total original balance among training defaults, applied to each loan's original balance.
+- **Alternatives considered:** EAD equal to the original balance ignores repayment before default, which the data records; an amortisation schedule needs an assumed default month and ignores modifications and curtailments that the observed ratio already reflects.
+- **How to read the result:** the factor shows how much of the original balance was still owed when training loans defaulted; within a 24-month window it is expected to be close to 1.
 
 ### One LGD for every risk band
 
