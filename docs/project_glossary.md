@@ -41,4 +41,11 @@ Terms used in this project's documentation, code and findings. Definitions are w
 | Cumulative vintage default rate | Analytical | For one vintage, the share of its loans that have defaulted by each month after the First Payment Date | Months 1–24; drawn as vintage curves |
 | Era | Analytical | Vintages grouped for description: crisis (2006–2008), modelling vintages (2016–2017), post-crisis descriptive (2018–2019) | Phase 2 band tables use the crisis and post-crisis eras only |
 | Late-payment rate | Analytical | Share of loans 60 or more days delinquent at least once in the outcome window | Not a default rate; includes loans that cured |
+| Application score | Analytical | The points score this project builds from origination fields; higher means lower risk | Not the borrower's credit score, which is one of its inputs |
+| Weight of evidence (WoE) | Analytical | For one bin, the log of the ratio of its share of non-defaults to its share of defaults | Put on each field's bins before the logistic regression |
+| Information value (IV) | Analytical | How well one binned field separates defaults from non-defaults on its own | Fields below 0.02 are not used |
+| Points to double the odds (PDO) | Analytical | The points added to the score when the odds of not defaulting double | 20 in this project |
+| Risk band | Analytical | One of 10 equal-size bands of the application score, fixed on training loans | Expected loss and the cut-off options are reported by risk band |
+| Downturn LGD | Analytical | Loss given default measured in a stressed period | The crisis vintages' LGD, used as a sensitivity |
+| EAD factor | Analytical | Total EAD ÷ total original balance over training defaults | Applied to a loan's original balance to give its EAD at origination |
 | Exposure-weighted LGD | Analytical | Total Actual Loss ÷ total EAD over resolved defaults, so larger loans count more | Reported with the median LGD |
