@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 1 complete. Phase 2 (business analysis) is next; findings will be added when the project is complete.
+> **Status:** Phase 3 complete. Phase 4 (scorecard, validation and expected loss) is in progress; findings will be added when the project is complete.
 
 ---
 
