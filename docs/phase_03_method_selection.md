@@ -25,6 +25,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Date | Choice | Phase 2 results it could draw on |
 |------|--------|----------------------------------|
 | 2026-12-12 | Minimum per weight-of-evidence bin: 30 defaults and 5% of training loans | None by predictor for 2016–2017; the number matches the Phase 0 minimum segment size |
+| 2026-12-12 | Loans with no window month left out of the development and out-of-time samples (PROJECT_INFO.md revision 1.3) | Their count by vintage (`p2_no_window_loans.csv`); they have no observed window outcome |
 
 ---
 
@@ -37,6 +38,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 **Scorecard settings**
 
 - Every weight-of-evidence bin holds at least 30 defaults and at least 5% of training loans. Bins below either minimum are merged with a neighbouring bin before any weight of evidence is used.
+- The development and out-of-time samples hold only loans with at least one performance month inside their window (revision 1.3); the loans left out are counted by sample when the samples are drawn in Phase 4.
 
 ---
 
