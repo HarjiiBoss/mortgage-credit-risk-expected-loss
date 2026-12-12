@@ -38,6 +38,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Primary comparison: the application score on the out-of-time sample, usable when AUC is at least 0.70 and the calibration criterion is met | None; no score exists |
 | 2026-12-12 | LGD floored at 0, not capped above 1 | Phase 2 uncapped LGD: 263 crisis and 5 later credit-event resolutions above 1, 2 to 25 per vintage below 0; the rule follows the LGD definition and the Basel floor, not those counts |
 | 2026-12-12 | LGD estimation sample: resolved defaults in the training part of the development sample; crisis-vintage LGD as a downturn sensitivity | Phase 2 counts and median LGD by vintage; the choice follows period matching and the split rule |
+| 2026-12-12 | One exposure-weighted LGD for every risk band; no segments, no model | The Phase 2 count of 2016–2017 credit-event resolutions (82), against the 30-default minimum segment size |
 
 ---
 
@@ -52,6 +53,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 - Loss severity: each resolved default's LGD is $\max(\text{Actual Loss}/\text{EAD},\ 0)$: floored at 0, not capped above 1.
 - Estimation sample: resolved defaults in the training part of the development sample, exposure-weighted, paid-off defaults at a loss of 0, with a bootstrap interval. Sensitivity in Phase 4: expected loss recomputed with the crisis vintages' LGD as a downturn view.
+- One LGD for every risk band, with no segments and no model. Phase 4 also describes the resolved training defaults' LGD by risk band, flagged where a band is under the minimum segment size.
 
 **Scorecard settings**
 
@@ -71,7 +73,8 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 | Assumption | Why it matters | Status |
 |------------|----------------|--------|
-| | | |
+| Loss severity is the same in every risk band | Expected loss differs across bands only through PD and EAD; if riskier bands also lose more when they default, their expected loss is understated | Untested; Phase 4 describes LGD by risk band on resolved training defaults |
+| Resolved defaults represent the losses of unresolved ones (A-005) | About a third of 2016–2017 defaults are unresolved; if they lose more, LGD and expected loss are understated | Untested; carried from the assumption register |
 
 ---
 
@@ -113,6 +116,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### One LGD for every risk band
+
+- **Decision:** a single exposure-weighted LGD from resolved training defaults is applied to every risk band.
+- **Alternatives considered:** averages by LTV group (80 or below, above 80) would leave each group with about 20 credit-event resolutions, under the 30-default minimum; an LGD regression model cannot be supported by about 40 credit-event resolutions.
+- **How to read the result:** the ranking of expected loss across bands comes from PD. Equal severity across bands is an assumption, checked descriptively in Phase 4.
 
 ### LGD estimation sample
 
