@@ -36,6 +36,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | PSI: score deciles and each selected field's bins, training against hold-out, out-of-time, crisis and 2018–2019; read against 0.10 and 0.25 | Phase 2 descriptive differences between eras; no score or bins exist |
 | 2026-12-12 | Intervals: stratified bootstrap, 2,000 resamples, seed 20261212, percentile 95% intervals for AUC, Gini and KS; Wilson intervals for rates | None; no score exists |
 | 2026-12-12 | Primary comparison: the application score on the out-of-time sample, usable when AUC is at least 0.70 and the calibration criterion is met | None; no score exists |
+| 2026-12-12 | LGD floored at 0, not capped above 1 | Phase 2 uncapped LGD: 263 crisis and 5 later credit-event resolutions above 1, 2 to 25 per vintage below 0; the rule follows the LGD definition and the Basel floor, not those counts |
 
 ---
 
@@ -44,6 +45,11 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Question | Method | Role |
 |----------|--------|------|
 | 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below) | Primary |
+| 6. What expected loss rate does each risk band carry? | Expected loss by risk band: PD from the calibrated score × LGD × EAD (settings below; further settings to follow in step 3.4) | Primary |
+
+**LGD and expected loss settings**
+
+- Loss severity: each resolved default's LGD is $\max(\text{Actual Loss}/\text{EAD},\ 0)$: floored at 0, not capped above 1.
 
 **Scorecard settings**
 
@@ -104,6 +110,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### LGD floor without a cap
+
+- **Decision:** LGD is floored at 0 and not capped above 1.
+- **Alternatives considered:** capping at 1 would cut the recorded loss on the 263 crisis resolutions above 1 (up to 240%) to their balance, understating expected loss where losses are highest; leaving negative values would let a sale that beat the balance reduce expected loss, crediting a gain from default.
+- **How to read the result:** expected loss keeps the full recorded cost of foreclosure, including expenses and unpaid interest (Actual Loss as Freddie Mac computes it), and counts no recovery above the balance as a gain, as the Basel IRB floor does.
 
 ### Primary comparison and discrimination threshold
 
