@@ -35,6 +35,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Calibration criterion: overall mean predicted PD inside the observed rate's 95% Wilson interval, and inside the interval in at least 8 of 10 score deciles, on each of the hold-out and the out-of-time sample | None; no score exists |
 | 2026-12-12 | PSI: score deciles and each selected field's bins, training against hold-out, out-of-time, crisis and 2018–2019; read against 0.10 and 0.25 | Phase 2 descriptive differences between eras; no score or bins exist |
 | 2026-12-12 | Intervals: stratified bootstrap, 2,000 resamples, seed 20261212, percentile 95% intervals for AUC, Gini and KS; Wilson intervals for rates | None; no score exists |
+| 2026-12-12 | Primary comparison: the application score on the out-of-time sample, usable when AUC is at least 0.70 and the calibration criterion is met | None; no score exists |
 
 ---
 
@@ -70,9 +71,9 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 <!-- Fix the first three lines before Phase 4 starts. -->
 
-**Primary comparison:** the one comparison or model the business question rests on
+**Primary comparison:** the application score on the out-of-time sample (2017 Q3–Q4). It is usable for the cut-off decision when its AUC is at least 0.70 (Gini 0.40), reported with its bootstrap interval, and it meets the calibration criterion. The result is reported whether it passes or fails.
 
-**Other comparisons:** each one listed, and how they are handled (corrected together, for example Benjamini–Hochberg, or marked exploratory)
+**Other comparisons:** hold-out AUC, Gini, KS and calibration; out-of-time Gini and KS; PSI of the score and of each selected field; the fall in AUC from hold-out to out-of-time, flagged when above 0.05; crisis and 2018–2019 PSI (description only); expected loss by risk band and the cut-off options. Each is reported with its interval; no significance test is run, so no multiple-testing correction applies.
 
 **Random seed:** 20261212 for every random step: the random hold-out (30% of the development sample, stratified on the default flag), drawn before any binning, and the bootstrap resamples for the intervals.
 
@@ -103,6 +104,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Primary comparison and discrimination threshold
+
+- **Decision:** the decision rests on the application score's performance on the out-of-time sample: AUC of at least 0.70 and the calibration criterion met.
+- **Alternatives considered:** requiring the AUC's lower 95% bound to reach 0.70 would, with roughly 150 out-of-time defaults (estimated), need a point estimate near 0.74, stricter than the usual floor for application scorecards; using the hold-out as the primary comparison would overstate performance on new business, because it shares its period with training.
+- **How to read the result:** an AUC of 0.70 is the floor commonly treated as usable for application decisions. Meeting both conditions supports using the score and its PD for the cut-off; meeting only the AUC supports ranking but not expected loss from its PD.
 
 ### Intervals for the ranking measures
 
