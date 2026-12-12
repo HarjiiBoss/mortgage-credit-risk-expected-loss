@@ -155,8 +155,6 @@ Summarize the major cleaning activities performed during this phase.
 
 # Raw-to-Clean Reconciliation
 
-<!-- Every difference must be explained by a logged cleaning decision (Playbook Phase 1 → Reconcile Raw and Clean). -->
-
 | Check | Raw | Clean | Difference | Explained by |
 |-------|-----|-------|------------|--------------|
 | Row count (loans) | 50,000 per vintage | 50,000 per vintage | 0 | — |

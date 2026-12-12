@@ -10,8 +10,8 @@ This document records the deliverables produced in Phase 5 and the checks made b
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-12 |
 | Completed | |
 | Owner | Taofeek Salami |
 | Branch | `phase-5-reporting` |
@@ -74,7 +74,7 @@ This document records the deliverables produced in Phase 5 and the checks made b
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
+<!-- The reasoning behind this phase's choices, written for a reviewer. One block per method, rule or definition; a decision record, not a tutorial. Delete the example block if the phase used none. -->
 
 ### [Method, rule or definition]
 

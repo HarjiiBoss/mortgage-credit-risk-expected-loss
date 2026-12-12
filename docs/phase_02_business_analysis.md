@@ -261,12 +261,10 @@ No chart is saved in Phase 2. The vintage curves are drawn in `03_business_analy
 
 # AI Assistance
 
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
-
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
 | `sql/02_business_analysis.sql`, `03_business_analysis.ipynb` | Claude drafted the queries and notebook cells | Interval macros checked against known values (0 of 300 gives an upper bound of 1.26%); notebook run from a fresh kernel; loans per vintage reconciled to Phase 1 |
-| Findings, questions, limitations and Methods Explained | Claude drafted the text from the saved outputs | Each figure checked against the saved outputs; `check_figures.py` at phase close |
+| Findings, questions, limitations and Methods Explained | Claude drafted the text from the saved outputs | Each figure checked against the saved outputs by hand at Phase 2 close; `check_figures.py` run on the phase documents in Phase 5 (12 December 2026) |
 
 ---
 
@@ -296,4 +294,4 @@ Proceed only when:
 
 # Phase Outcome
 
-The 24-month default rate is 1.81% to 4.47% for the 2006–2008 vintages and 0.50% to 0.63% for 2016–2019, and it moves in the expected order with credit score, LTV, CLTV and DTI in both eras. Roll rates support 90+ days as the default point. With the forbearance rule, the 2018–2019 rates are within 0.1 percentage points of the 2016–2017 ones; without it, they would be 2.52% and 4.55%. Losses on resolved defaults are far higher in the crisis vintages, and resolutions with LGD above 1 have, at the median, smaller balances and larger costs and unpaid interest relative to EAD than other credit-event resolutions. Phase 3 settles the minimum defaults per weight-of-evidence bin, the samples' treatment of loans with no observed window month, the LGD estimation sample and the cap rule.
+The 24-month default rate is 1.81% to 4.47% for the 2006–2008 vintages and 0.50% to 0.63% for 2016–2019, and it generally follows the expected order across credit score, LTV, CLTV and DTI in both eras; the post-crisis LTV and CLTV comparisons between the 61–70 and 71–80 bands are the exceptions, with overlapping intervals. Roll rates support 90+ days as the default point. With the forbearance rule, the 2018–2019 rates are within 0.1 percentage points of the 2016–2017 ones; without it, they would be 2.52% and 4.55%. Losses on resolved defaults are far higher in the crisis vintages, and resolutions with LGD above 1 have, at the median, smaller balances and larger costs and unpaid interest relative to EAD than other credit-event resolutions. Phase 3 settles the minimum defaults per weight-of-evidence bin, the samples' treatment of loans with no observed window month, the LGD estimation sample and the cap rule.

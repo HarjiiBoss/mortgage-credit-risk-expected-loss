@@ -2,8 +2,6 @@
 
 This register tracks every significant assumption in the project, from when it is made until it is validated, revised or retired. The Phase 0 snapshot is in [PROJECT_INFO.md](../PROJECT_INFO.md) → Initial Assumptions; this register is the version kept up to date. A status changes only after the check has actually been carried out.
 
-<!-- Keep assumptions separate from observations. Each status entry gives the date and the evidence, for example the query or notebook cell that checked it. -->
-
 | ID | Assumption | Category | Reason | Phase | Potential Impact | Validation Status | Owner |
 |----|------------|----------|--------|-------|------------------|-------------------|-------|
 | A-001 | Delinquency status keeps rising during forbearance, because it is counted from the due date of the last paid instalment | Data | The user guide defines status from the last paid instalment but does not say how forbearance months are reported | 1 | If status is held during forbearance, the forbearance rule reclassifies few loans and matters less | Partially Validated (2026-12-11): in consecutive months flagged for forbearance the status rose in 67.7% to 75.8% of month pairs per vintage and stayed the same in 16.4% to 23.1% (`outputs/structural_checks.csv`); it rises in most months but not all | Taofeek Salami |
@@ -12,13 +10,9 @@ This register tracks every significant assumption in the project, from when it i
 | A-004 | Few loans are modified without first reaching 90 or more days delinquent, so not treating a modification as a default changes few outcomes | Data | Under the Default rule a modification is not a default by itself, while Basel treats a distressed restructuring as default; Phase 1 counts modified loans that never reached 90+ before their modification | 1 | If many loans are modified before reaching 90+, the default rate understates distress and a sensitivity check is added in Phase 4 | Validated (2026-12-11): at most 52 loans per vintage were modified in their window without an earlier 90+ month, none in 2019 (`outputs/structural_checks.csv`); no Phase 4 sensitivity check is needed | Taofeek Salami |
 | A-005 | Resolved defaults represent the losses of defaults not yet resolved | Analytical | LGD can only be measured on resolved defaults; slower resolutions, such as foreclosures in long-process states, may lose more | 4 | If unresolved defaults would lose more, LGD and expected loss are understated; Phase 2 counts unresolved defaults by vintage | Untested; the data cannot test it. Phase 4: 89 of 261 training defaults unresolved; at crisis loss severity expected loss is 14.8 times the base case (sensitivity 4) | Taofeek Salami |
 
-<!-- Category: Business, Data, Analytical or Technical. -->
-
 ---
 
 # High-Risk Assumptions
-
-<!-- Assumptions that would change the conclusion or recommendation if wrong. -->
 
 | ID | Reason for High Risk | Mitigation Plan |
 |----|----------------------|-----------------|

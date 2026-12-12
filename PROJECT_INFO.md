@@ -420,16 +420,10 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 - [x] Phase 0 — Scoping & Project Setup
 - [x] Phase 1 — Data Loading, Cleaning & Exploration
-- [ ] Phase 2 — Business Analysis
-- [ ] Phase 3 — Analytical Method Selection
-- [ ] Phase 4 — Advanced Analytics & Modelling
+- [x] Phase 2 — Business Analysis
+- [x] Phase 3 — Analytical Method Selection
+- [x] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
-
----
-
-# Project Notes
-
-<!-- Facts confirmed during the project, with where they were confirmed, kept separate from points that can only be taken from documentation. -->
 
 ---
 

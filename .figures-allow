@@ -3,3 +3,11 @@
 #   <figure as written>   # <the calculation, from which saved output>
 # List a figure only after checking the calculation. A typed or drifted figure is fixed, not listed.
 2.2   # sum of the 14 files listed in data/raw/SHA256SUMS.txt: 2,217,262,075 bytes = 2.22 GB (decimal), checked 11 December 2026
+4,870   # 2006–2008 defaults with the rule: 901 + 2,212 + 1,757 (p2_forbearance_effect.csv)
+80.6%   # 2006 share of defaults resolved: 726 / 901 (p2_losses_by_vintage.csv)
+57.2%   # 2019 share of defaults resolved: 151 / 264 (p2_losses_by_vintage.csv)
+284     # 2016–2017 paid-off defaults: 132 + 152, resolved_paid_off for 2016 and 2017 (p2_losses_by_vintage.csv)
+1,400   # upper bound: the largest from_total in the 90 and 120+ rows outside the crisis era is 1,396 (p2_roll_rates.csv)
+150     # estimate written in Phase 3 before the samples were drawn, marked "(estimated)"
+280     # estimate written in Phase 3 before the samples were drawn, marked "about"
+3.13    # Python version 3.13.9 of the project environment (phase_00_setup.md), not a result
