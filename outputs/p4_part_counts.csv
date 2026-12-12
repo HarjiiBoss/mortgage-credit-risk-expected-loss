@@ -1,0 +1,4 @@
+part,loans,defaults,default_rate_pct
+training,49473,261,0.528
+hold-out,21204,112,0.528
+out-of-time,24289,134,0.552

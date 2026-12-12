@@ -10,8 +10,8 @@ This document records the analyses run in Phase 4 and their results. The methods
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-12-12 |
 | Completed | |
 | Owner | Taofeek Salami |
 | Branch | `phase-4-advanced-analysis` |
@@ -20,11 +20,10 @@ This document records the analyses run in Phase 4 and their results. The methods
 
 # Work Done
 
-<!-- One row per notebook section, in the order run. Say which inputs were reconciled with Phase 2 before testing. -->
-
 | Section | Analysis | Method |
 |---------|----------|--------|
-| | | |
+| Modelling Population (`04_scorecard.ipynb`; `sql/03_modelling.sql` step 1) | Development and out-of-time loans with an observed window month; 440 development and 20 out-of-time loans left out under revision 1.3 (`p4_population_counts.csv`) | Sample sizes reconciled with Phase 1 (`sample_counts.csv`) before the exclusion |
+| Random Hold-Out (`04_scorecard.ipynb`) | 70,677 development loans split into training (49,473 loans, 261 defaults) and hold-out (21,204 loans, 112 defaults); out-of-time 24,289 loans, 134 defaults (`p4_part_counts.csv`) | 30% stratified on the default flag, seed 20261212, loans sorted by `loan_id` first; checked: every loan in one part, 70/30 split, training and hold-out default rates equal (0.528%) |
 
 ---
 
