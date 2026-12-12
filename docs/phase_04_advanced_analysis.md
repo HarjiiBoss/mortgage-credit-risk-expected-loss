@@ -27,6 +27,7 @@ This document records the analyses run in Phase 4 and their results. The methods
 | Binning and Weight of Evidence (`04_scorecard.ipynb`) | The 14 candidate fields binned on training loans only; WoE and information value per field (`p4_bins.csv`, `p4_information_value.csv`) | Phase 3 binning rules: 20 equal-size fine classes merged to at least 30 defaults and 5% of training loans and to one direction (Phase 0 direction for credit score, LTV, CLTV and DTI); coded fields merged by default rate. Checked: every loan in one bin per field, counts add to 49,473 loans and 261 defaults, every bin at the minimum, numeric bins monotonic |
 | Variable Selection, Model and Points (`04_scorecard.ipynb`) | Seven fields selected; logistic regression on their WoE values; points per bin (`p4_selection.csv`, `p4_model.csv`, `p4_points.csv`) | Phase 3 selection rule, in order; unweighted, unpenalised `statsmodels` Logit; points at 600 for 50:1 odds and 20 to double the odds. Checked: mean predicted PD equals the training default rate; one loan's points added by hand equal the score from the model (644.7815); every rounded training score within half a point per field |
 | Validation on the Hold-Out and Out-of-Time Samples (`04_scorecard.ipynb`) | The fixed scorecard scored on the hold-out and out-of-time samples, read here for the first time: discrimination, calibration by risk band, recall and precision at the cut-off options, and PSI (`p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.csv`, `p4_confusion.csv`, `p4_psi.csv`) | Phase 3 validation plan: risk bands fixed on training scores; stratified bootstrap with 2,000 resamples, seed 20261212; Wilson intervals; PSI against 0.10 and 0.25. Checked: every hold-out and out-of-time loan covered by the training bins |
+| LGD, EAD Factor and Expected Loss by Risk Band (`04_scorecard.ipynb`) | LGD and EAD factor from training defaults with bootstrap intervals; LGD described by risk band; expected loss by risk band on each sample; strategy table of the three cut-off options (`p4_lgd_ead.csv`, `p4_lgd_by_band.csv`, `p4_expected_loss_by_band.csv`, `p4_strategy_table.csv`) | Phase 3 settings: LGD floored at 0, exposure-weighted, paid-off defaults at 0; EAD factor of original balance; 2,000 bootstrap resamples, seed 20261212. Checked: training defaults match the model's count; shares in each option add to 100%; expected loss over the bands equals the portfolio figure |
 
 ---
 
@@ -53,6 +54,24 @@ The application score meets the primary comparison set in Phase 3: on the out-of
 - Recall and precision at the cut-off options (out-of-time): declining the riskiest band (2,936 loans, 12.1%) flags 64 of 134 defaults (recall 47.8%, precision 2.18%); declining two bands flags 92 (68.7%); three bands, 105 (78.4%). Adding the referred band raises recall to 68.7%, 78.4% and 88.8%. Hold-out recall is 1.6 to 5.3 points lower for the same options (`p4_confusion.csv`).
 
 Sources: `p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.csv`, `p4_confusion.csv`.
+
+## 6. What expected loss does each risk band carry, and what would each cut-off option give?
+
+**Components (training defaults).** Exposure-weighted LGD is 2.53% (95% interval 1.29–4.06%), from 172 resolved defaults: 140 paid off at no loss and 32 credit events. A further 89 of the 261 training defaults are unresolved and left out (A-005). The EAD factor is 0.978 (0.976–0.980): defaulted loans still owed 97.8% of their original balance. Source: `p4_lgd_ead.csv`.
+
+**LGD by risk band.** Bands 1 and 2 hold 76 and 35 resolved defaults, with LGD of 2.29% and 3.34%; bands 3 to 9 each hold fewer than 30 and are flagged, and band 10 has none. The data does not show severity differing between the two bands that can be read, and cannot show it for the rest (`p4_lgd_by_band.csv`).
+
+**Expected loss by risk band (out-of-time).** The riskiest band carries an expected loss rate of 0.061% of original balance ($0.35m on $577m), and the safest 0.001%; the whole sample, 0.014%. These rates are small because the base-case LGD is small: 140 of the 172 resolved training defaults paid off at no loss. Training and hold-out rates by band are within 0.002 percentage points of these (`p4_expected_loss_by_band.csv`).
+
+**Strategy table (out-of-time).**
+
+| Option | Declined | Referred | Accepted | Accepted default rate (95% interval) | Share of expected loss declined or referred |
+|--------|---------:|---------:|---------:|-------------------------------------:|-------------------------------------------:|
+| Decline band 1, refer band 2 | 12.1% | 11.2% | 76.7% | 0.225% (0.167–0.305%) | 67.3% |
+| Decline bands 1–2, refer band 3 | 23.3% | 10.6% | 66.1% | 0.181% (0.126–0.259%) | 79.9% |
+| Decline bands 1–3, refer band 4 | 33.9% | 11.1% | 55.1% | 0.112% (0.068–0.185%) | 87.8% |
+
+The out-of-time default rate across all loans is 0.552%. Each option lowers the accepted default rate and moves more expected loss out of the accepted book, at the cost of declining and referring more loans; the hold-out gives the same pattern (`p4_strategy_table.csv`). Choosing among them is the credit policy committee's decision (Phase 3).
 
 ## 7. How far do other populations differ from the development sample?
 
@@ -108,6 +127,7 @@ Hold-out and out-of-time performance are under question 5 above.
 
 <!-- Assumptions the results depend on that the data cannot confirm, each with its register ID. -->
 
+- The base-case LGD rests on 172 resolved training defaults; 89 more are unresolved (A-005). If unresolved defaults lose more than resolved ones, LGD and expected loss are understated. The downturn sensitivity (crisis-vintage LGD) shows how far expected loss would move.
 - Missing credit score and DTI values are scored with the lowest-risk bins, because the binning rule joins a small missing group to the bin closest in training default rate; each missing group was under the bin minimum in training, so its own default rate is not measured precisely enough to confirm that placement.
 
 -
