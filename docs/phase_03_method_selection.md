@@ -39,6 +39,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | One exposure-weighted LGD for every risk band; no segments, no model | The Phase 2 count of 2016–2017 credit-event resolutions (82), against the 30-default minimum segment size |
 | 2026-12-12 | EAD at origination: factor of total EAD ÷ total original balance over training defaults, applied to each loan's original balance | None; no EAD has been summarised for 2016–2017 |
 | 2026-12-12 | Cut-off basis: 10 risk bands (training score deciles); options declining the riskiest 1, 2 or 3 bands and referring the next; no single cut-off recommended | None; no score exists. The basis follows the Scope (no margin data) and the Objectives (options for the credit policy committee) |
+| 2026-12-12 | Sensitivity checks (added at the start of Phase 4, before any sample was drawn): default at 180+ days, forbearance months counted, early payoffs left out, downturn LGD | Phase 2 results, including the forbearance rule's effect (78 and 75 loans in 2016 and 2017); no sample, score or model existed. Omitted from the Phase 3 close and recorded here before any Phase 4 work |
 
 ---
 
@@ -102,6 +103,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Calibration on the hold-out and the out-of-time sample: (1) overall mean predicted PD inside the 95% Wilson interval of the overall observed default rate; (2) mean predicted PD inside the decile's Wilson interval in at least 8 of 10 score deciles. Both must hold on a sample for the score to be called a PD on it; the result is reported either way | The calibration guardrail (PROJECT_INFO.md): expected loss needs the predicted level of risk to be right |
 | Population stability index of the score (10 deciles fixed on training) and of each selected field (its scorecard bins), training against the hold-out, the out-of-time sample, the crisis vintages and the 2018–2019 vintages; below 0.10 stable, 0.10–0.25 moderate shift, above 0.25 significant shift; an empty bin's share is set to 0.0001 | The PSI guardrail (PROJECT_INFO.md): out-of-time results are read with their PSI, and above 0.25 are reported as coming from a shifted population; crisis and post-crisis PSI describes population shift and is not a test of the score |
 | Intervals: AUC, Gini and KS on the hold-out and the out-of-time sample with percentile 95% intervals from a stratified bootstrap (defaults and non-defaults resampled separately, 2,000 resamples, seed 20261212); every rate with its 95% Wilson interval | A fall from hold-out to out-of-time is read against how precisely each is measured, not from point estimates alone |
+| Sensitivity checks, with the fitted score unchanged, each reporting the primary comparison (out-of-time AUC and calibration): (1) default at 180+ days instead of 90+; (2) forbearance and disaster months counted toward the 90+ condition; (3) loans paid off within the window left out of the denominator instead of counted as not defaulted; (4) expected loss recomputed with the crisis vintages' LGD (downturn view). Added 12 December 2026 at the start of Phase 4, before any sample was drawn | Shows whether the conclusion depends on a Phase 0 rule a reviewer could question; a 36-month window is not used because for 2016–2017 loans it runs into March 2020 and later, outside comparable conditions |
 
 <!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
@@ -160,6 +162,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 - **Decision:** LGD is floored at 0 and not capped above 1.
 - **Alternatives considered:** capping at 1 would cut the recorded loss on the 263 crisis resolutions above 1 (up to 240%) to their balance, understating expected loss where losses are highest; leaving negative values would let a sale that beat the balance reduce expected loss, crediting a gain from default.
 - **How to read the result:** expected loss keeps the full recorded cost of foreclosure, including expenses and unpaid interest (Actual Loss as Freddie Mac computes it), and counts no recovery above the balance as a gain, as the Basel IRB floor does.
+
+### Sensitivity checks
+
+- **Decision:** four checks that keep the fitted score fixed and change one assumption each: default at 180+ days, forbearance months counted, early payoffs left out of the denominator, and downturn LGD. Fixed on 12 December 2026 at the start of Phase 4, before any sample was drawn; they were omitted when Phase 3 closed.
+- **Alternatives considered:** the downturn LGD alone would leave the default definition untested; a 36-month window would mix pandemic months into the 2016–2017 outcomes, so a difference could not be read as a property of the score.
+- **How to read the result:** if the out-of-time AUC and calibration hold under each check, the conclusion does not depend on that rule; a check that changes the verdict is reported beside the main result, which it does not replace.
 
 ### Primary comparison and discrimination threshold
 
