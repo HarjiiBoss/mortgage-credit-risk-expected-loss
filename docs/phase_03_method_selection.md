@@ -34,6 +34,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Random hold-out: 30% of the development sample, stratified on the default flag, seed 20261212 | The development sample's size and approximate default count; no outcome by predictor |
 | 2026-12-12 | Calibration criterion: overall mean predicted PD inside the observed rate's 95% Wilson interval, and inside the interval in at least 8 of 10 score deciles, on each of the hold-out and the out-of-time sample | None; no score exists |
 | 2026-12-12 | PSI: score deciles and each selected field's bins, training against hold-out, out-of-time, crisis and 2018–2019; read against 0.10 and 0.25 | Phase 2 descriptive differences between eras; no score or bins exist |
+| 2026-12-12 | Intervals: stratified bootstrap, 2,000 resamples, seed 20261212, percentile 95% intervals for AUC, Gini and KS; Wilson intervals for rates | None; no score exists |
 
 ---
 
@@ -73,13 +74,14 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 **Other comparisons:** each one listed, and how they are handled (corrected together, for example Benjamini–Hochberg, or marked exploratory)
 
-**Random seed:** 20261212 for the random hold-out (30% of the development sample, stratified on the default flag), drawn before any binning.
+**Random seed:** 20261212 for every random step: the random hold-out (30% of the development sample, stratified on the default flag), drawn before any binning, and the bootstrap resamples for the intervals.
 
 | Validation Activity | Purpose |
 |---------------------|---------|
 | Random hold-out: 30% of the development sample, stratified on the default flag, split off before any binning and untouched until the score is fixed | Tests whether the score generalises to loans like those it was built on; separates overfitting from a change over time |
 | Calibration on the hold-out and the out-of-time sample: (1) overall mean predicted PD inside the 95% Wilson interval of the overall observed default rate; (2) mean predicted PD inside the decile's Wilson interval in at least 8 of 10 score deciles. Both must hold on a sample for the score to be called a PD on it; the result is reported either way | The calibration guardrail (PROJECT_INFO.md): expected loss needs the predicted level of risk to be right |
 | Population stability index of the score (10 deciles fixed on training) and of each selected field (its scorecard bins), training against the hold-out, the out-of-time sample, the crisis vintages and the 2018–2019 vintages; below 0.10 stable, 0.10–0.25 moderate shift, above 0.25 significant shift; an empty bin's share is set to 0.0001 | The PSI guardrail (PROJECT_INFO.md): out-of-time results are read with their PSI, and above 0.25 are reported as coming from a shifted population; crisis and post-crisis PSI describes population shift and is not a test of the score |
+| Intervals: AUC, Gini and KS on the hold-out and the out-of-time sample with percentile 95% intervals from a stratified bootstrap (defaults and non-defaults resampled separately, 2,000 resamples, seed 20261212); every rate with its 95% Wilson interval | A fall from hold-out to out-of-time is read against how precisely each is measured, not from point estimates alone |
 
 <!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
@@ -101,6 +103,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Intervals for the ranking measures
+
+- **Decision:** a stratified bootstrap (defaults and non-defaults resampled separately) with 2,000 resamples and seed 20261212, giving percentile 95% intervals for AUC, Gini ($2 \times \text{AUC} - 1$) and KS on the hold-out and the out-of-time sample. Rates keep their Wilson intervals.
+- **Alternatives considered:** DeLong's formula gives an AUC interval quickly but none for KS, which would then be a bare number; reporting no intervals would leave the out-of-time comparison resting on point estimates.
+- **How to read the result:** each interval shows how far the measure could move with a different sample of the same size; with about 105 hold-out defaults, an AUC interval several points wide is expected.
 
 ### Population stability thresholds
 
