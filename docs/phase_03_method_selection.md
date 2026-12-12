@@ -31,6 +31,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Variable selection: IV of at least 0.02, a leakage check above 0.5, correlation limit 0.7 on WoE values, wrong-sign fields removed one at a time; no stepwise search | The LTV and CLTV correlation of 0.986 from the Phase 1 development-sample profile (no outcome); no information value has been computed |
 | 2026-12-12 | Logistic regression: unweighted and unpenalised, by maximum likelihood (`statsmodels` Logit), no resampling | The overall default rates by vintage (about 0.5% in 2016–2017); no model has been fitted |
 | 2026-12-12 | Points: 600 at odds of 50:1, 20 points to double the odds, whole points per bin | None; a linear rescaling does not change any ranking or validation measure |
+| 2026-12-12 | Random hold-out: 30% of the development sample, stratified on the default flag, seed 20261212 | The development sample's size and approximate default count; no outcome by predictor |
 
 ---
 
@@ -70,11 +71,11 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 **Other comparisons:** each one listed, and how they are handled (corrected together, for example Benjamini–Hochberg, or marked exploratory)
 
-**Random seed:** the seed for every random step (sampling, bootstrap, train/test split), or "None: no random step"
+**Random seed:** 20261212 for the random hold-out (30% of the development sample, stratified on the default flag), drawn before any binning.
 
 | Validation Activity | Purpose |
 |---------------------|---------|
-| | |
+| Random hold-out: 30% of the development sample, stratified on the default flag, split off before any binning and untouched until the score is fixed | Tests whether the score generalises to loans like those it was built on; separates overfitting from a change over time |
 
 <!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
@@ -95,6 +96,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Random hold-out
+
+- **Decision:** 30% of the development sample (2016 and 2017 Q1–Q2, after revision 1.3), stratified on the default flag, seed 20261212, split off before any binning.
+- **Alternatives considered:** a 20% hold-out leaves more training defaults (about 280) but only about 70 in the hold-out, so its AUC and calibration are measured less precisely; testing on the out-of-time sample only would not separate overfitting from a change between periods, and the Credit Risk module asks for both.
+- **How to read the result:** with about 245 training and 105 hold-out defaults (estimated; counted when the samples are drawn), a drop from training to hold-out points to overfitting, and a further drop to the out-of-time sample points to a change between periods.
 
 ### Points scaling
 
