@@ -29,6 +29,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Binning: 20 equal-size fine classes, merged to the bin minimum and to the Phase 0 direction for credit score, LTV, CLTV and DTI | The post-crisis LTV and CLTV 61–70 to 71–80 pair (Phase 2); the rule applies the direction set in Phase 0 rather than a choice for that pair |
 | 2026-12-12 | Candidate fields: 14 origination fields; interest rate, geography, seller, special program and super-conforming flag left out | Phase 2 default rates by band for the crisis and post-crisis vintages; each exclusion rests on circularity, fair lending or duplication, not on a default rate |
 | 2026-12-12 | Variable selection: IV of at least 0.02, a leakage check above 0.5, correlation limit 0.7 on WoE values, wrong-sign fields removed one at a time; no stepwise search | The LTV and CLTV correlation of 0.986 from the Phase 1 development-sample profile (no outcome); no information value has been computed |
+| 2026-12-12 | Logistic regression: unweighted and unpenalised, by maximum likelihood (`statsmodels` Logit), no resampling | The overall default rates by vintage (about 0.5% in 2016–2017); no model has been fitted |
 
 ---
 
@@ -46,6 +47,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 - Numeric fields: 20 equal-size fine classes on training loans, then neighbouring classes merged until every bin meets the minimum and the weight of evidence moves in one direction. For credit score, LTV, CLTV and DTI the direction is the one fixed in Phase 0 (PROJECT_INFO.md → Analysis Rules → Descriptive bands); for any other numeric field it is the direction the training data shows.
 - Coded fields: one bin per code; a code below the minimum is merged with the code closest to it in training default rate. A "Not available" category is its own bin if it meets the minimum, and is otherwise merged the same way.
 - Variable selection, on training loans only: (1) keep fields with information value (IV) of at least 0.02; (2) a field above 0.5 is checked for leakage before it is used; (3) of any pair whose WoE values correlate above 0.7 in absolute value, keep the one with the higher IV; (4) after fitting, remove any field whose coefficient has the wrong sign, one at a time, refitting after each; (5) no stepwise selection.
+- Model: logistic regression on the WoE values of the selected fields, fitted by maximum likelihood with no class weights, no penalty and no resampling (`statsmodels` Logit), so predicted values stay on the default-rate scale and calibration can be checked directly.
 - DTI: every 2016–2019 vintage, development sample included, records DTI from 1 to 50 (`outputs/profile_numeric.csv`, `outputs/dev_profile_numeric.csv`); the July 2026 user guide documents 0–65% and gives no reason for the 50 ceiling. DTI is binned as recorded; its top bin is open-ended, so crisis-vintage loans above 50 fall in it when population stability is measured.
 
 ---
@@ -91,6 +93,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Unweighted, unpenalised logistic regression
+
+- **Decision:** maximum-likelihood logistic regression (`statsmodels` Logit) on the WoE values, with no class weights, no penalty and no resampling.
+- **Alternatives considered:** balanced class weights or over-sampling defaults (copies or SMOTE) move every predicted value away from the true default rate, so the score could not be read as a probability of default without a further correction; a penalty is not needed with at most 14 binned fields and about 20 or more training defaults per field, and an unpenalised fit reports standard errors.
+- **How to read the result:** predicted values are estimates of the 24-month default rate on the scale the calibration guardrail checks. The class imbalance is handled where it matters, in how the cut-off is chosen (step 3.5).
 
 ### Variable selection
 
