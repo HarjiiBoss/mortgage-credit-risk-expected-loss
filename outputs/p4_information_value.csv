@@ -1,0 +1,15 @@
+field,bins,iv,direction,direction_source
+credit_score,4,1.0748,falls,Phase 0
+ltv,4,0.1602,rises,Phase 0
+cltv,3,0.1399,rises,Phase 0
+dti,4,0.1772,rises,Phase 0
+orig_upb,4,0.0375,falls,training data
+orig_term,1,0.0,rises,training data
+mortgage_insurance,2,0.0954,coded,
+units_band,1,0.0,coded,
+borrowers_band,2,0.2232,coded,
+first_time_homebuyer,2,0.0976,coded,
+occupancy,1,0.0,coded,
+channel,3,0.0194,coded,
+property_type,2,0.0004,coded,
+loan_purpose,3,0.0664,coded,

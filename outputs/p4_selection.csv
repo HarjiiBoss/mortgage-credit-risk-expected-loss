@@ -1,0 +1,15 @@
+field,iv,outcome,reason
+credit_score,1.0748,kept,
+borrowers_band,0.2232,kept,
+dti,0.1772,kept,
+ltv,0.1602,kept,
+cltv,0.1399,dropped,WoE correlation 0.933 with ltv (higher IV)
+first_time_homebuyer,0.0976,kept,
+mortgage_insurance,0.0954,dropped,WoE correlation 0.727 with ltv (higher IV)
+loan_purpose,0.0664,kept,
+orig_upb,0.0375,kept,
+channel,0.0194,dropped,IV below 0.02
+property_type,0.0004,dropped,IV below 0.02
+orig_term,0.0,dropped,IV below 0.02
+units_band,0.0,dropped,IV below 0.02
+occupancy,0.0,dropped,IV below 0.02

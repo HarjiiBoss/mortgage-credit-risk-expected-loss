@@ -24,6 +24,8 @@ This document records the analyses run in Phase 4 and their results. The methods
 |---------|----------|--------|
 | Modelling Population (`04_scorecard.ipynb`; `sql/03_modelling.sql` step 1) | Development and out-of-time loans with an observed window month; 440 development and 20 out-of-time loans left out under revision 1.3 (`p4_population_counts.csv`) | Sample sizes reconciled with Phase 1 (`sample_counts.csv`) before the exclusion |
 | Random Hold-Out (`04_scorecard.ipynb`) | 70,677 development loans split into training (49,473 loans, 261 defaults) and hold-out (21,204 loans, 112 defaults); out-of-time 24,289 loans, 134 defaults (`p4_part_counts.csv`) | 30% stratified on the default flag, seed 20261212, loans sorted by `loan_id` first; checked: every loan in one part, 70/30 split, training and hold-out default rates equal (0.528%) |
+| Binning and Weight of Evidence (`04_scorecard.ipynb`) | The 14 candidate fields binned on training loans only; WoE and information value per field (`p4_bins.csv`, `p4_information_value.csv`) | Phase 3 binning rules: 20 equal-size fine classes merged to at least 30 defaults and 5% of training loans and to one direction (Phase 0 direction for credit score, LTV, CLTV and DTI); coded fields merged by default rate. Checked: every loan in one bin per field, counts add to 49,473 loans and 261 defaults, every bin at the minimum, numeric bins monotonic |
+| Variable Selection, Model and Points (`04_scorecard.ipynb`) | Seven fields selected; logistic regression on their WoE values; points per bin (`p4_selection.csv`, `p4_model.csv`, `p4_points.csv`) | Phase 3 selection rule, in order; unweighted, unpenalised `statsmodels` Logit; points at 600 for 50:1 odds and 20 to double the odds. Checked: mean predicted PD equals the training default rate; one loan's points added by hand equal the score from the model (644.7815); every rounded training score within half a point per field |
 
 ---
 
@@ -41,7 +43,25 @@ This document records the analyses run in Phase 4 and their results. The methods
 
 ## Model (predictive models only)
 
-<!-- Delete this subsection if no predictive model was built. Otherwise: features and how each was built, held-out or out-of-time performance (AUC or Gini with recall and precision at the threshold used), and calibration. -->
+**Fields.** Of the 14 candidates, five fell below the IV floor of 0.02 (channel 0.019, property type, term, units and occupancy; the last three collapsed to one bin under the bin minimum). CLTV (IV 0.140) and mortgage insurance (0.095) were dropped for WoE correlation of 0.933 and 0.727 with LTV (0.160). Credit score (IV 1.075) passed the leakage check: the user guide defines it as the score used to evaluate the borrower during origination. No field had a wrong-signed coefficient, and the cap of 13 was not reached. Source: `p4_selection.csv`.
+
+| Field | Bins | IV | Coefficient | Std. error | p-value |
+|-------|-----:|---:|------------:|-----------:|--------:|
+| Credit score | 4 | 1.075 | −1.022 | 0.071 | <0.001 |
+| Number of borrowers | 2 | 0.223 | −1.032 | 0.145 | <0.001 |
+| DTI | 4 | 0.177 | −0.692 | 0.177 | <0.001 |
+| LTV | 4 | 0.160 | −0.804 | 0.174 | <0.001 |
+| First-time homebuyer | 2 | 0.098 | −0.237 | 0.216 | 0.274 |
+| Loan purpose | 3 | 0.066 | −0.248 | 0.295 | 0.400 |
+| Original loan amount | 4 | 0.038 | −0.477 | 0.329 | 0.146 |
+
+Every coefficient is negative, as WoE coding requires. Three fields have p-values above 0.05; the Phase 3 rule does not select by p-value, so they stay, and the hold-out shows whether they help. Source: `p4_model.csv`.
+
+**Points.** Credit score spans the widest range, from 43 points (665 or below) to 134 (above 750); training scores run from 548 to 739, median 667. The full table is in `p4_points.csv`.
+
+**Bins worth noting.** Missing credit scores join the band above 750, and missing DTI the band at 28 or below, because those bins are closest to them in training default rate (Phase 3 rule). Occupancy and term each collapsed to one bin: investor and second-home loans are each under 5% of training loans, and almost every loan has a 360-month term.
+
+Hold-out and out-of-time performance follow in step 4.4.
 
 ---
 
@@ -60,6 +80,8 @@ This document records the analyses run in Phase 4 and their results. The methods
 ## Validity
 
 <!-- Assumptions the results depend on that the data cannot confirm, each with its register ID. -->
+
+- Missing credit score and DTI values are scored with the lowest-risk bins, because the binning rule joins a small missing group to the bin closest in training default rate; each missing group was under the bin minimum in training, so its own default rate is not measured precisely enough to confirm that placement.
 
 -
 
