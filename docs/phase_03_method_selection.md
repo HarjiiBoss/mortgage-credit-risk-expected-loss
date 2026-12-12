@@ -27,6 +27,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Minimum per weight-of-evidence bin: 30 defaults and 5% of training loans | None by predictor for 2016–2017; the number matches the Phase 0 minimum segment size |
 | 2026-12-12 | Loans with no window month left out of the development and out-of-time samples (PROJECT_INFO.md revision 1.3) | Their count by vintage (`p2_no_window_loans.csv`); they have no observed window outcome |
 | 2026-12-12 | Binning: 20 equal-size fine classes, merged to the bin minimum and to the Phase 0 direction for credit score, LTV, CLTV and DTI | The post-crisis LTV and CLTV 61–70 to 71–80 pair (Phase 2); the rule applies the direction set in Phase 0 rather than a choice for that pair |
+| 2026-12-12 | Candidate fields: 14 origination fields; interest rate, geography, seller, special program and super-conforming flag left out | Phase 2 default rates by band for the crisis and post-crisis vintages; each exclusion rests on circularity, fair lending or duplication, not on a default rate |
 
 ---
 
@@ -40,6 +41,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 - Every weight-of-evidence bin holds at least 30 defaults and at least 5% of training loans. Bins below either minimum are merged with a neighbouring bin before any weight of evidence is used.
 - The development and out-of-time samples hold only loans with at least one performance month inside their window (revision 1.3); the loans left out are counted by sample when the samples are drawn in Phase 4.
+- Candidate fields (14): credit score, LTV, CLTV, DTI, original loan amount, original term, mortgage insurance, number of units, number of borrowers, first-time homebuyer, occupancy, channel, property type and loan purpose. Left out: original interest rate (set by the lender partly from the risk the score measures, and mostly reflects the vintage), property state, metropolitan area and postal code (fair-lending risk; reported descriptively only), seller name (identifies the lender, not the borrower), special eligibility program (marks affordable-lending programs, the same fair-lending concern) and the super-conforming flag (largely repeats loan amount and high-cost locations).
 - Numeric fields: 20 equal-size fine classes on training loans, then neighbouring classes merged until every bin meets the minimum and the weight of evidence moves in one direction. For credit score, LTV, CLTV and DTI the direction is the one fixed in Phase 0 (PROJECT_INFO.md → Analysis Rules → Descriptive bands); for any other numeric field it is the direction the training data shows.
 - Coded fields: one bin per code; a code below the minimum is merged with the code closest to it in training default rate. A "Not available" category is its own bin if it meets the minimum, and is otherwise merged the same way.
 - DTI: every 2016–2019 vintage, development sample included, records DTI from 1 to 50 (`outputs/profile_numeric.csv`, `outputs/dev_profile_numeric.csv`); the July 2026 user guide documents 0–65% and gives no reason for the 50 ceiling. DTI is binned as recorded; its top bin is open-ended, so crisis-vintage loans above 50 fall in it when population stability is measured.
@@ -82,13 +84,17 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 # Limitations
 
-<!-- What the chosen methods cannot do with this data (for example, no causal reading without random assignment). -->
-
--
+- Leaving location out of the score does not by itself show the score is fair: fields such as loan amount can still differ by location. The data holds no protected characteristics of borrowers, so no fair-lending test of the score can be run.
 
 ---
 
 # Methods Explained
+
+### Candidate fields
+
+- **Decision:** 14 origination fields are candidates for the score, chosen before any information value is computed: each is known at application, is not an outcome of the lender's own risk decision, and does not stand in for a protected characteristic. The list stays within the Phase 0 cap of 15 candidates (300 defaults at 20 per variable).
+- **Alternatives considered:** adding interest rate and property state would likely raise measured discrimination, but the rate is set partly from the risk being scored, location-based scoring is a redlining risk under US fair-lending law (Fair Housing Act; Equal Credit Opportunity Act), and 16 candidates would break the cap; using only credit score, LTV, CLTV and DTI would drop fields that pass every test.
+- **How to read the result:** the score ranks applications on borrower and loan characteristics only; any difference in default by location is described, not scored.
 
 ### Binning with a fixed direction
 
