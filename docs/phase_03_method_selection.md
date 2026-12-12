@@ -30,6 +30,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Candidate fields: 14 origination fields; interest rate, geography, seller, special program and super-conforming flag left out | Phase 2 default rates by band for the crisis and post-crisis vintages; each exclusion rests on circularity, fair lending or duplication, not on a default rate |
 | 2026-12-12 | Variable selection: IV of at least 0.02, a leakage check above 0.5, correlation limit 0.7 on WoE values, wrong-sign fields removed one at a time; no stepwise search | The LTV and CLTV correlation of 0.986 from the Phase 1 development-sample profile (no outcome); no information value has been computed |
 | 2026-12-12 | Logistic regression: unweighted and unpenalised, by maximum likelihood (`statsmodels` Logit), no resampling | The overall default rates by vintage (about 0.5% in 2016–2017); no model has been fitted |
+| 2026-12-12 | Points: 600 at odds of 50:1, 20 points to double the odds, whole points per bin | None; a linear rescaling does not change any ranking or validation measure |
 
 ---
 
@@ -37,7 +38,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 | Question | Method | Role |
 |----------|--------|------|
-| 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below; further settings to follow in step 3.2) | Primary |
+| 5. How well does a score built on origination fields rank and predict default? | Scorecard: weight-of-evidence binning on training loans, logistic regression on the binned variables, points scaling (settings below) | Primary |
 
 **Scorecard settings**
 
@@ -48,6 +49,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 - Coded fields: one bin per code; a code below the minimum is merged with the code closest to it in training default rate. A "Not available" category is its own bin if it meets the minimum, and is otherwise merged the same way.
 - Variable selection, on training loans only: (1) keep fields with information value (IV) of at least 0.02; (2) a field above 0.5 is checked for leakage before it is used; (3) of any pair whose WoE values correlate above 0.7 in absolute value, keep the one with the higher IV; (4) after fitting, remove any field whose coefficient has the wrong sign, one at a time, refitting after each; (5) no stepwise selection.
 - Model: logistic regression on the WoE values of the selected fields, fitted by maximum likelihood with no class weights, no penalty and no resampling (`statsmodels` Logit), so predicted values stay on the default-rate scale and calibration can be checked directly.
+- Points (the application score): $\text{Score} = \text{Offset} + \text{Factor} \times \ln(\text{odds})$, with odds of non-default to default, 600 points at odds of 50:1 and 20 points to double the odds, so $\text{Factor} = 20/\ln 2$ and $\text{Offset} = 600 - \text{Factor} \times \ln 50$. Each bin's points are $\text{Factor} \times (\beta\,\text{WoE} + \alpha/n) + \text{Offset}/n$ for $n$ fields, rounded to whole points; the sign convention is checked once by hand against the library result in Phase 4. The name "application score" keeps it apart from the borrower's credit score, which is one of its inputs.
 - DTI: every 2016–2019 vintage, development sample included, records DTI from 1 to 50 (`outputs/profile_numeric.csv`, `outputs/dev_profile_numeric.csv`); the July 2026 user guide documents 0–65% and gives no reason for the 50 ceiling. DTI is binned as recorded; its top bin is open-ended, so crisis-vintage loans above 50 fall in it when population stability is measured.
 
 ---
@@ -93,6 +95,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Points scaling
+
+- **Decision:** 600 points at odds of 50:1, 20 points to double the odds, the intercept spread evenly across the fields, whole points per bin.
+- **Alternatives considered:** 600 at 30:1 shifts the whole scale by about 15 points and is equally valid; reporting probabilities only would drop the points table that underwriters and a credit committee use.
+- **How to read the result:** 20 more points means the odds of not defaulting have doubled. The scaling is linear, so rankings, AUC, KS and calibration are the same as for the fitted model.
 
 ### Unweighted, unpenalised logistic regression
 
