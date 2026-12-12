@@ -28,6 +28,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | 2026-12-12 | Loans with no window month left out of the development and out-of-time samples (PROJECT_INFO.md revision 1.3) | Their count by vintage (`p2_no_window_loans.csv`); they have no observed window outcome |
 | 2026-12-12 | Binning: 20 equal-size fine classes, merged to the bin minimum and to the Phase 0 direction for credit score, LTV, CLTV and DTI | The post-crisis LTV and CLTV 61–70 to 71–80 pair (Phase 2); the rule applies the direction set in Phase 0 rather than a choice for that pair |
 | 2026-12-12 | Candidate fields: 14 origination fields; interest rate, geography, seller, special program and super-conforming flag left out | Phase 2 default rates by band for the crisis and post-crisis vintages; each exclusion rests on circularity, fair lending or duplication, not on a default rate |
+| 2026-12-12 | Variable selection: IV of at least 0.02, a leakage check above 0.5, correlation limit 0.7 on WoE values, wrong-sign fields removed one at a time; no stepwise search | The LTV and CLTV correlation of 0.986 from the Phase 1 development-sample profile (no outcome); no information value has been computed |
 
 ---
 
@@ -44,6 +45,7 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 - Candidate fields (14): credit score, LTV, CLTV, DTI, original loan amount, original term, mortgage insurance, number of units, number of borrowers, first-time homebuyer, occupancy, channel, property type and loan purpose. Left out: original interest rate (set by the lender partly from the risk the score measures, and mostly reflects the vintage), property state, metropolitan area and postal code (fair-lending risk; reported descriptively only), seller name (identifies the lender, not the borrower), special eligibility program (marks affordable-lending programs, the same fair-lending concern) and the super-conforming flag (largely repeats loan amount and high-cost locations).
 - Numeric fields: 20 equal-size fine classes on training loans, then neighbouring classes merged until every bin meets the minimum and the weight of evidence moves in one direction. For credit score, LTV, CLTV and DTI the direction is the one fixed in Phase 0 (PROJECT_INFO.md → Analysis Rules → Descriptive bands); for any other numeric field it is the direction the training data shows.
 - Coded fields: one bin per code; a code below the minimum is merged with the code closest to it in training default rate. A "Not available" category is its own bin if it meets the minimum, and is otherwise merged the same way.
+- Variable selection, on training loans only: (1) keep fields with information value (IV) of at least 0.02; (2) a field above 0.5 is checked for leakage before it is used; (3) of any pair whose WoE values correlate above 0.7 in absolute value, keep the one with the higher IV; (4) after fitting, remove any field whose coefficient has the wrong sign, one at a time, refitting after each; (5) no stepwise selection.
 - DTI: every 2016–2019 vintage, development sample included, records DTI from 1 to 50 (`outputs/profile_numeric.csv`, `outputs/dev_profile_numeric.csv`); the July 2026 user guide documents 0–65% and gives no reason for the 50 ceiling. DTI is binned as recorded; its top bin is open-ended, so crisis-vintage loans above 50 fall in it when population stability is measured.
 
 ---
@@ -89,6 +91,12 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # Methods Explained
+
+### Variable selection
+
+- **Decision:** a fixed sequence on training loans: IV of at least 0.02 to stay; IV above 0.5 checked for leakage; of a pair with WoE correlation above 0.7 in absolute value, the higher IV is kept; fields whose coefficient has the wrong sign are removed one at a time with a refit.
+- **Alternatives considered:** stepwise selection by p-value or AIC searches the training data for the best-looking set, which tends to overfit and to change with the sample; an IV floor of 0.1 would drop weak but stable fields that can still add to the score.
+- **How to read the result:** every field in the score separates defaults from non-defaults on its own, carries information no other field already holds, and moves the score in the direction of its bins. LTV and CLTV (correlation 0.986 in the development-sample profile) are settled by this rule, not by choice.
 
 ### Candidate fields
 
