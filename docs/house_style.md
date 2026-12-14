@@ -125,4 +125,6 @@ All text meets the WCAG AA ratio of 4.5 : 1.
 
 # Departures
 
-None.
+| What | House style | This project | Reason |
+|------|-------------|--------------|--------|
+| Interval whiskers in report charts | `text`, 1 pt | `text`, 1 pt, with a 3 pt white outline (matplotlib `path_effects`) | `text` on `navy` is about 1.3 : 1, so the part of a whisker inside a navy bar could not be seen. Kept until the playbook adopts it. |
