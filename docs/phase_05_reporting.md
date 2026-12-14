@@ -52,7 +52,7 @@ This document records the deliverables produced in Phase 5 and the checks made b
 
 | Issue | What happened | Resolution |
 |-------|---------------|------------|
-| | | |
+| Report charts differ from the Phase 2 plan | Phase 2 carried three charts to Phase 5: vintage curves in two panels, default rate by credit-score band, and default rate with and without the forbearance rule. The README needed the Phase 4 results (calibration, cut-off options, expected loss at crisis severity) as well. | Five charts kept: the three Phase 4 results, the vintage curves in one panel (the 2016–2019 lines are grouped in light grey, so a second panel was not needed) and the credit-score chart. The forbearance comparison is not drawn; it stays a table (`p2_forbearance_effect.csv`) and goes on the project page. |
 
 ---
 
