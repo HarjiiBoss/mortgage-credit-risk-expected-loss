@@ -11,11 +11,11 @@
 | Industry | Mortgage Lending |
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
-| Playbook | v3.16.1 |
-| Status | Phase 4 complete; Phase 5 next |
+| Playbook | v3.16.1; house style from v3.17.0 (Phase 5) |
+| Status | Phase 5 in progress |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |
-| Last Updated | 2026-12-12 |
+| Last Updated | 2026-12-14 |
 
 ---
 
