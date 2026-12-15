@@ -1,5 +1,5 @@
-row_order,label,decline_pct,refer_pct,default_rate_pct,ci_low_pct,ci_high_pct
-0,All loans,,,0.552,0.466,0.653
-1,"Option 1: decline 1 band, refer 1",12.0878,11.215,0.2255,0.1668,0.3046
-2,"Option 2: decline 2 bands, refer 1",23.3027,10.5933,0.1806,0.1258,0.2593
-3,"Option 3: decline 3 bands, refer 1",33.896,11.0544,0.1122,0.068,0.185
+row_order,label,decline_pct,refer_pct,declined_loans,referred_loans,loans,defaults,default_rate_pct,ci_low_pct,ci_high_pct
+0,All loans,,,,,24289,134,0.552,0.466,0.653
+1,"Option 1: decline band 1, refer band 2, accept bands 3–10",12.0878,11.215,2936,2724,18629,42,0.2255,0.1668,0.3046
+2,"Option 2: decline bands 1–2, refer band 3, accept bands 4–10",23.3027,10.5933,5660,2573,16056,29,0.1806,0.1258,0.2593
+3,"Option 3: decline bands 1–3, refer band 4, accept bands 5–10",33.896,11.0544,8233,2685,13371,15,0.1122,0.068,0.185

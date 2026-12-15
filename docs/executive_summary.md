@@ -46,8 +46,8 @@ Default means 90 or more days delinquent, REO acquisition, or a credit-loss term
 | Recommendation | Expected Benefit |
 |----------------|------------------|
 | Choose one of the three cut-off options, sizing the refer band (about 11% of applications in each) against underwriting capacity. | A cut-off set with its cost in declined and referred lending shown beside the risk it removes. |
-| Price with expected loss at both loss severities until more 2016–2019 defaults have resolved. | Pricing that does not rest on post-crisis defaults that mostly paid off. |
-| Monitor the score's population stability each quarter, and back-test observed against predicted default rates by risk band each quarter. | PSI warns when applicants move away from the population the score was built on; the back-test warns when the same applicants default at a different rate. The crisis vintages' score PSI was 0.052 (stable) while their default rates (1.81–4.47%) were about three to nine times those of 2016–2017 (0.50–0.63%), so PSI alone would not have warned. |
+| Price with expected loss at both loss severities until more post-crisis defaults have resolved: the base-case LGD rests on 172 resolved defaults among training loans originated 2016 to 2017 Q2. | Pricing that does not rest on post-crisis defaults that mostly paid off. |
+| Each quarter, compare that quarter's applications with the development loans (originated 2016 to 2017 Q2) for population stability (PSI), and back-test observed against predicted default rates by risk band once each quarter's loans reach 24 months since first payment. | PSI warns when applicants move away from the population the score was built on; the back-test warns when the same applicants default at a different rate. The crisis vintages' score PSI was 0.052 (stable) while their default rates (1.81–4.47%) were about three to nine times those of 2016–2017 (0.50–0.63%), so PSI alone would not have warned. |
 
 ---
 

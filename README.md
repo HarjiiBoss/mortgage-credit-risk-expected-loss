@@ -37,7 +37,7 @@ How the crisis and later vintages differ:
 
 ![In both eras the default rate falls at every credit-score step: 12.77% to 0.57% (2006–2008), 2.09% to 0.18% from 620 up (2018–2019)](outputs/chart_05_default_rate_by_credit_score.png)
 
-**Recommendation:** choose one of the three cut-off options, sizing the refer band (about 11% of applications in each) against underwriting capacity; price with expected loss at both loss severities until more 2016–2019 defaults have resolved; and each quarter, monitor the score's population stability and back-test observed against predicted default rates by risk band. The results describe associations in these loans, not causes.
+**Recommendation:** choose one of the three cut-off options, sizing the refer band (about 11% of applications in each) against underwriting capacity; price with expected loss at both loss severities until more post-crisis defaults have resolved (the base-case LGD rests on 172 resolved defaults among training loans originated 2016 to 2017 Q2); and each quarter, compare that quarter's applications with the development loans for population stability (PSI) and back-test observed against predicted default rates by risk band once each quarter's loans reach 24 months since first payment. The results describe associations in these loans, not causes.
 
 Full summary, with risks and next steps: [docs/executive_summary.md](docs/executive_summary.md)
 

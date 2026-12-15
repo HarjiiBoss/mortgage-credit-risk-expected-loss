@@ -53,6 +53,7 @@ This document records the deliverables produced in Phase 5 and the checks made b
 | Issue | What happened | Resolution |
 |-------|---------------|------------|
 | Report charts differ from the Phase 2 plan | Phase 2 carried three charts to Phase 5: vintage curves in two panels, default rate by credit-score band, and default rate with and without the forbearance rule. The README needed the Phase 4 results (calibration, cut-off options, expected loss at crisis severity) as well. | Five charts kept: the three Phase 4 results, the vintage curves in one panel (the 2016–2019 lines are grouped in light grey, so a second panel was not needed) and the credit-score chart. The forbearance comparison is not drawn; it stays a table (`p2_forbearance_effect.csv`) and goes on the project page. |
+| Dashboard review before the build | A review of the mockup found the cut-off options ambiguous (which bands are declined, referred and accepted), no loan counts, the crisis LGD not saved to any table, and the monitoring recommendation without a population or window. | `04_scorecard.ipynb` now saves loan counts in `p4_strategy_table.csv` and the crisis LGD with its basis in `p4_downturn_lgd.csv` (no existing figure changes); option labels name the bands; the executive summary's pricing and monitoring recommendations name the periods; dashboard key lines 9 pt and panel text 10 pt (Departure in `docs/house_style.md`). |
 
 ---
 

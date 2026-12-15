@@ -1,10 +1,10 @@
-sample,option,decline_pct,refer_pct,accept_pct,accepted_default_pct,accepted_default_ci_low_pct,accepted_default_ci_high_pct,accepted_el_rate_pct,portfolio_el_rate_pct,el_share_declined_or_referred_pct
-training,"decline 1, refer band 2",10.1227,10.0883,79.789,0.2027,0.1629,0.2521,0.0052,0.0118,64.0025
-training,"decline 2, refer band 3",20.211,9.9873,69.8017,0.1535,0.1174,0.2007,0.0037,0.0118,77.4555
-training,"decline 3, refer band 4",30.1983,9.9873,59.8144,0.1115,0.0794,0.1566,0.0028,0.0118,85.5393
-hold-out,"decline 1, refer band 2",9.9321,10.5075,79.5605,0.243,0.1792,0.3295,0.0052,0.0119,64.1304
-hold-out,"decline 2, refer band 3",20.4395,10.1396,69.4209,0.1766,0.1206,0.2587,0.0037,0.0119,77.6463
-hold-out,"decline 3, refer band 4",30.5791,10.0264,59.3945,0.1191,0.0722,0.1964,0.0028,0.0119,85.681
-out-of-time,"decline 1, refer band 2",12.0878,11.215,76.6973,0.2255,0.1668,0.3046,0.0056,0.0135,67.2677
-out-of-time,"decline 2, refer band 3",23.3027,10.5933,66.104,0.1806,0.1258,0.2593,0.004,0.0135,79.8694
-out-of-time,"decline 3, refer band 4",33.896,11.0544,55.0496,0.1122,0.068,0.185,0.0029,0.0135,87.8408
+sample,option,decline_pct,refer_pct,accept_pct,declined_loans,referred_loans,accepted_loans,accepted_defaults,accepted_default_pct,accepted_default_ci_low_pct,accepted_default_ci_high_pct,accepted_el_rate_pct,portfolio_el_rate_pct,el_share_declined_or_referred_pct
+training,"decline 1, refer band 2",10.1227,10.0883,79.789,5008,4991,39474,80,0.2027,0.1629,0.2521,0.0052,0.0118,64.0025
+training,"decline 2, refer band 3",20.211,9.9873,69.8017,9999,4941,34533,53,0.1535,0.1174,0.2007,0.0037,0.0118,77.4555
+training,"decline 3, refer band 4",30.1983,9.9873,59.8144,14940,4941,29592,33,0.1115,0.0794,0.1566,0.0028,0.0118,85.5393
+hold-out,"decline 1, refer band 2",9.9321,10.5075,79.5605,2106,2228,16870,41,0.243,0.1792,0.3295,0.0052,0.0119,64.1304
+hold-out,"decline 2, refer band 3",20.4395,10.1396,69.4209,4334,2150,14720,26,0.1766,0.1206,0.2587,0.0037,0.0119,77.6463
+hold-out,"decline 3, refer band 4",30.5791,10.0264,59.3945,6484,2126,12594,15,0.1191,0.0722,0.1964,0.0028,0.0119,85.681
+out-of-time,"decline 1, refer band 2",12.0878,11.215,76.6973,2936,2724,18629,42,0.2255,0.1668,0.3046,0.0056,0.0135,67.2677
+out-of-time,"decline 2, refer band 3",23.3027,10.5933,66.104,5660,2573,16056,29,0.1806,0.1258,0.2593,0.004,0.0135,79.8694
+out-of-time,"decline 3, refer band 4",33.896,11.0544,55.0496,8233,2685,13371,15,0.1122,0.068,0.185,0.0029,0.0135,87.8408

@@ -12,9 +12,9 @@ The plan for the Tableau Public dashboard, agreed before it is built. The house 
 | Workbook | `tableau/mortgage_credit_risk_dashboard.twbx` |
 | Business Question | Which loans, described only by what is known at origination, carry an expected loss high enough that a mortgage credit policy should decline them or refer them for manual review at a cut-off? |
 | Audience | Credit policy committee (primary); credit risk analysts and model reviewers (secondary) |
-| Scope | Out-of-time loans, originated 2017 Q3–Q4; one control, the LGD scenario |
+| Scope | Out-of-time loans: originated 2017 Q3–Q4, after the loans the score was built on (2016 to 2017 Q2); one control, the LGD scenario |
 | Published | |
-| Last Updated | 2026-12-14 |
+| Last Updated | 2026-12-15 |
 
 ---
 
@@ -39,7 +39,7 @@ Every value comes from a field in the source table; none is typed.
 |-----|------------|------------------|--------|
 | Out-of-time AUC | Area under the ROC curve of the application score on out-of-time loans, with its 95% bootstrap interval in the label | Whether the score ranks default risk on later loans it was not built on (threshold 0.70, fixed in Phase 3) | `outputs/p4_discrimination.csv` → `auc`, `auc_ci_low`, `auc_ci_high` (out-of-time row) |
 | Accepted default rate, option 1 | 24-month default rate among loans accepted when the riskiest band is declined and the next referred; the label gives the rate for all out-of-time loans | The effect of the least restrictive cut-off option on the accepted book | `outputs/p5_dashboard_options.csv` → `default_rate_pct` (option 1 and all-loans rows) |
-| Expected loss | Expected loss as a percentage of original balance for all out-of-time loans, at the LGD the parameter selects (base case or crisis) | How much the level of expected loss depends on the loss severity assumed | `outputs/p4_downturn_el.csv` → `el_rate_base_pct` or `el_rate_downturn_pct` (row `all`) |
+| Expected loss | Expected loss as a percentage of original balance for all out-of-time loans, at the LGD the parameter selects; the label names the scenario and its LGD ("base-case LGD 2.53%", "crisis LGD 37.5%", both from fields) | How much the level of expected loss depends on the loss severity assumed | `outputs/p4_downturn_el.csv` → `el_rate_base_pct` or `el_rate_downturn_pct` (row `all`); `p4_lgd_ead.csv` → `value` (LGD row); `p4_downturn_lgd.csv` → `lgd` |
 
 ---
 
@@ -51,13 +51,14 @@ Sheet names are `NN - Type - Name`: KPIs first, then charts, then text sheets. T
 |-----------|---------------|----------------------------|--------|
 | 01 - KPI - Out-of-time AUC | KPI card | Does the score rank risk on later loans? | `p4_discrimination.csv` |
 | 02 - KPI - Accepted Default Rate | KPI card | What does the first cut-off option do to the accepted book? | `p5_dashboard_options.csv` |
-| 03 - KPI - Expected Loss | KPI card, value and label follow the LGD parameter | How large is expected loss at the selected severity? | `p4_downturn_el.csv` |
-| 04 - Chart - Calibration by Risk Band | Dot plot (deviation), risk bands 1–10: observed rate as a navy dot with its 95% Wilson whisker, predicted rate as a gold dash; same design as `chart_01`. Title: "Predicted default rate fell within the observed 95% interval in [bands inside] of 10 risk bands" | Are the score's predicted default rates right, band by band? | `p4_calibration.csv` (out-of-time rows), `p4_calibration_summary.csv` |
-| 05 - Chart - Cut-off Options | Horizontal bars from zero (magnitude) with 95% Wilson whiskers: All loans in light grey with its value label (the single reference mark), options 1–3 navy, none gold; same design as `chart_02`. Title: "Each extra band declined lowers the accepted default rate, from [all loans] to [option 3]" | What does each cut-off option do to the accepted default rate, and at what share declined and referred? | `p5_dashboard_options.csv` |
-| 06 - Chart - Expected Loss by Risk Band | Vertical bars from zero (magnitude), band 1 gold, bands 2–10 navy, at the LGD the parameter selects. Title: "At [scenario] LGD, the riskiest band's expected loss is [band 1 rate] of original balance" | Where does expected loss sit, and how much does it move with loss severity? | `p4_downturn_el.csv` (bands 1–10) |
+| 03 - KPI - Expected Loss | KPI card, value and label follow the LGD parameter | How large is expected loss at the selected severity? | `p4_downturn_el.csv`, `p4_lgd_ead.csv`, `p4_downturn_lgd.csv` |
+| 04 - Chart - Calibration by Risk Band | Dot plot (deviation), risk bands 1–10: observed rate as a navy dot with its 95% Wilson whisker, predicted rate as a gold dash; same design as `chart_01`. Title: "Predicted default rate fell within the observed 95% interval in [bands inside] of 10 risk bands". Key line (9 pt), with the two symbols drawn in their mark colours: "• Observed, with 95% Wilson interval · — Predicted (mean PD of the band) · one later period tested" (• in navy and — in gold, Tableau Bold, so they read as the marks). Axis: "Risk band (tenths of loans by score; 1 = highest risk)" | Are the score's predicted default rates right, band by band? | `p4_calibration.csv` (out-of-time rows), `p4_calibration_summary.csv` |
+| 05 - Chart - Cut-off Options | Horizontal bars from zero (magnitude) with 95% Wilson whiskers: All loans in light grey with its value label (the single reference mark), options 1–3 navy, none gold; same design as `chart_02`. Each row label names the bands and gives the counts from fields: "Option 1: decline band 1, refer band 2, accept bands 3–10" above "2,936 declined (12.1%), 2,724 referred (11.2%)"; All loans shows its loan count. Title: "Each extra band declined lowers the accepted default rate, from [all loans] to [option 3]". Key line (9 pt): "Default rate among accepted loans; referred not counted · 95% Wilson interval · intervals of options 1 and 2 overlap" | What does each cut-off option do to the accepted default rate, and how many loans does each decline and refer? | `p5_dashboard_options.csv` |
+| 06 - Chart - Expected Loss by Risk Band | Vertical bars from zero (magnitude), band 1 gold, bands 2–10 navy, at the LGD the parameter selects. Title: "At [scenario] LGD, the riskiest band's expected loss is [band 1 rate] of original balance". Key line (9 pt), figures from fields: "Expected loss = PD × LGD × EAD, as % of original balance · LGD [2.53% or 37.5%] · EAD [0.978] of original balance". Axis: "Risk band (tenths of loans by score; 1 = highest risk)" | Where does expected loss sit, and how much does it move with loss severity, and how is it calculated? | `p4_downturn_el.csv` (bands 1–10), `p4_lgd_ead.csv`, `p4_downturn_lgd.csv` |
 | 07a - Text - Insight 1 to 07c - Text - Insight 3 | Three text worksheets, one bullet each, each built from calculated fields in one source table, stacked in the insight panel | What does the data say? | `p4_discrimination.csv`, `p5_dashboard_options.csv`, `p4_downturn_el.csv` |
+| 07d - Text - Recommendation 2 | Text worksheet for the one recommendation bullet with a figure (the 172 resolved defaults), placed between the two typed bullets in the recommendation panel | Why price at both severities? | `p4_lgd_ead.csv` |
 
-The recommendation panel holds actions and no figures. Any figure in either panel comes from a calculated field, never from typed text (Chart Integrity).
+The recommendation panel holds actions; its one figure comes from a field. Any figure in either panel comes from a calculated field, never from typed text (Chart Integrity).
 
 ## Panel wording (from the executive summary)
 
@@ -67,17 +68,19 @@ The recommendation panel holds actions and no figures. Any figure in either pane
 2. Declining the riskiest band and referring the next leaves an accepted default rate of [option 1 rate], against [all loans rate] for all loans.
 3. At crisis loss severity, expected loss is [ratio] times the base case: [base rate] to [crisis rate] of original balance.
 
-**Recommendation.** Actions only:
+**Recommendation.** Actions, worded as in the executive summary:
 
 1. Choose one of the three cut-off options, sizing the refer band against underwriting capacity.
-2. Price with expected loss at both loss severities until more 2016–2019 defaults have resolved.
-3. Each quarter, monitor the score's population stability and back-test observed against predicted default rates by risk band.
+2. Price with expected loss at both loss severities until more post-crisis defaults have resolved: the base-case LGD rests on [172] resolved defaults among training loans originated 2016 to 2017 Q2.
+3. Each quarter, compare that quarter's applications with the development loans (originated 2016 to 2017 Q2) for population stability (PSI), and back-test observed against predicted default rates by risk band once each quarter's loans reach 24 months since first payment.
+
+The 172 in Recommendation 2 comes from a field (`p4_lgd_ead.csv`), so that bullet is a text worksheet like the Insight bullets (07d - Text - Recommendation 2); the other two bullets have no figures.
 
 ---
 
 # Filters
 
-None. One parameter, **LGD scenario** (string list: Base case, Crisis; default Base case), shown as a single-value control in the title band. It drives 03, 06 and the 06 caveat note. It does not change 01, 02, 04, 05 or the panels: Insight bullet 3 states both levels, so its text holds at either setting.
+None. One parameter, **LGD scenario** (string list: Base case, Crisis; default Base case), shown as a single-value control in the title band. It drives 03, 06, the 06 key line and the 06 caveat note. It does not change 01, 02, 04, 05 or the panels: Insight bullet 3 states both levels, so its text holds at either setting.
 
 ---
 
@@ -88,11 +91,12 @@ Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layou
 ```text
 +--------------------------------------------------------------------------+
 | Mortgage Credit Risk & Expected Loss               LGD scenario [Base v] |
-| Application score and cut-off options · Freddie Mac out-of-time loans    |
+| Application score and cut-off options · tested on out-of-time loans:     |
+| originated 2017 Q3–Q4, after the loans the score was built on            |
 +------------------------+------------------------+------------------------+
 | 0.809                  | 0.226%                 | 0.0135%                |
 | Out-of-time AUC        | Accepted default rate, | Expected loss, % of    |
-| (95% 0.774–0.841)      | option 1 (all 0.552%)  | balance, base-case LGD |
+| (95% 0.774–0.841)      | option 1 (all 0.552%)  | base-case LGD 2.53%    |
 +------------------------+-----+------------------+------------------------+
 | 04 Calibration by risk band  | 05 Cut-off options                        |
 | (dot plot: navy dots,        | (bars: All loans light grey, options 1-3  |
@@ -117,12 +121,11 @@ The figures in the sketch show where values go; on the dashboard each comes from
 - Parameter: LGD scenario, in the title band (see Filters).
 - Highlight actions: none.
 - Drill-down: none.
-- Tooltips: 04 shows band, loans, defaults, observed rate with its interval and the predicted rate; 05 shows the option, share declined, share referred, accepted default rate and its interval; 06 shows band and expected loss at the selected LGD. KPI and text sheets have no tooltip.
+- Tooltips: 04 shows band, loans, defaults, observed rate with its interval and the predicted rate; 05 shows the option, loans declined, referred and accepted with their shares, accepted defaults, and the accepted default rate with its interval; 06 shows band and expected loss at the selected LGD. KPI and text sheets have no tooltip.
 - Navigation buttons: none (one dashboard).
 - Caveat notes, inside the chart next to the mark (Tableau Light italic 8 pt, text colour):
-  - 05, beside the option 1 and option 2 bars: "Option 1's and option 2's intervals overlap."
-  - 06, when the parameter is Base case: "Base-case LGD counts paid-off defaults as zero loss ([based on])", the bracket from `p4_lgd_ead.csv` → `based_on` ("172 resolved training defaults (140 paid off, 32 credit events)").
-  - 06, when the parameter is Crisis: "Crisis LGD: the loss severity of resolved 2006–2008 defaults."
+  - 06, when the parameter is Base case: "Base-case LGD counts paid-off defaults as zero loss: [based on]", the second part from `p4_lgd_ead.csv` → `based_on` ("172 resolved training defaults (140 paid off, 32 credit events)").
+  - 06, when the parameter is Crisis: "Crisis LGD: the loss severity of [based on]", the second part from `p4_downturn_lgd.csv` → `based_on` ("3,735 resolved 2006–2008 defaults (2,627 credit events)").
 
 Tooltip settings on every sheet with a tooltip (04, 05, 06; `docs/house_style.md` → Tooltips): Show tooltips on, Responsive; Include command buttons off; Allow selection by category off. Keep Only and Exclude would let a viewer change what the dashboard shows, so the titles would no longer match the marks.
 
@@ -130,7 +133,9 @@ Tooltip settings on every sheet with a tooltip (04, 05, 06; `docs/house_style.md
 
 # Design Notes
 
-House style throughout. The one departure in `docs/house_style.md` (whisker caps outlined) applies to the report charts; the dashboard whiskers follow the house style's Tableau method.
+House style, with the two departures in `docs/house_style.md`: panel text and figures at 10 pt (this dashboard), and whisker caps outlined (report charts only; the dashboard whiskers follow the house style's Tableau method). Key lines under the chart titles are Tableau Light 9 pt, the house style's data-label size.
+
+The interval-overlap note for 05 is in its key line, not inside the chart: it describes a comparison across the chart, not one mark (Caveat Notes keeps notes inside the chart for single marks).
 
 ## Colour Palette
 
@@ -143,19 +148,19 @@ House style throughout. The one departure in `docs/house_style.md` (whisker caps
 
 ## Typography
 
-House style.
+House style, except panel text and figures at 10 pt (Departure). Key lines under chart titles: Tableau Light 9 pt, text colour.
 
 ---
 
 ## Accessibility
 
-House style contrast ratios apply. The gold band 1 bar in 06 carries its value label in bold navy (5.52 : 1 on gold); the gold dashes in 04 are named in the legend line under the title ("navy dot: observed, with 95% interval · gold dash: predicted"), so no finding depends on colour alone. Whiskers in 04 and 05 have the white outline (Chart Treatment).
+House style contrast ratios apply. The gold band 1 bar in 06 carries its value label in bold navy (5.52 : 1 on gold); the gold dashes in 04 are named in the key line under the title, which draws each symbol in its mark colour ("• Observed, with 95% Wilson interval · — Predicted"), so no finding depends on colour alone. All text pairs pass WCAG AA (lowest: blue-grey on navy, 5.53 : 1); the review's readability point was size and weight, answered by the 9 pt key lines and 10 pt panel text. Whiskers in 04 and 05 have the white outline (Chart Treatment).
 
 ---
 
 ## Layout Notes
 
-Three equal KPI cards. The chart row splits 50 / 50; the commentary row puts 06 under 04 at the same width and the two panels under 05. No floating objects: the parameter control sits in the title band's horizontal container.
+Rows inside `VC - Main` (outer padding 8): title band 64 px, KPI row 104, chart row 276, commentary row 292, footer band 16. The commentary row takes the extra height because the recommendation bullets need it at 10 pt. Three equal KPI cards. The chart row splits 50 / 50; the commentary row puts 06 under 04 at the same width and the two panels under 05. No floating objects: the parameter control sits in the title band's horizontal container.
 
 ---
 
