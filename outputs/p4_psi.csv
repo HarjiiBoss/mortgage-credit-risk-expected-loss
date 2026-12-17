@@ -1,33 +1,33 @@
 comparison,variable,psi,reading
-hold-out,application score (risk bands),0.0004,stable
-hold-out,credit_score,0.0005,stable
-hold-out,borrowers_band,0.0002,stable
-hold-out,dti,0.0004,stable
-hold-out,ltv,0.0002,stable
-hold-out,first_time_homebuyer,0.0001,stable
-hold-out,loan_purpose,0.0001,stable
-hold-out,orig_upb,0.0001,stable
-out-of-time,application score (risk bands),0.015,stable
-out-of-time,credit_score,0.0037,stable
-out-of-time,borrowers_band,0.001,stable
-out-of-time,dti,0.0054,stable
-out-of-time,ltv,0.011,stable
-out-of-time,first_time_homebuyer,0.0075,stable
-out-of-time,loan_purpose,0.0579,stable
-out-of-time,orig_upb,0.001,stable
-crisis vintages,application score (risk bands),0.0522,stable
-crisis vintages,credit_score,0.132,moderate shift
-crisis vintages,borrowers_band,0.0085,stable
-crisis vintages,dti,0.0543,stable
-crisis vintages,ltv,0.0714,stable
-crisis vintages,first_time_homebuyer,0.0444,stable
-crisis vintages,loan_purpose,0.0603,stable
-crisis vintages,orig_upb,0.1514,moderate shift
-2018-2019 vintages,application score (risk bands),0.0147,stable
-2018-2019 vintages,credit_score,0.0008,stable
-2018-2019 vintages,borrowers_band,0.0033,stable
-2018-2019 vintages,dti,0.0132,stable
-2018-2019 vintages,ltv,0.0178,stable
-2018-2019 vintages,first_time_homebuyer,0.0208,stable
-2018-2019 vintages,loan_purpose,0.0581,stable
-2018-2019 vintages,orig_upb,0.0017,stable
+hold-out,application score (risk bands),0.000422,stable
+hold-out,credit_score,0.000504,stable
+hold-out,borrowers_band,0.000231,stable
+hold-out,dti,0.000402,stable
+hold-out,ltv,0.000198,stable
+hold-out,first_time_homebuyer,5.6e-05,stable
+hold-out,loan_purpose,0.000114,stable
+hold-out,orig_upb,8.1e-05,stable
+out-of-time,application score (risk bands),0.014977,stable
+out-of-time,credit_score,0.003734,stable
+out-of-time,borrowers_band,0.000955,stable
+out-of-time,dti,0.005425,stable
+out-of-time,ltv,0.011029,stable
+out-of-time,first_time_homebuyer,0.007505,stable
+out-of-time,loan_purpose,0.057902,stable
+out-of-time,orig_upb,0.001043,stable
+crisis vintages,application score (risk bands),0.052157,stable
+crisis vintages,credit_score,0.132036,moderate shift
+crisis vintages,borrowers_band,0.00848,stable
+crisis vintages,dti,0.054261,stable
+crisis vintages,ltv,0.071396,stable
+crisis vintages,first_time_homebuyer,0.04443,stable
+crisis vintages,loan_purpose,0.060273,stable
+crisis vintages,orig_upb,0.151406,moderate shift
+2018-2019 vintages,application score (risk bands),0.014698,stable
+2018-2019 vintages,credit_score,0.000761,stable
+2018-2019 vintages,borrowers_band,0.003332,stable
+2018-2019 vintages,dti,0.013194,stable
+2018-2019 vintages,ltv,0.017775,stable
+2018-2019 vintages,first_time_homebuyer,0.020831,stable
+2018-2019 vintages,loan_purpose,0.058135,stable
+2018-2019 vintages,orig_upb,0.001679,stable

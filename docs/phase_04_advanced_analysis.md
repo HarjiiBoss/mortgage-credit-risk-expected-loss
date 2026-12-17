@@ -32,7 +32,7 @@ Phase 4 builds the application score on training loans with the methods fixed in
 
 # Decision
 
-The application score meets the primary comparison set in Phase 3: on the out-of-time sample its AUC is 0.809 (95% interval 0.774–0.841), above the 0.70 threshold, and it meets the calibration criterion. Its predicted PD can therefore be used for expected loss by risk band and the cut-off options, for loans like those originated in 2016–2017.
+The application score meets the primary comparison set in Phase 3: on the out-of-time sample its AUC is 0.809 (95% interval 0.775–0.841), above the 0.70 threshold, and it meets the calibration criterion. Its predicted PD can therefore be used for expected loss by risk band and the cut-off options, for loans like those originated in 2016–2017.
 
 ---
 
@@ -44,7 +44,7 @@ The application score meets the primary comparison set in Phase 3: on the out-of
 |--------|------:|---------:|-------------------:|-----:|------------------:|
 | Training | 49,473 | 261 | 0.822 (0.798–0.845) | 0.644 | 0.511 (0.470–0.569) |
 | Hold-out | 21,204 | 112 | 0.810 (0.773–0.845) | 0.619 | 0.488 (0.432–0.576) |
-| Out-of-time | 24,289 | 134 | 0.809 (0.774–0.841) | 0.617 | 0.466 (0.422–0.546) |
+| Out-of-time | 24,289 | 134 | 0.809 (0.775–0.841) | 0.617 | 0.466 (0.422–0.546) |
 
 - The out-of-time AUC of 0.809 is above the 0.70 threshold, and the whole 95% interval is above it. It is 0.001 below the hold-out AUC, under the 0.05 flag.
 - Calibration: on the out-of-time sample the mean predicted PD is 0.605% against an observed 0.552% (95% Wilson interval 0.466–0.653%), and all 10 risk bands have their mean predicted PD inside their interval. On the hold-out, 0.533% against 0.528% (0.439–0.635%), with 9 of 10 bands inside (band 7: predicted 0.117%, observed 0.280%, interval 0.128–0.610%). Both meet the criterion. On the out-of-time sample the predicted PD is above the observed rate overall and in the riskiest band (2.563% against 2.180%), inside the intervals.
@@ -64,7 +64,7 @@ Sources: `p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.
 
 | Option | Declined | Referred | Accepted | Accepted default rate (95% interval) | Share of expected loss declined or referred |
 |--------|---------:|---------:|---------:|-------------------------------------:|-------------------------------------------:|
-| Decline band 1, refer band 2 | 12.1% | 11.2% | 76.7% | 0.226% (0.167–0.305%) | 67.3% |
+| Decline band 1, refer band 2 | 12.1% | 11.2% | 76.7% | 0.225% (0.167–0.305%) | 67.3% |
 | Decline bands 1–2, refer band 3 | 23.3% | 10.6% | 66.1% | 0.181% (0.126–0.259%) | 79.9% |
 | Decline bands 1–3, refer band 4 | 33.9% | 11.1% | 55.1% | 0.112% (0.068–0.185%) | 87.8% |
 
@@ -120,7 +120,7 @@ Out-of-time sample, score unchanged. Source: `p4_sensitivity.csv`, `p4_downturn_
 | 3. Early payoffs left out | 3,463 loans left out, 20,826 kept, 134 defaults; AUC 0.811 (0.777–0.843); calibrated, 10 of 10 bands | Yes |
 | 4. Downturn LGD | Crisis-vintage LGD 37.50% (3,735 resolved defaults, 2,627 credit events) against 2.53%: expected loss rises 14.8 times, from 0.0135% to 0.200% of original balance (riskiest band 0.061% to 0.908%) | Yes for the ranking of bands and each option's share of expected loss, which one LGD for every band leaves unchanged; the level of expected loss is not robust to loss severity |
 
-The main row's AUC interval differs from the primary result (0.774–0.841) in the third decimal because its bootstrap resamples are drawn separately; the primary result is the one in question 5.
+The main row's AUC interval differs from the primary result (0.775–0.841) in the third decimal because its bootstrap resamples are drawn separately; the primary result is the one in question 5.
 
 ---
 
@@ -206,4 +206,4 @@ Proceed only when:
 
 # Phase Outcome
 
-The application score meets the primary comparison: out-of-time AUC 0.809 (0.774–0.841) against a threshold of 0.70, and calibrated, with PSI stable. The verdict holds when forbearance months count and when early payoffs are left out; under a 180+ definition the score still ranks well but its PD would need recalibrating. Expected loss by risk band rests on a base-case LGD of 2.53% and rises about 15 times at crisis loss severity, so Phase 5 reports the three cut-off options with both levels.
+The application score meets the primary comparison: out-of-time AUC 0.809 (0.775–0.841) against a threshold of 0.70, and calibrated, with PSI stable. The verdict holds when forbearance months count and when early payoffs are left out; under a 180+ definition the score still ranks well but its PD would need recalibrating. Expected loss by risk band rests on a base-case LGD of 2.53% and rises about 15 times at crisis loss severity, so Phase 5 reports the three cut-off options with both levels.

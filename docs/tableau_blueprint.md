@@ -94,9 +94,9 @@ Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layou
 | Application score and cut-off options · tested on out-of-time loans:     |
 | originated 2017 Q3–Q4, after the loans the score was built on            |
 +------------------------+------------------------+------------------------+
-| 0.809                  | 0.226%                 | 0.0135%                |
+| 0.809                  | 0.225%                 | 0.0135%                |
 | Out-of-time AUC        | Accepted default rate, | Expected loss, % of    |
-| (95% 0.774–0.841)      | option 1 (all 0.552%)  | base-case LGD 2.53%    |
+| (95% 0.775–0.841)      | option 1 (all 0.552%)  | base-case LGD 2.53%    |
 +------------------------+-----+------------------+------------------------+
 | 04 Calibration by risk band  | 05 Cut-off options                        |
 | (dot plot: navy dots,        | (bars: All loans light grey, options 1-3  |

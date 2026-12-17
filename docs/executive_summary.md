@@ -35,8 +35,8 @@ Default means 90 or more days delinquent, REO acquisition, or a credit-loss term
 
 | Finding | Business Implication |
 |----------|----------------------|
-| The score passed the test fixed before it was built. On 24,289 out-of-time loans (originated 2017 Q3–Q4), its AUC was 0.809 (95% interval 0.774–0.841) against a threshold of 0.70, and the mean predicted default rate fell within the observed 95% interval overall and in all 10 risk bands. | The score can rank applications and estimate expected loss for loans like those Freddie Mac acquired in 2016–2017. |
-| Declining the riskiest band (12.1% of out-of-time loans) and referring the next (11.2%) leaves an accepted default rate of 0.226%, against 0.552% for all loans. Declining two or three bands lowers it to 0.181% or 0.112%. | Each step lowers risk in the accepted book at the cost of more lending declined or referred; the committee chooses the trade-off. |
+| The score passed the test fixed before it was built. On 24,289 out-of-time loans (originated 2017 Q3–Q4), its AUC was 0.809 (95% interval 0.775–0.841) against a threshold of 0.70, and the mean predicted default rate fell within the observed 95% interval overall and in all 10 risk bands. | The score can rank applications and estimate expected loss for loans like those Freddie Mac acquired in 2016–2017. |
+| Declining the riskiest band (12.1% of out-of-time loans) and referring the next (11.2%) leaves an accepted default rate of 0.225%, against 0.552% for all loans. Declining two or three bands lowers it to 0.181% or 0.112%. | Each step lowers risk in the accepted book at the cost of more lending declined or referred; the committee chooses the trade-off. |
 | Loss given default is 2.53% (95% interval 1.29–4.06%), counting defaults that later paid off as zero loss: 140 of the 172 resolved training defaults paid off with no recorded loss. Defaults that ended in a credit event alone had a median loss severity of 11.65% (82 resolutions, 2016–2017). At the loss severity of the 2006–2008 vintages (37.5%), out-of-time expected loss rises from 0.0135% to 0.200% of original balance. | The ranking of risk bands holds at either severity; the level of expected loss does not. |
 
 ---
@@ -87,6 +87,6 @@ On out-of-time loans, declining the riskiest band would have turned away 64 of t
 
 # Executive Takeaway
 
-An application score built from seven origination fields ranks mortgage default risk on later loans it never saw (AUC 0.809), and its predicted default rate fell within the observed interval in every risk band. Declining the riskiest of ten risk bands (12.1% of later applications) and referring the next would have cut the accepted default rate from 0.552% to 0.226%.
+An application score built from seven origination fields ranks mortgage default risk on later loans it never saw (AUC 0.809), and its predicted default rate fell within the observed interval in every risk band. Declining the riskiest of ten risk bands (12.1% of later applications) and referring the next would have cut the accepted default rate from 0.552% to 0.225%.
 
 The committee should choose among three such options with their costs in view, and price at both post-crisis and crisis loss severity: the level of expected loss, unlike the ranking, depends on which period's losses are assumed.

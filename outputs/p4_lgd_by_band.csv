@@ -1,10 +1,10 @@
 band,resolved_defaults,credit_events,lgd_exposure_weighted_pct,flagged_small
-1,76,17,2.29,False
-2,35,8,3.34,False
-3,19,1,1.5,True
-4,17,4,2.03,True
-5,6,1,5.9,True
+1,76,17,2.292778,False
+2,35,8,3.335552,False
+3,19,1,1.49662,True
+4,17,4,2.03257,True
+5,6,1,5.90129,True
 6,8,0,0.0,True
-7,4,1,12.85,True
+7,4,1,12.847033,True
 8,4,0,0.0,True
 9,3,0,0.0,True
