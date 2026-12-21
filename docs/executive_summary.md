@@ -62,6 +62,7 @@ On out-of-time loans, declining the riskiest band would have turned away 64 of t
 - The score was built and tested on loans Freddie Mac acquired; declined applications and the results of manual review are not in the data.
 - Its ranking was not tested on 2006–2008 loans; those vintages are used only for loss severity and to describe population shift.
 - 89 of the 261 training defaults are unresolved; if they lose more than the resolved ones, expected loss is understated.
+- Under a 180-day default definition the score still ranks well (AUC 0.833), but its default probabilities would need recalibrating.
 - The results describe associations in these loans, not causes.
 
 ---

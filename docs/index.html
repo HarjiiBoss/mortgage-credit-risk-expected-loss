@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taofeek Salami — Mortgage Credit Risk &amp; Expected Loss</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=DM+Mono:wght@300;400;500&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --surface2: #1a1e28;
+      --border: #252a38;
+      --accent: #D4AF37;
+      --accent2: #7eb8c9;
+      --text: #e8e4dc;
+      --muted: #8a8f9e;
+      --green: #6dbf8a;
+      --red: #e07b6a;
+      --purple: #b48ecf;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 8vw 4rem;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    h1 {
+      font-family: 'Anybody', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+
+    .meta-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      max-width: min(780px, 60vw);
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+
+    .badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid;
+    }
+
+    .badge-sql     { color: var(--accent);  border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.07); }
+    .badge-duckdb   { color: var(--accent2); border-color: rgba(126,184,201,0.3); background: rgba(126,184,201,0.07); }
+    .badge-python  { color: #7eb8c9;        border-color: rgba(126,184,201,0.3); background: rgba(126,184,201,0.07); }
+    .badge-tableau { color: #e8a87c;        border-color: rgba(232,168,124,0.3); background: rgba(232,168,124,0.07); }
+    .badge-complete{ color: var(--green);   border-color: rgba(109,191,138,0.3); background: rgba(109,191,138,0.07); }
+
+    .hero-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .hero-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .hero-link::before { content: '→'; color: var(--accent); }
+    .hero-link:hover { color: var(--accent); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 8vw;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* ── LAYOUT ── */
+    main { position: relative; z-index: 1; }
+    section { padding: 5rem 8vw; border-top: 1px solid var(--border); }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Anybody', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .kpi-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: 'Anybody', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .kpi-value.danger  { color: var(--red); }
+    .kpi-value.warning { color: #e8a87c; }
+    .kpi-value.good    { color: var(--green); }
+
+    .kpi-context {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── DASHBOARD PREVIEW ── */
+    .dashboard-wrap {
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 0.6rem;
+    }
+
+    .dashboard-wrap img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .dashboard-wrap:hover img { transform: scale(1.01); }
+
+    .dashboard-caption {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-align: center;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-top: none;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── FINDINGS ── */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); /* 6 findings sit as 2 × 3 */
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .finding-card {
+      background: var(--surface);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finding-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent2);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .finding-card:hover { background: var(--surface2); }
+    .finding-card:hover::before { transform: scaleX(1); }
+
+    .finding-category {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .finding-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .finding-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .finding-body strong { color: var(--accent); font-weight: 500; }
+    .finding-body .danger { color: var(--red); font-weight: 500; }
+    .finding-body .good   { color: var(--green); font-weight: 500; }
+
+    .finding-number {
+      font-family: 'Anybody', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      margin-top: auto;
+    }
+
+    /* ── INSIGHTS (Recommendations) ── */
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .insight-item {
+      background: var(--surface);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 2rem;
+      transition: background 0.2s;
+    }
+
+    .insight-item:hover { background: var(--surface2); }
+
+    .insight-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .insight-number {
+      font-family: 'Anybody', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .insight-category {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .insight-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .insight-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .insight-text strong { color: var(--accent); font-weight: 500; }
+    .insight-text .danger { color: var(--red); font-weight: 500; }
+    .insight-text .good   { color: var(--green); font-weight: 500; }
+
+    /* ── PROCESS ── */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); /* 6 phases sit as 3 × 2 */
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .process-card {
+      background: var(--surface);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: background 0.2s;
+    }
+
+    .process-card:hover { background: var(--surface2); }
+
+    .process-phase {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .process-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .process-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── DATA NOTE ── */
+    .data-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border: 1px solid var(--accent2);
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .data-note-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+
+    .data-note p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── DELIVERABLE ── */
+    .deliverable-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border: 1px solid var(--accent2);
+      padding: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+    }
+
+    .deliverable-card:hover { background: var(--surface2); }
+
+    .deliverable-icon {
+      font-family: 'Anybody', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent2);
+      line-height: 1;
+    }
+
+    .deliverable-content { flex: 1; }
+
+    .deliverable-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+
+    .deliverable-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .deliverable-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .deliverable-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+
+    .deliverable-link:hover { gap: 0.8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-name { font-family: 'Anybody', sans-serif; font-size: 1rem; color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    .footer-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+      .insight-item { grid-template-columns: 1fr; gap: 1rem; }
+    }
+      code { font-family: 'DM Mono', monospace; font-size: 0.9em; color: var(--accent2); }
+  
+    /* Accessibility (audit items 1, 2, 3) */
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* 44px tap area without changing how the links look */
+    .hero-link, .filter-btn, .programme-link, .footer-link, .deliverable-link { min-height: 44px; display: inline-flex; align-items: center; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  
+    /* Type and layout (audit items 9, 12) */
+    h1, h2 { font-weight: 900; letter-spacing: -0.01em; }
+    .tool-line { font-size: 0.95rem; color: var(--muted); margin: 1.2rem 0 0; max-width: 60ch; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header>
+  <h1>Mortgage<br/><span class="accent">Credit Risk</span><br/>&amp; Expected Loss</h1>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Dataset</span>
+      <span class="meta-value">Freddie Mac Single-Family Loan-Level sample · 50,000 loans per origination year, 2006–2008 and 2016–2019</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Tools</span>
+      <span class="meta-value">DuckDB · Python · Tableau</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Focus</span>
+      <span class="meta-value">Application Score · Calibration · Cut-off Options · Expected Loss</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Completed</span>
+      <span class="meta-value">Dec 2026</span>
+    </div>
+  </div>
+
+  <p class="hero-bio">A mortgage lender decides at origination, using only what it knows then, whether to approve, decline or refer an application for manual review. This project builds an application score from origination fields, tests it on later loans it was not built on, and sets out three cut-off options with their expected loss. The default definition, the samples and the outcome window were committed before the data was loaded, and the score's pass mark before any model was fitted; later revisions are recorded with their reasons.</p>
+
+  <div class="badge-row">
+    <span class="badge badge-sql">SQL</span>
+    <span class="badge badge-duckdb">DuckDB</span>
+    <span class="badge badge-python">Python</span>
+    <span class="badge badge-tableau">Tableau</span>
+    <span class="badge badge-complete">Complete</span>
+  </div>
+
+  <div class="hero-links">
+    <a class="hero-link" href="https://github.com/HarjiiBoss/mortgage-credit-risk-expected-loss" target="_blank">GitHub Repo</a>
+    <a class="hero-link" href="https://public.tableau.com/app/profile/taofeek.salami/viz/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss" target="_blank">Live Tableau Dashboard</a>
+    <a class="hero-link" href="https://github.com/HarjiiBoss/mortgage-credit-risk-expected-loss/blob/main/docs/executive_summary.md" target="_blank">Executive Summary</a>
+    <a class="hero-link" href="https://taofeeksalami.com" target="_blank">Portfolio</a>
+  </div>
+
+  <div class="scroll-hint">Scroll to explore</div>
+</header>
+
+<main>
+
+  <!-- ═══ RESULT SNAPSHOT ═══ -->
+  <section>
+    <h2 class="reveal">The Score Ranked Later Loans Well; the Level of Loss Depends on the Severity Assumed</h2>
+    <p class="hero-bio reveal"><strong>Default</strong> means 90 or more days delinquent, REO acquisition, or a credit-loss termination within 24 months of the first payment date; forbearance and disaster months do not count toward 90 days. The figures below are for 24,289 out-of-time loans, originated 2017 Q3–Q4, after the loans the score was built on.</p>
+
+    <div class="kpi-grid reveal">
+      <div class="kpi-card">
+        <div class="kpi-label">Out-of-time AUC</div>
+        <div class="kpi-value">0.809</div>
+        <div class="kpi-context">95% interval 0.775–0.841 · threshold 0.70</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Risk Bands Calibrated</div>
+        <div class="kpi-value">10 of 10</div>
+        <div class="kpi-context">predicted default rate within the observed 95% interval</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Accepted Default Rate, Option 1</div>
+        <div class="kpi-value">0.225%</div>
+        <div class="kpi-context">against 0.552% for all loans</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Lending Declined, Option 1</div>
+        <div class="kpi-value">12.1%</div>
+        <div class="kpi-context">and 11.2% referred for manual review</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Expected Loss, Base Case</div>
+        <div class="kpi-value">0.0135%</div>
+        <div class="kpi-context">of original balance · loss given default 2.53%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Expected Loss, Crisis Severity</div>
+        <div class="kpi-value">0.200%</div>
+        <div class="kpi-context">of original balance · loss given default 37.5%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DASHBOARD PREVIEW ═══ -->
+  <section>
+    <h2 class="reveal">What Each Cut-Off Costs, and What It Removes</h2>
+    <p class="hero-bio reveal" style="margin-bottom: 2.5rem;">Built in Tableau Public from the aggregated result tables the notebooks save, so no loan-level data is published. It reads from top to bottom: the headline figures, predicted against observed default rates, the three cut-off options, expected loss by risk band, and the insight and recommendation panels. One control switches loss severity between the base case and the 2006–2008 crisis level.</p>
+
+    <div class="dashboard-wrap reveal">
+      <a href="https://public.tableau.com/app/profile/taofeek.salami/viz/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss" target="_blank"><img src="https://raw.githubusercontent.com/HarjiiBoss/mortgage-credit-risk-expected-loss/main/assets/dashboard_preview.png" alt="Preview of the Mortgage Credit Risk &amp; Expected Loss dashboard at base-case loss severity" /></a>
+    </div>
+    <div class="dashboard-caption reveal">Preview at base-case loss severity; select the image to open the live dashboard</div>
+  </section>
+
+  <!-- ═══ FINDINGS ═══ -->
+  <section>
+    <h2 class="reveal">What the Analysis Showed</h2>
+
+    <div class="findings-grid reveal">
+
+      <div class="finding-card">
+        <div class="finding-category">Score Check</div>
+        <div class="finding-title">The Score Passed the Test Fixed Before It Was Built</div>
+        <div class="finding-body">On 24,289 out-of-time loans its AUC was <strong>0.809</strong> (95% interval 0.775–0.841) against a threshold of 0.70, and the mean predicted default rate fell within the observed 95% interval overall and in all 10 risk bands. It uses seven origination fields.</div>
+        <div class="finding-number">01</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-category">Cut-Off Options</div>
+        <div class="finding-title">Each Extra Band Declined Lowers the Accepted Default Rate</div>
+        <div class="finding-body">Declining the riskiest band and referring the next leaves an accepted default rate of <strong>0.225%</strong>, against 0.552% for all loans. Declining two or three bands lowers it to 0.181% or 0.112%, with 23.3% or 33.9% of loans declined. The intervals of options 1 and 2 overlap.</div>
+        <div class="finding-number">02</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-category">Cost of a Cut-Off</div>
+        <div class="finding-title">Nearly Half the Defaults, and 2,872 Loans That Did Not Default</div>
+        <div class="finding-body">Declining the riskiest band would have turned away <strong>64 of the 134</strong> loans that defaulted within 24 months (47.8%), and 2,872 loans that did not default.</div>
+        <div class="finding-number">03</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-category">Expected Loss</div>
+        <div class="finding-title">Crisis Loss Severity Multiplies Expected Loss by 14.8</div>
+        <div class="finding-body">Loss given default is 2.53% (95% interval 1.29–4.06%), counting defaults that later paid off as zero loss: 140 of the 172 resolved training defaults paid off with no recorded loss. At the 2006–2008 vintages’ 37.5%, expected loss rises from 0.0135% to <strong>0.200%</strong> of original balance. The ranking of risk bands holds at either severity.</div>
+        <div class="finding-number">04</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-category">Monitoring</div>
+        <div class="finding-title">A Stable Population Did Not Mean Stable Risk</div>
+        <div class="finding-body">The crisis vintages’ score PSI was <strong>0.052</strong>, which reads as stable, while their default rates (1.81–4.47%) were about three to nine times those of 2016–2017 (0.50–0.63%). PSI alone would not have warned.</div>
+        <div class="finding-number">05</div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-category">Default Definition</div>
+        <div class="finding-title">The 2018–2019 Default Rates Depend on the Forbearance Rule</div>
+        <div class="finding-body">With forbearance and disaster months left out, 2018 and 2019 loans defaulted at 0.59% and <strong>0.53%</strong>. Counting those months as delinquent would put them at 2.52% and 4.55%. With those months counted the score still passes its test (AUC 0.792); at 180 or more days delinquent it still ranks well (AUC 0.833), but its default probabilities would need recalibrating.</div>
+        <div class="finding-number">06</div>
+      </div>
+
+    </div>
+
+    <div class="data-note reveal">
+      <div class="data-note-label">What the Data Cannot Show</div>
+      <p>The score was built and tested on loans Freddie Mac acquired; declined applications and the results of manual review are not in the data. Its ranking was not tested on 2006–2008 loans, which are used only for loss severity and to describe population shift. 89 of the 261 training defaults are unresolved; if they lose more than the resolved ones, expected loss is understated. Profit is not estimated, because funding, operating and margin figures are not in the data. The results describe associations in these loans, not causes.</p>
+    </div>
+  </section>
+
+  <!-- ═══ RECOMMENDATIONS ═══ -->
+  <section>
+    <h2 class="reveal">What the Credit Policy Committee Should Do</h2>
+
+    <div class="insights-list reveal">
+
+      <div class="insight-item">
+        <div class="insight-left">
+          <div class="insight-number">01</div>
+          <div class="insight-category">Cut-Off</div>
+        </div>
+        <div class="insight-right">
+          <div class="insight-title">Choose One of the Three Cut-Off Options</div>
+          <div class="insight-text">Size the refer band, about <strong>11%</strong> of applications in each option, against underwriting capacity. Each step lowers risk in the accepted book at the cost of more lending declined or referred.</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-left">
+          <div class="insight-number">02</div>
+          <div class="insight-category">Pricing</div>
+        </div>
+        <div class="insight-right">
+          <div class="insight-title">Price With Expected Loss at Both Loss Severities</div>
+          <div class="insight-text">Do so until more post-crisis defaults have resolved: the base-case loss given default rests on <strong>172</strong> resolved defaults among training loans originated 2016 to 2017 Q2.</div>
+        </div>
+      </div>
+
+      <div class="insight-item">
+        <div class="insight-left">
+          <div class="insight-number">03</div>
+          <div class="insight-category">Monitoring</div>
+        </div>
+        <div class="insight-right">
+          <div class="insight-title">Check Stability and Back-Test Every Quarter</div>
+          <div class="insight-text">Compare each quarter’s applications with the development loans (originated 2016 to 2017 Q2) for population stability (PSI), and back-test observed against predicted default rates by risk band once each quarter’s loans reach <strong>24 months</strong> since first payment.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ PROCESS ═══ -->
+  <section>
+    <h2 class="reveal">6-Phase End-to-End Workflow</h2>
+
+    <div class="process-grid reveal">
+      <div class="process-card">
+        <div class="process-phase">Phase 0</div>
+        <div class="process-title">Scoping &amp; Analysis Rules</div>
+        <div class="process-desc">Fixed the business question, default definition, 24-month outcome window, samples and descriptive bands before the data was first loaded.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-phase">Phase 1</div>
+        <div class="process-title">Loading &amp; Cleaning</div>
+        <div class="process-desc">Checked the 14 files against their checksums, loaded them into DuckDB as text, reconciled the clean layer with the raw layer, and built each loan’s outcome from the Analysis Rules.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-phase">Phase 2</div>
+        <div class="process-title">Business Analysis</div>
+        <div class="process-desc">Measured default rates by vintage and band, vintage curves, roll rates, losses on resolved defaults and the effect of the forbearance rule, all in DuckDB SQL.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-phase">Phase 3</div>
+        <div class="process-title">Method Selection</div>
+        <div class="process-desc">Chose a weight-of-evidence scorecard fitted by logistic regression, and fixed its variable selection rules, validation plan, pass mark and cut-off options before any model was fitted.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-phase">Phase 4</div>
+        <div class="process-title">Modelling</div>
+        <div class="process-desc">Built the score on a 70% training sample, tested it on a 30% hold-out and on later loans, and combined its default probabilities with loss given default and exposure at default.</div>
+      </div>
+      <div class="process-card">
+        <div class="process-phase">Phase 5</div>
+        <div class="process-title">Reporting &amp; Publication</div>
+        <div class="process-desc">Wrote the executive summary first, drew the report charts by code from the saved results, built the Tableau dashboard, and checked every figure in the text against the outputs before publishing.</div>
+      </div>
+    </div>
+
+    <div class="deliverable-card reveal">
+      <div class="deliverable-icon">↗</div>
+      <div class="deliverable-content">
+        <div class="deliverable-label">Full Project Repository</div>
+        <div class="deliverable-title">Mortgage Credit Risk &amp; Expected Loss — GitHub</div>
+        <div class="deliverable-desc">Repository contains the DuckDB SQL scripts, five Python notebooks, the packaged Tableau workbook, the executive summary and phase-by-phase documentation including the Analysis Rules, assumption register, cleaning log and data dictionary. The Freddie Mac data is not included.</div>
+        <a class="deliverable-link" href="https://github.com/HarjiiBoss/mortgage-credit-risk-expected-loss" target="_blank">View Repository →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-name">Taofeek Salami</span>
+  <div class="footer-links">
+    <a class="footer-link" href="https://linkedin.com/in/taofeek-salami-460a93245" target="_blank">LinkedIn</a>
+    <a class="footer-link" href="https://github.com/HarjiiBoss" target="_blank">GitHub</a>
+    <a class="footer-link" href="mailto:salamitaofeek92@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Fade sections in as they scroll into view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
