@@ -133,7 +133,7 @@ Tooltip settings on every sheet with a tooltip (04, 05, 06; `docs/house_style.md
 
 # Design Notes
 
-House style, with the two departures in `docs/house_style.md`: panel text and figures at 10 pt (this dashboard), and whisker caps outlined (report charts only; the dashboard whiskers follow the house style's Tableau method). Key lines under the chart titles are Tableau Light 9 pt, the house style's data-label size.
+House style. The one departure in `docs/house_style.md`, whisker caps outlined, applies to the report charts only; the dashboard whiskers follow the house style's Tableau method. Key lines under the chart titles are Tableau Light 9 pt, the house style's data-label size.
 
 The interval-overlap note for 05 is in its key line, not inside the chart: it describes a comparison across the chart, not one mark (Caveat Notes keeps notes inside the chart for single marks).
 
@@ -148,19 +148,19 @@ The interval-overlap note for 05 is in its key line, not inside the chart: it de
 
 ## Typography
 
-House style, except panel text and figures at 10 pt (Departure). Key lines under chart titles: Tableau Light 9 pt, text colour.
+House style: panel text and figures at 9 pt. Key lines under chart titles: Tableau Light 9 pt, text colour. Panel text was planned at 10 pt after the dashboard review; in the build the third recommendation only fitted at 9 pt without shortening the executive summary's wording, so the house-style size was kept.
 
 ---
 
 ## Accessibility
 
-House style contrast ratios apply. The gold band 1 bar in 06 carries its value label in bold navy (5.52 : 1 on gold); the gold dashes in 04 are named in the key line under the title, which draws each symbol in its mark colour ("• Observed, with 95% Wilson interval · — Predicted"), so no finding depends on colour alone. All text pairs pass WCAG AA (lowest: blue-grey on navy, 5.53 : 1); the review's readability point was size and weight, answered by the 9 pt key lines and 10 pt panel text. Whiskers in 05 have the white outline where they cross the navy bars (Chart Treatment); the whiskers in 04 cross no bar and sit behind the dots and dashes, so they need none. Neither chart draws caps (the house style's Tableau method).
+House style contrast ratios apply. The gold band 1 bar in 06 carries its value label in bold navy (5.52 : 1 on gold); the gold dashes in 04 are named in the key line under the title, which draws each symbol in its mark colour ("• Observed, with 95% Wilson interval · — Predicted"), so no finding depends on colour alone. All text pairs pass WCAG AA (lowest: blue-grey on navy, 5.53 : 1); the review's readability point was size and weight, answered by raising the key lines to 9 pt; panel text stays at the house style's 9 pt. Whiskers in 05 have the white outline where they cross the navy bars (Chart Treatment); the whiskers in 04 cross no bar and sit behind the dots and dashes, so they need none. Neither chart draws caps (the house style's Tableau method).
 
 ---
 
 ## Layout Notes
 
-Rows inside `VC - Main` (outer padding 8): title band 64 px, KPI row 104, chart row 276, commentary row 292, footer band 16. The commentary row takes the extra height because the recommendation bullets need it at 10 pt. Three equal KPI cards. The chart row splits 50 / 50; the commentary row puts 06 under 04 at the same width and the two panels under 05. In 05 the row labels need about 310 px: set the row header to that width inside the card, so the two-line labels stay within 05's card, and the x-axis ticks every 0.2%. No floating objects: the parameter control sits in the title band's horizontal container.
+Rows inside `VC - Main` (outer padding 8), as built: title band 56 px, KPI row 104, chart row 276, commentary row 296, footer band 16. The commentary row takes the extra height because the recommendation bullets need it. 04 and 06 are 667 px wide; the two panels are 329 px each. Three equal KPI cards. The chart row splits 50 / 50; the commentary row puts 06 under 04 at the same width and the two panels under 05. In 05 the row labels need about 310 px: set the row header to that width inside the card, so the two-line labels stay within 05's card, and the x-axis ticks every 0.2%. No floating objects: the parameter control sits in the title band's horizontal container.
 
 ---
 
