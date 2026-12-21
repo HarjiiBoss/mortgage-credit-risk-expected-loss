@@ -13,3 +13,5 @@
 3.13    # Python version 3.13.9 of the project environment (phase_00_setup.md), not a result
 0.774    # docs/phase_05_reporting.md, Issues: the former, double-rounded AUC lower bound, quoted to record the fix
 0.7745   # docs/phase_05_reporting.md, Issues: the former 4-decimal value, quoted to record the fix
+1366×    # dashboard canvas width in pixels (docs/house_style.md), not a result
+768      # dashboard canvas height in pixels (docs/house_style.md), not a result

@@ -1,8 +1,6 @@
 # Phase 5 — Reporting, Communication & Publication
 
-This document records the deliverables produced in Phase 5 and the checks made before publication. The findings and recommendation are in [executive_summary.md](executive_summary.md); the results are in [phase_04_advanced_analysis.md](phase_04_advanced_analysis.md).
-
-<!-- Replace the paragraph above with two or three sentences: who the deliverables are for and the order they were built in (executive summary first). -->
+This document records the deliverables produced in Phase 5 for the credit policy committee and the head of credit risk, and the checks made before publication. The executive summary was written and approved first; the README, report charts, dashboard, project page and presentation notes reuse its wording and figures. No loan-level data is published. The results behind them are in [phase_04_advanced_analysis.md](phase_04_advanced_analysis.md).
 
 ---
 
@@ -30,18 +28,14 @@ This document records the deliverables produced in Phase 5 and the checks made b
 | Presentation notes | Presenter | [docs/presentation_notes.md](presentation_notes.md) |
 | Project page | All readers | [docs/index.html](index.html) |
 
-<!-- Delete rows for deliverables the project does not have. State whether any record-level data is published. -->
-
 ---
 
 # Publication Checks
 
-<!-- One row per check made before the repository goes public, with its date and what it found. -->
-
 | Check | Date | Result |
 |-------|------|--------|
-| Assumption register review | | |
-| Secrets scan of the full Git history | | |
+| Assumption register review | 2026-12-22 | Each status matches the results: A-005 stays untested because the data cannot test it, and the executive summary states it as a limitation |
+| Secrets scan of the full Git history | 2026-12-22 | All 19 commits on every branch: no key, token or password pattern, no `.env`, data or database file, and no committed CSV with a loan identifier or postal code column |
 | Clean re-run of every notebook | | |
 | Dashboard figures against the outputs | | |
 | `tools/check_figures.py` and `tools/check_publication.py` | | |
@@ -60,39 +54,50 @@ This document records the deliverables produced in Phase 5 and the checks made b
 
 # Lessons Learned
 
-<!-- What worked, what to do differently, and what the playbook should change (log playbook gaps in the backlog issue). -->
-
--
+- Save result tables with more decimals than are published. Rounding a 4-decimal table a second time moved two published figures (Issues, "Figures rounded twice").
+- Check charts where they will be read. Chart 2's axis label was clipped when the notebook ran on the author's machine but not in the test render, and one dashboard key line overflowed its card only on Tableau Public.
+- Put the default definition in the dashboard plan. It was missing from the published dashboard and had to be added to the footer afterwards.
 
 ---
 
 # Future Opportunities
 
-<!-- Follow-up analyses or tests the results point to. -->
-
--
+- Add margin, funding and operating costs, to set a profit-based cut-off.
+- Back-test the score on loans originated after 2019, once their 24-month outcomes are complete.
+- Re-estimate loss given default as the 89 unresolved training defaults resolve.
 
 ---
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer. One block per method, rule or definition; a decision record, not a tutorial. Delete the example block if the phase used none. -->
+### Executive summary first
 
-### [Method, rule or definition]
+- **Decision:** the executive summary was written and approved before any other reader-facing text; the README, dashboard panels, project page and presentation notes reuse its wording and figures.
+- **Alternatives considered:** writing each deliverable separately, which lets wording and figures drift apart.
+- **How to read the result:** a figure that appears in more than one place has one source, and `tools/check_figures.py` confirms it exists in `outputs/`.
 
-- **Decision:** what was used, with its settings
-- **Alternatives considered:** and why they were not used
-- **How to read the result:** what the output means for the business question, and its limits
+### Report charts drawn by code
+
+- **Decision:** the five report charts are drawn in `notebooks/05_report_charts.ipynb` from saved tables in `outputs/`; each title's figure is read from the data, and an assert stops the notebook if the finding a title states no longer holds.
+- **Alternatives considered:** saving charts from the analysis notebooks, or screenshots of the dashboard, which go stale without warning.
+- **How to read the result:** re-running notebook 05 redraws every chart from the current results; the dashboard images in `assets/` are previews only.
+
+### Dashboard with one parameter and no filters
+
+- **Decision:** one dashboard in the house style at 1366 × 768, reading only aggregated `outputs/` tables. One parameter, LGD scenario, switches loss severity between the base case and the 2006–2008 level.
+- **Alternatives considered:** a second dashboard for the crisis level, which would repeat every sheet that does not change; a filter, which removes rows, while the scenario changes which value a calculation reads.
+- **How to read the result:** only the expected loss card and chart change with the control. The score, its calibration and the cut-off options are the same at either severity.
 
 ---
 
 # AI Assistance
 
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
-
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
-| | | |
+| `docs/executive_summary.md` | Claude drafted the summary from the Phase 2 and Phase 4 outputs | The author reviewed and approved it; `check_figures.py` finds every figure in `outputs/` |
+| `notebooks/05_report_charts.ipynb` | Claude wrote the chart code from the playbook template | The author ran it from a restarted kernel, reviewed each chart and chose the changes; each title's assert passed; `check_charts.py` passes |
+| `docs/tableau_blueprint.md`, the mockups and the build guide | Claude drafted the dashboard plan, two mockups and step-by-step build instructions | The author reviewed the mockups and built the dashboard; the saved workbook's XML, the published page and its tooltips were checked against `outputs/` |
+| README, `docs/index.html`, `docs/presentation_notes.md` and this document | Claude drafted the text from the executive summary and the outputs | `check_figures.py`; reviewed by the author in `git diff` |
 
 ---
 
@@ -102,50 +107,48 @@ The project is complete only when:
 
 ## Findings
 
-- [ ] Business objectives in PROJECT_INFO.md addressed, and every deliverable in the table complete
-- [ ] Every conclusion is supported by evidence, and recommendations are actionable
-- [ ] Executive summary written first; README, dashboard text and presentation built from it
-- [ ] Assumptions and limitations stated in the summary, dashboard and presentation notes
-- [ ] Each metric's name matches its definition
-- [ ] Every external figure has a linked source
+- [x] Business objectives in PROJECT_INFO.md addressed, and every deliverable in the table complete
+- [x] Every conclusion is supported by evidence, and recommendations are actionable
+- [x] Executive summary written first; README, dashboard text and presentation built from it
+- [x] Assumptions and limitations stated in the summary, dashboard and presentation notes
+- [x] Each metric's name matches its definition
+- [x] Every external figure has a linked source (none is used; every figure comes from the project's outputs)
 
 ## Charts and Dashboard
 
-- [ ] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
+- [x] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
 - [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
-- [ ] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
-- [ ] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
+- [x] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
+- [x] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
 
 ## Repository
 
-- [ ] Folder structure matches the README tree; SQL scripts, notebooks, outputs and the packaged workbook committed
+- [x] Folder structure matches the README tree; SQL scripts, notebooks, outputs and the packaged workbook committed
 - [ ] Every notebook run from a restarted kernel; no debug cells or absolute local paths
-- [ ] Requirements file updated, with exact versions pinned
-- [ ] Raw data access documented (source, licence, checksum or warehouse snapshot); raw files not committed
-- [ ] `.gitignore` verified; no credentials committed, including in the full Git history
+- [x] Requirements file updated, with exact versions pinned
+- [x] Raw data access documented (source, licence, checksum or warehouse snapshot); raw files not committed
+- [x] `.gitignore` verified; no credentials committed, including in the full Git history
 
 ## Publication
 
-- [ ] `tools/check_figures.py` passes on README, project page and executive summary
+- [x] `tools/check_figures.py` passes on README, project page and executive summary
 - [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
 
 ## Documentation
 
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
 - [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
-- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
+- [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 5` passes (adds figures in text, the Tableau workbook and the publication check)
 
 ## Credit Risk module
 
-- [ ] State the default definition beside the first default rate in every published surface.
+- [x] State the default definition beside the first default rate in every published surface.
 
 ---
 
 # Phase Outcome
-
-<!-- Two to four sentences: what was published, what the checks found, and the project's status (complete, published, ongoing). -->
 
 ---
 

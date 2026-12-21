@@ -113,10 +113,9 @@ mortgage-credit-risk-expected-loss/
 ├── data/
 │   ├── raw/           # Downloaded data (not committed)
 │   └── processed/     # Cleaned outputs (not committed)
-├── docs/              # Phase documents, registers and notes
+├── docs/              # Phase documents, registers, notes and the project page (index.html)
 ├── notebooks/         # Jupyter notebooks, run in numbered order
 ├── outputs/           # Finished charts (chart_*.png) and result tables
-├── reports/           # Written reports
 ├── sql/               # SQL scripts, run in numbered order
 ├── tableau/           # Dashboard files
 ├── tools/             # Check tools copied from the Data Analysis Playbook
@@ -139,6 +138,8 @@ mortgage-credit-risk-expected-loss/
 | [docs/phase_04_advanced_analysis.md](docs/phase_04_advanced_analysis.md) | Phase 4 record: the application score, its validation, expected loss by risk band, cut-off options and sensitivity checks |
 | [docs/phase_05_reporting.md](docs/phase_05_reporting.md) | Phase 5 record: deliverables, publication checks and exit checklist |
 | [docs/executive_summary.md](docs/executive_summary.md) | Findings, recommendations, risks and next steps for decision-makers |
+| [docs/presentation_notes.md](docs/presentation_notes.md) | A 10-minute briefing for the credit policy committee, with likely questions |
+| [docs/tableau_blueprint.md](docs/tableau_blueprint.md) | Dashboard plan: sheets, sources, layout and parameter |
 | [docs/charts.md](docs/charts.md) | Register of every kept chart: relationship, chart type and title |
 | [docs/house_style.md](docs/house_style.md) | Colours, fonts and layout for the charts and dashboard, and this project's departures |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
