@@ -25,7 +25,7 @@ This document records the deliverables produced in Phase 5 and the checks made b
 | Executive summary | Decision-makers | [docs/executive_summary.md](executive_summary.md) |
 | README findings and charts | All readers | [README.md](../README.md); charts from `notebooks/05_report_charts.ipynb` |
 | Dashboard | Decision-makers and reviewers | `tableau/mortgage_credit_risk_dashboard.twbx`; [Tableau Public](https://public.tableau.com/views/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss) |
-| Dashboard preview | All readers | `assets/dashboard_preview.png` |
+| Dashboard preview | All readers | `assets/dashboard_preview.png` (base case), `assets/dashboard_preview_crisis.png` (crisis) |
 | Dashboard plan | Reviewers | [docs/tableau_blueprint.md](tableau_blueprint.md) |
 | Presentation notes | Presenter | [docs/presentation_notes.md](presentation_notes.md) |
 | Project page | All readers | [docs/index.html](index.html) |

@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 5 in progress: findings and charts added; dashboard and project page to follow.
+> **Status:** Phase 5 in progress: findings, charts, dashboard and project page added; presentation notes and publication checks to follow.
 
 ---
 
@@ -40,6 +40,14 @@ How the crisis and later vintages differ:
 **Recommendation:** choose one of the three cut-off options, sizing the refer band (about 11% of applications in each) against underwriting capacity; price with expected loss at both loss severities until more post-crisis defaults have resolved (the base-case LGD rests on 172 resolved defaults among training loans originated 2016 to 2017 Q2); and each quarter, compare that quarter's applications with the development loans for population stability (PSI) and back-test observed against predicted default rates by risk band once each quarter's loans reach 24 months since first payment. The results describe associations in these loans, not causes.
 
 Full summary, with risks and next steps: [docs/executive_summary.md](docs/executive_summary.md)
+
+---
+
+# Dashboard
+
+[![Dashboard preview: Mortgage Credit Risk & Expected Loss, base-case loss severity](assets/dashboard_preview.png)](https://public.tableau.com/app/profile/taofeek.salami/viz/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss)
+
+Interactive version on Tableau Public: [Mortgage Credit Risk & Expected Loss](https://public.tableau.com/app/profile/taofeek.salami/viz/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss). One control, LGD scenario, switches loss severity between the base case (shown) and the 2006–2008 crisis level.
 
 ---
 

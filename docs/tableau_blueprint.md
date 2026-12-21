@@ -106,8 +106,8 @@ Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layou
 | (band 1 gold; caveat note)   | (3 bullets)     | (3 bullets)             |
 |                 [card]       |                 |                         |
 +------------------------------+-----------------+-------------------------+
-| Source: Freddie Mac Single-Family Loan-Level Dataset · out-of-time loans |
-| 2017 Q3–Q4 · Taofeek Salami                            (footer_band)     |
+| Default definition · Source: Freddie Mac Single-Family Loan-Level        |
+| Dataset · out-of-time loans 2017 Q3–Q4 · Taofeek Salami  (footer_band)   |
 +--------------------------------------------------------------------------+
 ```
 
@@ -123,7 +123,7 @@ The figures in the sketch show where values go; on the dashboard each comes from
 - Drill-down: none.
 - Tooltips: 04 shows band, loans, defaults, observed rate with its interval and the predicted rate; 05 shows the option, loans declined, referred and accepted with their shares, accepted defaults, and the accepted default rate with its interval; 06 shows band and expected loss at the selected LGD. KPI and text sheets have no tooltip.
 - Navigation buttons: none (one dashboard).
-- Caveat notes, inside the chart next to the mark (Tableau Light italic 8 pt, text colour):
+- Caveat notes, inside the chart next to the mark (Tableau Light 8 pt, upright; a departure in `docs/house_style.md`):
   - 06, when the parameter is Base case: "Base-case LGD counts paid-off defaults as zero loss: [based on]", the second part from `p4_lgd_ead.csv` → `based_on` ("172 resolved training defaults (140 paid off, 32 credit events)").
   - 06, when the parameter is Crisis: "Crisis LGD: the loss severity of [based on]", the second part from `p4_downturn_lgd.csv` → `based_on` ("3,735 resolved 2006–2008 defaults (2,627 credit events)").
 
@@ -133,7 +133,7 @@ Tooltip settings on every sheet with a tooltip (04, 05, 06; `docs/house_style.md
 
 # Design Notes
 
-House style. The one departure in `docs/house_style.md`, whisker caps outlined, applies to the report charts only; the dashboard whiskers follow the house style's Tableau method. Key lines under the chart titles are Tableau Light 9 pt, the house style's data-label size.
+House style, with one dashboard departure recorded in `docs/house_style.md`: the caveat note in 06 is upright, not italic. The other departure, whisker caps outlined, applies to the report charts only; the dashboard whiskers follow the house style's Tableau method. Key lines under the chart titles are Tableau Light 9 pt, the house style's data-label size.
 
 The interval-overlap note for 05 is in its key line, not inside the chart: it describes a comparison across the chart, not one mark (Caveat Notes keeps notes inside the chart for single marks).
 
@@ -142,7 +142,7 @@ The interval-overlap note for 05 is in its key line, not inside the chart: it de
 - Chart cards `card` (`#F5F5F5`) behind 04, 05 and 06; marks that are not the finding are navy on a card (rule 5).
 - Gold marks the one thing each title is about: the predicted rate in 04 (the dashes, as in `chart_01`) and band 1 in 06. 05 has no gold mark: its title states the fall across all three options, and the committee chooses among them.
 - Light grey is used once, for the All loans bar in 05: the single reference mark, carrying its value label.
-- Footer band `footer_band` (`#DAE3F3`).
+- Footer band `footer_band` (`#DAE3F3`), one line: "Default: 90+ days delinquent, REO or credit-loss termination within 24 months of first payment; forbearance and disaster months not counted · Source: Freddie Mac Single-Family Loan-Level Dataset · out-of-time loans 2017 Q3–Q4 · Taofeek Salami".
 
 ---
 

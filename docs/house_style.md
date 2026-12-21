@@ -148,3 +148,4 @@ All text meets the WCAG AA ratio of 4.5 : 1.
 | What | House style | This project | Reason |
 |------|-------------|--------------|--------|
 | Whisker outline in report charts | White outline on the whisker lines only, not the caps | White outline on the caps as well as the lines | Chosen after comparing both renders in Phase 5: with the caps outlined, a cap inside a navy bar stays visible; the cost is a small white notch where it meets the line |
+| Caveat note in dashboard chart 06 | Tableau Light italic 8 pt | Tableau Light 8 pt, upright | The note is already set apart by its size and position |
