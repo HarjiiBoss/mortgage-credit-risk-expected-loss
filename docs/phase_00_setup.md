@@ -160,4 +160,4 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 # Phase Outcome
 
-Phase 0 fixed the question, scope, default definition, outcome window, population, samples, size rules, band edges, twelve metrics and the blinding statement in PROJECT_INFO.md before any outcome data was computed; the dated commits on `phase-0-scoping` show the order. DuckDB is set up and the dataset checksums match. Five data assumptions (A-001 to A-005) are open and are checked in Phase 1 and Phase 2. The project is ready for Phase 1.
+Phase 0 fixed the question, scope, default definition, outcome window, population, samples, size rules, band edges, twelve metrics and the blinding statement in PROJECT_INFO.md before any outcome data was computed; the dated commits on `phase-0-scoping`, kept as the tag `phase-0-history`, show the order. DuckDB is set up and the dataset checksums match. Five data assumptions (A-001 to A-005) are open and are checked in Phase 1 and Phase 2. The project is ready for Phase 1.

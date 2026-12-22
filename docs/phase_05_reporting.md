@@ -35,7 +35,7 @@ This document records the deliverables produced in Phase 5 for the credit policy
 | Check | Date | Result |
 |-------|------|--------|
 | Assumption register review | 2026-12-22 | Each status matches the results: A-005 stays untested because the data cannot test it, and the executive summary states it as a limitation |
-| Secrets scan of the full Git history | 2026-12-22 | All 21 commits on every branch: no key, token or password pattern, no `.env`, data or database file, and no committed CSV with a loan identifier or postal code column |
+| Secrets scan of the full Git history | 2026-12-22 | All 83 commits, including those behind each pull request: no key, token or password pattern and no `.env`, data or database file. Every file was also searched for loan IDs: one was found in an old notebook output and removed from the history before publication (Issues, "Loan ID in an old commit") |
 | Clean re-run of every notebook | 2026-12-22 | `tools/check_phase.py 5`: all five notebooks run from a fresh kernel without errors |
 | Dashboard figures against the outputs | 2026-12-22 | `tools/check_twbx.py` passes; on Tableau Public the figures at both LGD scenario settings, and the tooltips of 04, 05 and 06 at Base case, match `outputs/` |
 | `tools/check_figures.py` and `tools/check_publication.py` | 2026-12-22 | Every figure in the README, executive summary and project page found in the outputs; no template comments, placeholders, local paths or unused scaffolding left |
@@ -50,6 +50,7 @@ This document records the deliverables produced in Phase 5 for the credit policy
 | Figures rounded twice | Checking the dashboard build, Tableau showed the out-of-time AUC's lower bound as 0.775 where the documents said 0.774. `04_scorecard.ipynb` saved its tables at 4 decimals, so later rounding started from an already rounded value. Saved at 6 decimals, the lower bound is just above 0.7745, so it rounds to 0.775; the documents' 0.774 came from formatting the 4-decimal value 0.7745, which is stored a fraction below 0.7745. The same double rounding had put option 1's accepted default rate in the documents as 0.226%; from its counts, 42 defaults among 18,629 accepted loans, it rounds to 0.225%. | `04_scorecard.ipynb` saves every result table at 6 decimals, so each document rounds once; the AUC interval corrected to 0.775–0.841 and option 1's rate to 0.225% in the README, executive summary, Phase 4 document and blueprint. `check_figures.py` finds every other figure in the new tables. |
 | Dashboard review before the build | A review of the mockup found the cut-off options ambiguous (which bands are declined, referred and accepted), no loan counts, the crisis LGD not saved to any table, and the monitoring recommendation without a population or window. | `04_scorecard.ipynb` now saves loan counts in `p4_strategy_table.csv` and the crisis LGD with its basis in `p4_downturn_lgd.csv` (no existing figure changes); option labels name the bands; the executive summary's pricing and monitoring recommendations name the periods; dashboard key lines raised to 9 pt; panel text was planned at 10 pt but kept at the house style's 9 pt in the build, so the third recommendation keeps the executive summary's wording. |
 | Tooltip line missing on the published dashboard | In 04, the tooltip of the dots and dashes left out the observed default rate, and the whisker's lower bound showed 1.7% instead of 1.71%. The lower bound was an axis field: it is empty on the other axis's marks, which hides the whole line, and it takes the axis format. The checker also read the "95%" in "95% interval" as a typed result. | 04 and 05 show the lower bound from a separate field, `CI Low (tooltip)`; an unused filter pill was removed from 05; the workbook was republished and each tooltip checked on Tableau Public. This project's `tools/check_twbx.py` skips the confidence level in "95% interval" and "95% Wilson interval". |
+| Loan ID in an old commit | The history check before publication found one loan ID, printed with its score, in a Phase 4 version of `04_scorecard.ipynb`. The current notebook no longer printed it, but publishing the repository would have published the old commits too. | The ID was replaced in every commit and the cleaned history pushed to a new repository; commit dates and authors are unchanged, and the current files are identical. The detailed commits of each phase are kept as the tags `phase-0-history` to `phase-5-history`. |
 
 ---
 
@@ -151,7 +152,7 @@ The project is complete only when:
 
 # Phase Outcome
 
-The executive summary, README, report charts, Tableau dashboard, project page and presentation notes are complete, and the figures in them trace to the saved outputs. The full-history secrets scan, the fresh-kernel run of every notebook, the workbook check and the publication check passed. The project is complete; the project page goes live once the repository is made public.
+The executive summary, README, report charts, Tableau dashboard, project page and presentation notes are complete, and the figures in them trace to the saved outputs. The full-history secrets scan, the fresh-kernel run of every notebook, the workbook check and the publication check passed. The project is complete; the repository, project page and dashboard are public.
 
 ---
 
@@ -159,4 +160,4 @@ The executive summary, README, report charts, Tableau dashboard, project page an
 
 Done once the Phase 5 pull request is merged and the repository is public, in its own pull request. `check_phase.py` does not list these boxes.
 
-- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
+- [x] `docs/published_surfaces.md` filled in, each surface checked and dated

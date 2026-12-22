@@ -13,15 +13,15 @@
 | security_notes.md | Security and data handling | ☑ Complete | 2026-12-22 |
 | tableau_blueprint.md | Dashboard planning | ☑ Complete | 2026-12-22 |
 | house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☑ Complete | 2026-12-22 |
-| phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-11 |
+| phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-22 |
 | phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-22 |
-| phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-12-11 |
-| phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-12 |
-| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-17 |
+| phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-12-22 |
+| phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-22 |
+| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-22 |
 | phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
 | executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
 | presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
-| published_surfaces.md | Every place the findings appear outside the repository (updated again after publication) | ☑ Complete | 2026-12-22 |
+| published_surfaces.md | Every place the findings appear outside the repository | ☑ Complete | 2026-12-22 |
 | charts.md | Chart register: every kept chart, its relationship and chart type | ☑ Complete | 2026-12-22 |
 
 ---
