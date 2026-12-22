@@ -55,7 +55,7 @@ Interactive version on Tableau Public: [Mortgage Credit Risk & Expected Loss](ht
 
 - **Primary metrics:** 24-month default rate; expected loss rate by risk band (expected loss as a percentage of original balance)
 - **Default:** 90+ days delinquent, REO acquisition, or a credit-loss termination within 24 months of the first payment
-- **Method:** vintage curves and roll rates; an origination scorecard built on 2016 loans and tested on a random hold-out and on 2017 loans; calibration and population stability checks; LGD and EAD from real balances and losses
+- **Method:** vintage curves and roll rates; an origination scorecard built on loans originated 2016 to 2017 Q2, tested on a random hold-out of those loans and out of time on loans originated 2017 Q3–Q4; calibration and population stability checks; LGD and EAD from real balances and losses
 - **Stack:** Python, DuckDB (SQL), Tableau
 
 Full scoping (analysis rules, metric definitions, scope, risks and assumptions): [PROJECT_INFO.md](PROJECT_INFO.md)
