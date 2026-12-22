@@ -32,13 +32,11 @@ Phase 4 builds the application score on training loans with the methods fixed in
 
 # Decision
 
-The application score meets the primary comparison set in Phase 3: on the out-of-time sample its AUC is 0.809 (95% interval 0.774–0.841), above the 0.70 threshold, and it meets the calibration criterion. Its predicted PD can therefore be used for expected loss by risk band and the cut-off options, for loans like those originated in 2016–2017.
+The application score meets the primary comparison set in Phase 3: on the out-of-time sample its AUC is 0.809 (95% interval 0.775–0.841), above the 0.70 threshold, and it meets the calibration criterion. Its predicted PD can therefore be used for expected loss by risk band and the cut-off options, for loans like those originated in 2016–2017.
 
 ---
 
 # Results
-
-<!-- One subsection per question, primary first. Effect sizes with confidence intervals before p-values; practical significance against the threshold set in advance; corrected and exploratory comparisons kept apart. -->
 
 ## 5. How well does the score rank and predict default? (primary)
 
@@ -98,7 +96,7 @@ Source: `p4_psi.csv`.
 | LTV | 4 | 0.160 | −0.804 | 0.174 | <0.001 |
 | First-time homebuyer | 2 | 0.098 | −0.237 | 0.216 | 0.274 |
 | Loan purpose | 3 | 0.066 | −0.248 | 0.295 | 0.400 |
-| Original loan amount | 4 | 0.038 | −0.477 | 0.329 | 0.146 |
+| Original loan amount | 4 | 0.037 | −0.477 | 0.329 | 0.146 |
 
 Every coefficient is negative, as WoE coding requires. Three fields have p-values above 0.05; the Phase 3 rule does not select by p-value, so they stay, and the hold-out shows whether they help. Source: `p4_model.csv`.
 
@@ -130,8 +128,6 @@ The main row's AUC interval differs from the primary result (0.775–0.841) in t
 
 ## Validity
 
-<!-- Assumptions the results depend on that the data cannot confirm, each with its register ID. -->
-
 - The base-case LGD rests on 172 resolved training defaults; 89 more are unresolved (A-005). If unresolved defaults lose more than resolved ones, LGD and expected loss are understated. The downturn sensitivity (crisis-vintage LGD) shows how far expected loss would move.
 - The PD is calibrated to the 90+ definition: under 180+ days it overstates the default rate (0.606% predicted against 0.226% observed), so it is not a 180+ PD.
 - Missing credit score and DTI values are scored with the lowest-risk bins, because the binning rule joins a small missing group to the bin closest in training default rate; each missing group was under the bin minimum in training, so its own default rate is not measured precisely enough to confirm that placement.
@@ -147,8 +143,6 @@ The main row's AUC interval differs from the primary result (0.775–0.841) in t
 ---
 
 # Methods Explained
-
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
 
 ### Order of merging when binning
 
@@ -172,12 +166,10 @@ The main row's AUC interval differs from the primary result (0.775–0.841) in t
 
 # AI Assistance
 
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
-
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
 | `sql/03_modelling.sql` and `notebooks/04_scorecard.ipynb` | Claude wrote the SQL, the binning, selection, validation, expected loss and sensitivity code | Each section tested on synthetic data first; run by the author from a fresh kernel; built-in checks (counts against Phase 1, bins at the minimum and monotonic, the hand check of the points, the rebuilt Default rule); two errors found by running (a name reused, rounding too coarse) were fixed and rerun |
-| Results, limitations and Methods Explained | Claude drafted the text from the saved outputs | Each figure checked against the outputs; `check_figures.py` at phase close |
+| Results, limitations and Methods Explained | Claude drafted the text from the saved outputs | Each figure checked against the outputs by hand at Phase 4 close; `check_figures.py` run on the phase documents in Phase 5 (12 December 2026) |
 
 ---
 

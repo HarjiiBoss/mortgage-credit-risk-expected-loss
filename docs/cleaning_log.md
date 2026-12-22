@@ -7,7 +7,7 @@
 | Project | Mortgage Credit Risk & Expected Loss |
 | Dataset | Freddie Mac Single-Family Loan-Level Dataset, sample files 2006–2008 and 2016–2019 |
 | Source | Raw layer `raw_origination`, `raw_performance` (`notebooks/01_data_loading.ipynb`); profile in `notebooks/02_cleaning_eda.ipynb` |
-| Last Updated | 2026-12-11 |
+| Last Updated | 2026-12-22 |
 
 ---
 
@@ -43,8 +43,6 @@ Cleaning decisions should preserve analytical evidence whenever possible.
 
 # Missing Value Treatment
 
-Document how missing values were handled.
-
 | Variable | Missing (%) | Method Used | Justification |
 |----------|-------------|-------------|---------------|
 | `dti`, `fico`, `ltv`, `cltv`, `num_borrowers`, `first_time_homebuyer` | Counts by vintage in the Cleaning Log row of 2026-12-11 | Own "Not available" category with a flag; no imputation | Credit Risk module; see the Cleaning Log |
@@ -53,8 +51,6 @@ Document how missing values were handled.
 
 # Duplicate Records
 
-Document duplicate observations and how they were addressed.
-
 | Dataset / Table | Duplicate Count | Action Taken | Justification |
 |-----------------|-----------------|--------------|---------------|
 | `raw_origination` (`loan_id`) and `raw_performance` (`loan_id`, `period`) | 0 (`outputs/key_checks.csv`) | None needed | The notebook stops on any repeated key |
@@ -62,8 +58,6 @@ Document duplicate observations and how they were addressed.
 ---
 
 # Data Type Corrections
-
-Record variables whose data types were modified.
 
 | Variable | Original Type | New Type | Reason |
 |----------|---------------|----------|--------|
@@ -76,8 +70,6 @@ Record variables whose data types were modified.
 
 # Category Standardization
 
-Document category cleaning and standardization.
-
 | Variable | Original Value(s) | Standardized Value | Reason |
 |----------|-------------------|--------------------|--------|
 | `msa` | blank | Not in an MSA or unknown | User guide meaning of a blank |
@@ -88,21 +80,13 @@ Document category cleaning and standardization.
 
 # Outlier Treatment
 
-Record all decisions involving extreme observations.
-
-| Variable | Detection Method | Action Taken | Justification | Notes |
-|----------|------------------|--------------|---------------|------|
-| | | | | |
+None. No value lies outside its documented range (Cleaning Log, 2026-12-11), so no value was changed or removed. LGD below 0 or above 1 is counted and kept in the clean layer (docs/phase_02_business_analysis.md); Phase 4 floors it at 0 with no upper cap when it estimates loss severity.
 
 ---
 
 # Feature Corrections
 
-Record corrections made to incorrect or inconsistent values.
-
-| Variable | Issue | Action Taken | Justification |
-|----------|-------|--------------|---------------|
-| | | | |
+None in the clean layer. EAD for 129 default months uses the previous month's balance (Data Quality Findings).
 
 ---
 
@@ -157,11 +141,3 @@ If variables were excluded from the analysis, document why.
 - Assumption Register
 - Phase 1 Documentation
 - Project Glossary
-
----
-
-# Notes
-
-Record any additional observations or decisions related to data preparation that are not captured elsewhere.
-
----

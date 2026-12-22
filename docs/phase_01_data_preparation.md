@@ -140,8 +140,6 @@ The score may use only fields known when the loan is originated (Analysis Rules 
 
 # Cleaning Decisions
 
-Summarize the major cleaning activities performed during this phase.
-
 | Activity | Reason | Related Documentation |
 |----------|--------|-----------------------|
 | Six no-information fields left out of every analysis | One value, or "Not Available", for (almost) every loan | Cleaning Log, 2026-12-11 |
@@ -154,8 +152,6 @@ Summarize the major cleaning activities performed during this phase.
 ---
 
 # Raw-to-Clean Reconciliation
-
-<!-- Every difference must be explained by a logged cleaning decision (Playbook Phase 1 → Reconcile Raw and Clean). -->
 
 | Check | Raw | Clean | Difference | Explained by |
 |-------|-----|-------|------------|--------------|

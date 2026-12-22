@@ -1,11 +1,9 @@
 # Published Surfaces — Mortgage Credit Risk & Expected Loss
 
-<!-- Every place these findings appear outside this repository, with the figures each one quotes. When a figure changes, the Figures quoted column shows which surfaces to update; update each one and its date (Playbook Part V → Published Surfaces). Delete rows for surfaces the project does not use. -->
-
 | Surface | Link | Figures quoted | Last checked |
 |---------|------|----------------|--------------|
-| Project page | | Full findings | |
-| Dashboard | | Full dashboard | |
+| Project page | [taofeeksalami.com/mortgage-credit-risk-expected-loss](https://taofeeksalami.com/mortgage-credit-risk-expected-loss/) | Full findings | |
+| Dashboard | [Tableau Public](https://public.tableau.com/app/profile/taofeek.salami/viz/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss) | Full dashboard | 2026-12-22 |
 | Portfolio site card | | | |
 | GitHub profile README | | | |
 | Resume | — | | |

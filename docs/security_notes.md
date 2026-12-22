@@ -32,7 +32,7 @@
 
 - [x] `.gitignore` verified: raw and processed data and DuckDB database files are ignored; `git check-ignore` confirmed the database file on 11 December 2026
 - [x] Raw data excluded where appropriate: the sample files are linked into `data/raw/` and ignored; only `SOURCE.txt` and `SHA256SUMS.txt` are committed
-- [ ] Processed data reviewed before commit: checked at each phase close
+- [x] Processed data reviewed before commit: checked at each phase close; on 22 December 2026 no committed CSV, in any commit, has a loan identifier or postal code column
 - [x] Large files handled appropriately: the pre-commit hook blocks files over 5 MB
 - [x] License requirements reviewed: dataset terms recorded in PROJECT_INFO.md → Available Data and below
 
@@ -42,7 +42,7 @@
 
 | Dataset | License / Usage Terms | Compliant |
 |----------|-----------------------|-----------|
-| Freddie Mac Single-Family Loan-Level Dataset | Personal or internal use; code and aggregated results may be published; no re-posting of the data or anything it can be recreated from | Yes so far: no data file is committed, and only aggregated results will be published (PROJECT_INFO.md → Scope, Success Criteria) |
+| Freddie Mac Single-Family Loan-Level Dataset | Personal or internal use; code and aggregated results may be published; no re-posting of the data or anything it can be recreated from | Yes: no data file is committed, and only aggregated results are published (PROJECT_INFO.md → Scope, Success Criteria) |
 
 ---
 
@@ -51,14 +51,14 @@
 | Risk | Potential Impact | Mitigation | Status |
 |------|------------------|------------|--------|
 | A processed file or the DuckDB database is committed | The dataset is republished, breaching its terms | `data/processed/*`, `*.duckdb` and `*.duckdb.wal` ignored; files staged by name; 5 MB hook | Controlled |
-| Loan-level tables or scores saved to `outputs/`, the Tableau workbook or the project page | Loan-level data published, breaching the terms | Only aggregated tables go to `outputs/` and the workbook; checked at each phase close and before publication | Open: checked from Phase 1 |
+| Loan-level tables or scores saved to `outputs/`, the Tableau workbook or the project page | Loan-level data published, breaching the terms | Only aggregated tables go to `outputs/` and the workbook; checked at each phase close and before publication | Controlled: checked at each phase close and on 22 December 2026 |
 
 ---
 
 # Final Security Checklist
 
-- [ ] Repository safe for publication
-- [ ] No sensitive files tracked by Git
-- [ ] Documentation reviewed
-- [ ] Dataset permissions confirmed
-- [ ] Project ready for public release
+- [x] Repository safe for publication: full-history secrets scan passed (22 December 2026)
+- [x] No sensitive files tracked by Git: full-history scan, 22 December 2026
+- [x] Documentation reviewed
+- [x] Dataset permissions confirmed: aggregated results and code only, under Freddie Mac's terms
+- [x] Project ready for public release

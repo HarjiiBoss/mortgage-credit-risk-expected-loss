@@ -98,3 +98,8 @@ dist/
 # --------------------------------------------------
 .pytest_cache/
 .mypy_cache/
+
+# --------------------------------------------------
+# Tableau recovery files (written while a workbook is open)
+# --------------------------------------------------
+tableau/.~*.twbr

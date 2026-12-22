@@ -4,25 +4,25 @@
 
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
-| PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-12 |
-| README.md | Project overview and public documentation | ◐ In Progress | 2026-12-12 |
+| PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-22 |
+| README.md | Project overview and public documentation | ☑ Complete | 2026-12-22 |
 | data_dictionary.md | Variable definitions and metadata | ☑ Complete | 2026-12-11 |
-| project_glossary.md | Business and technical terminology | ◐ In Progress | 2026-12-12 |
-| assumption_register.md | Analytical assumptions | ◐ In Progress | 2026-12-12 |
-| cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-12-11 |
-| security_notes.md | Security and data handling | ◐ In Progress | 2026-12-11 |
-| tableau_blueprint.md | Dashboard planning | ☐ Not Started | |
-| house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☐ Not Started | |
+| project_glossary.md | Business and technical terminology | ☑ Complete | 2026-12-22 |
+| assumption_register.md | Analytical assumptions | ☑ Complete | 2026-12-22 |
+| cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-12-22 |
+| security_notes.md | Security and data handling | ☑ Complete | 2026-12-22 |
+| tableau_blueprint.md | Dashboard planning | ☑ Complete | 2026-12-22 |
+| house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☑ Complete | 2026-12-22 |
 | phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-11 |
-| phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-11 |
+| phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-22 |
 | phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-12-11 |
 | phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-12 |
-| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-12 |
-| phase_05_reporting.md | Phase 5 documentation | ☐ Not Started | |
-| executive_summary.md | Executive summary | ☐ Not Started | |
-| presentation_notes.md | Presentation planning | ☐ Not Started | |
-| published_surfaces.md | Every place the findings appear outside the repository | ☐ Not Started | |
-| charts.md | Chart register: every kept chart, its relationship and chart type | ☐ Not Started | |
+| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-17 |
+| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
+| executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
+| presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
+| published_surfaces.md | Every place the findings appear outside the repository (updated again after publication) | ☑ Complete | 2026-12-22 |
+| charts.md | Chart register: every kept chart, its relationship and chart type | ☑ Complete | 2026-12-22 |
 
 ---
 
@@ -90,36 +90,36 @@ Phase 5
 
 ## Phase 2
 
-- [ ] Business findings documented
-- [ ] SQL analysis documented
-- [ ] Phase 2 documentation completed
+- [x] Business findings documented
+- [x] SQL analysis documented
+- [x] Phase 2 documentation completed
 
 ---
 
 ## Phase 3
 
-- [ ] Analytical method selected
-- [ ] Method justification documented
-- [ ] Assumptions identified
+- [x] Analytical method selected
+- [x] Method justification documented
+- [x] Assumptions identified
 
 ---
 
 ## Phase 4
 
-- [ ] Advanced analysis documented
-- [ ] Validation completed
-- [ ] Assumptions updated
-- [ ] Limitations documented
+- [x] Advanced analysis documented
+- [x] Validation completed
+- [x] Assumptions updated
+- [x] Limitations documented
 
 ---
 
 ## Phase 5
 
-- [ ] Executive Summary completed
-- [ ] Dashboard documented
-- [ ] Presentation prepared
-- [ ] Final report completed
-- [ ] Repository reviewed for publication
+- [x] Executive Summary completed
+- [x] Dashboard documented
+- [x] Presentation prepared
+- [x] Final report completed (the executive summary; no separate report)
+- [x] Repository reviewed for publication
 
 ---
 
@@ -127,15 +127,9 @@ Phase 5
 
 Before publishing the project, confirm that:
 
-- [ ] All documentation is complete.
-- [ ] Document statuses are up to date.
-- [ ] Dates have been updated where applicable.
-- [ ] Broken links have been removed.
-- [ ] Documentation matches the final analysis.
-- [ ] Repository is ready for public release.
-
----
-
-# Notes
-
-Use this section to record documentation decisions, structural changes, or references that affect multiple documents throughout the project.
+- [x] All documentation is complete.
+- [x] Document statuses are up to date.
+- [x] Dates have been updated where applicable.
+- [x] Broken links have been removed: every relative link in the README, PROJECT_INFO.md and docs/ resolves (2026-12-22)
+- [x] Documentation matches the final analysis.
+- [x] Repository is ready for public release.

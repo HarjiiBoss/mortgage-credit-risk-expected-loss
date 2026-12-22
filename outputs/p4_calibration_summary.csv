@@ -1,4 +1,4 @@
 sample,observed_pct,ci_low_pct,ci_high_pct,mean_pd_pct,overall_inside,bands_inside,calibrated
-training,0.528,0.467,0.595,0.528,True,10,True
-hold-out,0.528,0.439,0.635,0.533,True,9,True
-out-of-time,0.552,0.466,0.653,0.605,True,10,True
+training,0.52756,0.467454,0.59535,0.52756,True,10,True
+hold-out,0.528202,0.439196,0.635131,0.532773,True,9,True
+out-of-time,0.55169,0.466036,0.652983,0.605499,True,10,True

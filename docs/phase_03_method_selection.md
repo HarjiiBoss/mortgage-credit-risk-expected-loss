@@ -90,8 +90,6 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 
 # Validation Plan for Phase 4
 
-<!-- Fix the first three lines before Phase 4 starts. -->
-
 **Primary comparison:** the application score on the out-of-time sample (2017 Q3–Q4). It is usable for the cut-off decision when its AUC is at least 0.70 (Gini 0.40), reported with its bootstrap interval, and it meets the calibration criterion. The result is reported whether it passes or fails.
 
 **Other comparisons:** hold-out AUC, Gini, KS and calibration; out-of-time Gini and KS; PSI of the score and of each selected field; the fall in AUC from hold-out to out-of-time, flagged when above 0.05; crisis and 2018–2019 PSI (description only); expected loss by risk band and the cut-off options. Each is reported with its interval; no significance test is run, so no multiple-testing correction applies.
@@ -105,8 +103,6 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 | Population stability index of the score (10 deciles fixed on training) and of each selected field (its scorecard bins), training against the hold-out, the out-of-time sample, the crisis vintages and the 2018–2019 vintages; below 0.10 stable, 0.10–0.25 moderate shift, above 0.25 significant shift; an empty bin's share is set to 0.0001 | The PSI guardrail (PROJECT_INFO.md): out-of-time results are read with their PSI, and above 0.25 are reported as coming from a shifted population; crisis and post-crisis PSI describes population shift and is not a test of the score |
 | Intervals: AUC, Gini and KS on the hold-out and the out-of-time sample with percentile 95% intervals from a stratified bootstrap (defaults and non-defaults resampled separately, 2,000 resamples, seed 20261212); every rate with its 95% Wilson interval | A fall from hold-out to out-of-time is read against how precisely each is measured, not from point estimates alone |
 | Sensitivity checks, with the fitted score unchanged, each reporting the primary comparison (out-of-time AUC and calibration): (1) default at 180+ days instead of 90+; (2) forbearance and disaster months counted toward the 90+ condition; (3) loans paid off within the window left out of the denominator instead of counted as not defaulted; (4) expected loss recomputed with the crisis vintages' LGD (downturn view). Added 12 December 2026 at the start of Phase 4, before any sample was drawn | Shows whether the conclusion depends on a Phase 0 rule a reviewer could question; a 36-month window is not used because for 2016–2017 loans it runs into March 2020 and later, outside comparable conditions |
-
-<!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
 ---
 
@@ -239,8 +235,6 @@ Every choice here is made after Phase 2. Phase 2 showed default rates by band fo
 ---
 
 # AI Assistance
-
-<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
 
 | Part | What the AI tool did | How it was checked |
 |------|----------------------|--------------------|
