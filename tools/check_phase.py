@@ -15,7 +15,8 @@ What it runs:
 
     Phase  Checks
     0      Git state, pre-commit hooks installed, every pre-commit hook on every file
-    1-4    The Phase 0 checks, then every notebook run from a fresh kernel, then the charts
+    1-4    The Phase 0 checks, then every notebook run from a fresh kernel, then the figures
+           in the phase documents written so far, then the charts
     5      The Phase 1-4 checks, then figures in text, the Tableau workbook and the publication check
 
 It also lists any unticked boxes left in the phase document's Exit Checklist. They are a
@@ -54,10 +55,13 @@ FIXES = {
     "pre-commit": "Read the hook output above, fix the file it names, then run this check again.",
     "notebooks": "Open the notebook named above, fix the failing cell, restart the kernel, "
                  "run all cells, save, and run this check again.",
+    "phase-figures": "For each figure listed: correct the phase document from the output, save the "
+                     "output that holds it, or, if it is derived and checked by hand, add it to "
+                     ".figures-allow with its calculation.",
     "figures": "For each figure listed: correct the text from the output, or, if it is derived "
                "and checked by hand, add it to .figures-allow with its calculation.",
     "publication": "Remove each item listed: template comments, placeholders, local paths, "
-                   "private notes, author notes or unpinned packages.",
+                   "private notes or references, author notes or unpinned packages.",
     "twbx": "Fix each item listed in Tableau, save the packaged workbook again, and run this check "
             "again. Copy check_twbx.py from the playbook if it is missing.",
     "charts": "For each FAIL listed: add the chart to docs/charts.md, fix its relationship or "
@@ -138,6 +142,7 @@ def plan(phase, execute):
     if phase >= 1:
         steps.append(("notebooks", "Notebooks run from a fresh kernel"
                       + ("" if execute else " (skipped: --no-execute)")))
+        steps.append(("phase-figures", "Figures in the phase documents found in the outputs"))
         steps.append(("charts", "Charts match Chart Selection and Chart Integrity"))
     if phase == 5:
         steps.append(("figures", "Figures in text found in the outputs"))
@@ -190,6 +195,11 @@ def main():
                 ok = False
             else:
                 ok = run([py, str(tool)], label)
+        elif key == "phase-figures":
+            # Phase 0 up to the phase just finished; later documents are still templates.
+            docs = [PHASE_DOCS[n] for n in range(args.phase + 1) if (root / PHASE_DOCS[n]).is_file()]
+            # --no-claims: the wording review is for the pages a reader sees, in Phase 5.
+            ok = run([py, str(tools / "check_figures.py"), ".", "--no-claims", "--text"] + docs, label)
         elif key == "figures":
             ok = run([py, str(tools / "check_figures.py"), "."], label)
         elif key == "twbx":

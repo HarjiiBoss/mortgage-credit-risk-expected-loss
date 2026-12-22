@@ -96,7 +96,7 @@ Source: `p4_psi.csv`.
 | LTV | 4 | 0.160 | −0.804 | 0.174 | <0.001 |
 | First-time homebuyer | 2 | 0.098 | −0.237 | 0.216 | 0.274 |
 | Loan purpose | 3 | 0.066 | −0.248 | 0.295 | 0.400 |
-| Original loan amount | 4 | 0.037 | −0.477 | 0.329 | 0.146 |
+| Original loan amount | 4 | 0.038 | −0.477 | 0.329 | 0.146 |
 
 Every coefficient is negative, as WoE coding requires. Three fields have p-values above 0.05; the Phase 3 rule does not select by p-value, so they stay, and the hold-out shows whether they help. Source: `p4_model.csv`.
 
@@ -114,8 +114,8 @@ Out-of-time sample, score unchanged. Source: `p4_sensitivity.csv`, `p4_downturn_
 
 | Analysis | Result | Same decision? |
 |----------|--------|----------------|
-| Main result (Default rule as set) | 134 defaults; AUC 0.809 (0.772–0.841); calibrated, 10 of 10 bands | — |
-| 1. Default at 180+ days | 55 defaults; AUC 0.833 (0.793–0.873); not calibrated: mean predicted PD 0.606% against an observed 0.226%, 6 of 10 bands inside | No: the score ranks 180+ defaults at least as well, but its PD is set for 90+ and overstates a 180+ rate, so it would need recalibrating before use under that definition |
+| Main result (Default rule as set) | 134 defaults; AUC 0.809 (0.773–0.841); calibrated, 10 of 10 bands | — |
+| 1. Default at 180+ days | 55 defaults; AUC 0.833 (0.793–0.873); not calibrated: mean predicted PD 0.605% against an observed 0.226%, 6 of 10 bands inside | No: the score ranks 180+ defaults at least as well, but its PD is set for 90+ and overstates a 180+ rate, so it would need recalibrating before use under that definition |
 | 2. Forbearance months counted | 158 defaults; AUC 0.792 (0.759–0.824); calibrated, 9 of 10 bands | Yes |
 | 3. Early payoffs left out | 3,463 loans left out, 20,826 kept, 134 defaults; AUC 0.811 (0.777–0.843); calibrated, 10 of 10 bands | Yes |
 | 4. Downturn LGD | Crisis-vintage LGD 37.50% (3,735 resolved defaults, 2,627 credit events) against 2.53%: expected loss rises 14.8 times, from 0.0135% to 0.200% of original balance (riskiest band 0.061% to 0.908%) | Yes for the ranking of bands and each option's share of expected loss, which one LGD for every band leaves unchanged; the level of expected loss is not robust to loss severity |
@@ -129,7 +129,7 @@ The main row's AUC interval differs from the primary result (0.775–0.841) in t
 ## Validity
 
 - The base-case LGD rests on 172 resolved training defaults; 89 more are unresolved (A-005). If unresolved defaults lose more than resolved ones, LGD and expected loss are understated. The downturn sensitivity (crisis-vintage LGD) shows how far expected loss would move.
-- The PD is calibrated to the 90+ definition: under 180+ days it overstates the default rate (0.606% predicted against 0.226% observed), so it is not a 180+ PD.
+- The PD is calibrated to the 90+ definition: under 180+ days it overstates the default rate (0.605% predicted against 0.226% observed), so it is not a 180+ PD.
 - Missing credit score and DTI values are scored with the lowest-risk bins, because the binning rule joins a small missing group to the bin closest in training default rate; each missing group was under the bin minimum in training, so its own default rate is not measured precisely enough to confirm that placement.
 - The out-of-time sample is 2017 Q3–Q4 loans, observed before March 2020; performance on loans made in other conditions is shown only through PSI, not tested.
 

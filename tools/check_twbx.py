@@ -17,8 +17,9 @@ It reports:
      row, so SUM multiplies it by the row count; use MIN (or ATTR).
   3. KPI and text sheets with tooltips on. Their tooltip only repeats the text.
   4. Typed figures in dashboard text, sheet titles and mark labels: decimals, percentages,
-     money, values with K, M, B, x or pp, and whole numbers of three or more digits (years
-     and licence versions such as "CC BY 4.0" are skipped). Every figure comes from a field
+     money, values with K, M, B, x or pp, and whole numbers of three or more digits (years,
+     licence versions such as "CC BY 4.0" and the level of an interval, as in "95% interval" or
+     "95% Wilson interval", are skipped: the level is a method setting, not a result). Every figure comes from a field
      (Chart Integrity); typed text holds words only.
   5. Number formats in millions with no decimal place. Nearby axis ticks round to the same
      label (£1M, £1M); use one decimal.
@@ -43,9 +44,9 @@ SHEET_NAME = re.compile(r"^(\d{2})([a-z]?) - (KPI|Chart|Table|Text) - \S.*$")
 TYPE_ORDER = {"KPI": 0, "Chart": 1, "Table": 2, "Text": 3}
 FIELD_REF = re.compile(r"<\[[^>]*\]>")                   # <[datasource].[field]> inserted in text
 # Typed text that contains digits but is not a figure.
-# "95% interval" and "95% Wilson interval" name the confidence level: a method setting, not a result.
-NOT_FIGURES = re.compile(r"CC[ -]BY(?:-[A-Z]{2})*\s+\d+(?:\.\d+)?|\bv\d+(?:\.\d+)*\b"
-                         r"|\b95%\s+(?:Wilson\s+)?interval\b", re.I)
+NOT_FIGURES = re.compile(r"CC[ -]BY(?:-[A-Z]{2})*\s+\d+(?:\.\d+)?|\bv\d+(?:\.\d+)*\b|"
+                         r"\b\d{2}(?:\.\d+)?%\s+(?:(?:Wilson|confidence|credible|prediction|bootstrap)\s+)?"
+                         r"(?:intervals?|CIs?)\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])([£$€]?)(\d[\d,]*(?:\.\d+)?)(%|\s?pp\b|[KMB]\b|x\b)?")
 MILLIONS_NO_DECIMAL = re.compile(r"0,,(?!\.0)")          # 0,, scales to millions; .0 after it is one decimal
 

@@ -11,7 +11,7 @@
 | Industry | Mortgage Lending |
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
-| Playbook | v3.16.1; house style from v3.17.0 (Phase 5) |
+| Playbook | v3.16.1; house style from v3.17.0 (Phase 5); check tools from v3.22.0 |
 | Status | Complete |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |

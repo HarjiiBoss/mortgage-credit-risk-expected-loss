@@ -18,7 +18,7 @@ What it checks:
      for a text table or KPI card). A chart type the Chart Selection table does not list
      for that relationship needs a reason in the Note column.
      Rows for files that no longer exist are reported, so the register stays current.
-  2. Chart code in notebooks and .py files:
+  2. Chart code in notebooks and .py files (not in data/, which holds the source's own files):
        - FAIL: a 3D projection (Chart Selection: avoid 3D effects);
        - FAIL: a bar chart whose value axis is set to start at a number other than 0
                (Chart Integrity: bar charts start at zero);
@@ -197,6 +197,8 @@ def code_cells(root):
     """Yield (location, code) for each notebook code cell and each .py file."""
     for path in sorted(root.rglob("*")):
         if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        if path.relative_to(root).parts[0] == "data":      # files that came with the data are not chart code
             continue
         rel = path.relative_to(root).as_posix()
         if path.suffix == ".ipynb":
