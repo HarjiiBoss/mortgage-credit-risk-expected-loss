@@ -1,10 +1,15 @@
 # Pre-commit hooks. They run on every `git commit` and stop the commit when a check fails.
+# One hook runs on `git push` instead: it warns when local main is behind GitHub and never stops the push.
 #
 #   Set up once per clone:   pip install pre-commit && pre-commit install
 #   Run on every file:       pre-commit run --all-files
 #   Skip in an emergency:    git commit --no-verify   (say why in the pull request)
 #
 # Notebook outputs are kept: check_figures.py uses them as evidence, so no hook strips them.
+# `pre-commit install` sets up both kinds, and a hook runs on commit unless it says otherwise.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -12,6 +17,7 @@ repos:
       # Stops a raw data file being committed by accident (5 MB limit).
       - id: check-added-large-files
         args: ["--maxkb=5000"]
+        stages: [pre-commit]            # this hook would otherwise run on push too
       # Stops private keys, including the one inside a cloud service-account JSON file.
       - id: detect-private-key
       # Stops a file with unresolved merge markers (<<<<<<<).
@@ -51,3 +57,13 @@ repos:
         files: (\.ipynb$|\.py$|^docs/charts\.md$|^(outputs|reports|tableau)/)
         exclude: ^tools/
         pass_filenames: false
+      # On push only: warns when local main is behind GitHub. verbose shows the warning although
+      # the hook passes.
+      - id: main-up-to-date
+        name: main up to date
+        entry: python3 tools/sync_main.py --check
+        language: system
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
+        verbose: true

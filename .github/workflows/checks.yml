@@ -1,0 +1,43 @@
+# Runs the project's checks on GitHub after every push, and shows a green tick or a red cross
+# beside the commit and its pull request. It repeats the commit hooks, so a commit made with
+# --no-verify, or from a computer without the hooks, is still checked.
+#
+# Not run here: the notebooks. They need the raw data, which is not in the repository;
+# tools/check_phase.py runs them on the author's computer.
+name: Checks
+
+on: push
+
+permissions:
+  contents: read                  # the checks only read the repository
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # the full history: check_publication.py reads each file's last change
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install what the checks need
+        run: pip install pre-commit openpyxl pypdf
+
+      - name: Commit hooks on every file
+        run: pre-commit run --all-files
+
+      # Each check below runs even if an earlier one failed, so one push shows every problem.
+      # Skipped until there are outputs to compare the figures with.
+      - name: Figures in the phase documents
+        if: ${{ !cancelled() && hashFiles('outputs/*.csv') != '' }}
+        run: python3 tools/check_figures.py . --no-claims --text docs/phase_0*.md
+
+      # Only once the repository is public: before that, template text and open boxes are expected.
+      - name: Tableau workbook
+        if: ${{ !cancelled() && !github.event.repository.private }}
+        run: python3 tools/check_twbx.py
+      - name: Ready to publish
+        if: ${{ !cancelled() && !github.event.repository.private }}
+        run: python3 tools/check_publication.py

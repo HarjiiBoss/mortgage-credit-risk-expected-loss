@@ -15,3 +15,4 @@
 0.7745   # docs/phase_05_reporting.md, Issues: the former 4-decimal value, quoted to record the fix
 1366×    # dashboard canvas width in pixels (docs/house_style.md), not a result
 768      # dashboard canvas height in pixels (docs/house_style.md), not a result
+0.038    # information value of original loan amount: iv_part in p4_bins.csv, 0.018494 + 0.00112 + 0.0 + 0.017894 = 0.037508; p4_information_value.csv saves it as 0.0375

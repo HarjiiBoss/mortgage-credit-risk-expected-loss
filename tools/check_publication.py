@@ -17,7 +17,9 @@ It reads only files Git tracks (so ignored data and private files are skipped) a
      including notebook outputs and Tableau workbooks. They expose folder and user names and
      break on any other machine.
   4. Private notes committed by mistake (learning_notes*.md). Those belong in the private
-     analyst-knowledge-base repository.
+     analyst-knowledge-base repository. Also references to that repository, by name or by a path
+     such as 05-product-analytics/09-event-data-ga4.md: a reader of the public project cannot
+     open them.
   5. Scaffolding left from new_project.py:
        - template text in .sql files ("SQL goes here", "Describe ...", {{NAME}}, "To be
          defined in Phase ..."): an untouched stub is deleted, a used file is filled in;
@@ -67,11 +69,16 @@ PLACEHOLDERS = [
 EMPTY_ROW = re.compile(r"^\|(\s*\|)+\s*$", re.M)          # | | | with nothing in any cell
 LOCAL_PATH = re.compile(r"(/Users/[^/\s\"']+|/home/[^/\s\"']+|[A-Za-z]:\\\\?Users\\\\?[^\\\s\"']+)")
 PRIVATE = re.compile(r"(^|/)learning_notes[^/]*\.md$")
+# The private repository, by its current or former name, or by one of its numbered paths. A bare
+# "(05)" is not matched: it is usually a chart number, a count or a column width.
+PRIVATE_REFERENCE = re.compile(r"analyst-knowledge-base|financial-model-foundation|"
+                               r"\b\d{2}-[a-z][a-z-]*/\d{2}-[a-z0-9-]+\.md")
 
 # Scaffolding from new_project.py (check 5).
 SQL_TEMPLATE_TEXT = [
     re.compile(r"SQL goes here\."),
     re.compile(r"Describe (the purpose of this script|what this section accomplishes|the analytical objective)\."),
+    re.compile(r"\[(what this step builds|Why, and what one row is|check on step 1)\]"),
     re.compile(r"(Document important assumptions|Record dependencies where applicable)\."),
 ]
 # Check 6: notes for the author. Template instruction lines in notebooks (code comments and Markdown).
@@ -299,6 +306,13 @@ def main():
                 problems.append(f"{name}:{first_line}: SQL template text on {len(found)} line(s), "
                                 f"first: {first_text}")
 
+        # Template comments are reported above and deleted whole, so they are not searched here.
+        searched = outside if path.suffix.lower() == ".md" else text
+        for i, line in enumerate(searched.splitlines(), start=1):
+            m = PRIVATE_REFERENCE.search(line)
+            if m:                               # once per line: the whole reference is removed
+                problems.append(f"{name}:{i}: private reference: {m.group(0)}")
+
         for m in LOCAL_PATH.finditer(text):
             problems.append(f"{name}:{line_of(text, m.start())}: absolute local path: {m.group(0)}")
 
@@ -307,7 +321,7 @@ def main():
         for p in problems:
             print("  - " + p)
         return 1
-    print("Ready to publish: no template comments, placeholders, local paths, private notes, scaffolding or open boxes found.")
+    print("Ready to publish: no template comments, placeholders, local paths, private notes or references, scaffolding or open boxes found.")
     return 0
 
 
