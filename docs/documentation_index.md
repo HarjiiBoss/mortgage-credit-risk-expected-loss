@@ -5,9 +5,9 @@
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
 | PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-22 |
-| README.md | Project overview and public documentation | ◐ In Progress | 2026-12-22 |
+| README.md | Project overview and public documentation | ☑ Complete | 2026-12-22 |
 | data_dictionary.md | Variable definitions and metadata | ☑ Complete | 2026-12-11 |
-| project_glossary.md | Business and technical terminology | ☑ Complete | 2026-12-12 |
+| project_glossary.md | Business and technical terminology | ☑ Complete | 2026-12-22 |
 | assumption_register.md | Analytical assumptions | ☑ Complete | 2026-12-22 |
 | cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-12-22 |
 | security_notes.md | Security and data handling | ☑ Complete | 2026-12-22 |
@@ -18,10 +18,10 @@
 | phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-12-11 |
 | phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-12 |
 | phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-17 |
-| phase_05_reporting.md | Phase 5 documentation | ◐ In Progress | 2026-12-22 |
+| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
 | executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
 | presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
-| published_surfaces.md | Every place the findings appear outside the repository | ◐ In Progress | 2026-12-22 |
+| published_surfaces.md | Every place the findings appear outside the repository (updated again after publication) | ☑ Complete | 2026-12-22 |
 | charts.md | Chart register: every kept chart, its relationship and chart type | ☑ Complete | 2026-12-22 |
 
 ---
@@ -119,7 +119,7 @@ Phase 5
 - [x] Dashboard documented
 - [x] Presentation prepared
 - [x] Final report completed (the executive summary; no separate report)
-- [ ] Repository reviewed for publication
+- [x] Repository reviewed for publication
 
 ---
 
@@ -127,9 +127,9 @@ Phase 5
 
 Before publishing the project, confirm that:
 
-- [ ] All documentation is complete.
-- [ ] Document statuses are up to date.
-- [ ] Dates have been updated where applicable.
+- [x] All documentation is complete.
+- [x] Document statuses are up to date.
+- [x] Dates have been updated where applicable.
 - [x] Broken links have been removed: every relative link in the README, PROJECT_INFO.md and docs/ resolves (2026-12-22)
-- [ ] Documentation matches the final analysis.
-- [ ] Repository is ready for public release.
+- [x] Documentation matches the final analysis.
+- [x] Repository is ready for public release.

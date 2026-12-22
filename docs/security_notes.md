@@ -57,8 +57,8 @@
 
 # Final Security Checklist
 
-- [ ] Repository safe for publication
+- [x] Repository safe for publication: full-history secrets scan passed (22 December 2026)
 - [x] No sensitive files tracked by Git: full-history scan, 22 December 2026
-- [ ] Documentation reviewed
+- [x] Documentation reviewed
 - [x] Dataset permissions confirmed: aggregated results and code only, under Freddie Mac's terms
-- [ ] Project ready for public release
+- [x] Project ready for public release

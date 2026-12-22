@@ -8,9 +8,9 @@ This document records the deliverables produced in Phase 5 for the credit policy
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-12-12 |
-| Completed | |
+| Completed | 2026-12-22 |
 | Owner | Taofeek Salami |
 | Branch | `phase-5-reporting` |
 
@@ -35,10 +35,10 @@ This document records the deliverables produced in Phase 5 for the credit policy
 | Check | Date | Result |
 |-------|------|--------|
 | Assumption register review | 2026-12-22 | Each status matches the results: A-005 stays untested because the data cannot test it, and the executive summary states it as a limitation |
-| Secrets scan of the full Git history | 2026-12-22 | All 19 commits on every branch: no key, token or password pattern, no `.env`, data or database file, and no committed CSV with a loan identifier or postal code column |
-| Clean re-run of every notebook | | |
+| Secrets scan of the full Git history | 2026-12-22 | All 21 commits on every branch: no key, token or password pattern, no `.env`, data or database file, and no committed CSV with a loan identifier or postal code column |
+| Clean re-run of every notebook | 2026-12-22 | `tools/check_phase.py 5`: all five notebooks run from a fresh kernel without errors |
 | Dashboard figures against the outputs | 2026-12-22 | `tools/check_twbx.py` passes; on Tableau Public the figures at both LGD scenario settings, and the tooltips of 04, 05 and 06 at Base case, match `outputs/` |
-| `tools/check_figures.py` and `tools/check_publication.py` | | |
+| `tools/check_figures.py` and `tools/check_publication.py` | 2026-12-22 | Every figure in the README, executive summary and project page found in the outputs; no template comments, placeholders, local paths or unused scaffolding left |
 
 ---
 
@@ -125,7 +125,7 @@ The project is complete only when:
 ## Repository
 
 - [x] Folder structure matches the README tree; SQL scripts, notebooks, outputs and the packaged workbook committed
-- [ ] Every notebook run from a restarted kernel; no debug cells or absolute local paths
+- [x] Every notebook run from a restarted kernel; no debug cells or absolute local paths
 - [x] Requirements file updated, with exact versions pinned
 - [x] Raw data access documented (source, licence, checksum or warehouse snapshot); raw files not committed
 - [x] `.gitignore` verified; no credentials committed, including in the full Git history
@@ -133,15 +133,15 @@ The project is complete only when:
 ## Publication
 
 - [x] `tools/check_figures.py` passes on README, project page and executive summary
-- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
+- [x] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
 
 ## Documentation
 
 - [x] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
-- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
+- [x] README updated: Progress, Reproducibility steps and Documentation table
+- [x] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [x] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 5` passes (adds figures in text, the Tableau workbook and the publication check)
+- [x] `python3 tools/check_phase.py 5` passes (adds figures in text, the Tableau workbook and the publication check)
 
 ## Credit Risk module
 
@@ -150,6 +150,8 @@ The project is complete only when:
 ---
 
 # Phase Outcome
+
+The executive summary, README, report charts, Tableau dashboard, project page and presentation notes are complete, and the figures in them trace to the saved outputs. The full-history secrets scan, the fresh-kernel run of every notebook, the workbook check and the publication check passed. The project is complete; the project page goes live once the repository is made public.
 
 ---
 

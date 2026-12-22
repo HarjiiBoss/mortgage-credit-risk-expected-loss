@@ -4,7 +4,7 @@ An origination credit-risk analysis of US mortgages: which loans, judged on what
 
 Built with the Data Analysis Playbook v3.16.1.
 
-> **Status:** Phase 5 in progress: findings, charts, dashboard and project page added; presentation notes and publication checks to follow.
+> **Status:** Complete. Project page: [taofeeksalami.com/mortgage-credit-risk-expected-loss](https://taofeeksalami.com/mortgage-credit-risk-expected-loss/)
 
 ---
 
@@ -82,7 +82,7 @@ The data is not stored in this repository. See Reproducibility for how to obtain
 - [x] Phase 2 — Business Analysis
 - [x] Phase 3 — Analytical Method Selection
 - [x] Phase 4 — Advanced Analytics & Modelling
-- [ ] Phase 5 — Reporting, Communication & Publication
+- [x] Phase 5 — Reporting, Communication & Publication
 
 ---
 

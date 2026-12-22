@@ -10,6 +10,7 @@ Terms used in this project's documentation, code and findings. Definitions are w
 |------|----------|------------|------|
 | Cut-off | Business | The score below which an application is declined or referred | Set in Phase 4 on training data |
 | Expected loss rate | Business | Expected credit loss on the loans in a risk band as a percentage of their original balance | A 24-month figure; an input to pricing, not a price |
+| Accepted default rate | Business | Share of accepted loans that defaulted within the outcome window | Referred loans are not counted as accepted |
 | Refer band | Business | Scores just above the decline cut-off, sent for manual review | Width set with the cut-off |
 | Actual Loss | Dataset | Freddie Mac's realised loss on a loan after property disposition | Filled for Zero Balance Codes 02, 03, 09, 15; excludes modification costs |
 | Current Loan Delinquency Status | Dataset | Months delinquent, counted from the due date of the last paid instalment: 00 current, 01 30–59 days, 02 60–89, 03 90–119 and so on; RA REO acquisition; XX not available | |
@@ -41,6 +42,7 @@ Terms used in this project's documentation, code and findings. Definitions are w
 | Cumulative vintage default rate | Analytical | For one vintage, the share of its loans that have defaulted by each month after the First Payment Date | Months 1–24; drawn as vintage curves |
 | Era | Analytical | Vintages grouped for description: crisis (2006–2008), modelling vintages (2016–2017), post-crisis descriptive (2018–2019) | Phase 2 band tables use the crisis and post-crisis eras only |
 | Late-payment rate | Analytical | Share of loans 60 or more days delinquent at least once in the outcome window | Not a default rate; includes loans that cured |
+| Back-test | Analytical | Comparing the default rates a score predicted with those later observed | Recommended each quarter, once loans reach 24 months since first payment |
 | Strategy table | Analytical | For each cut-off option, the declined, referred and accepted shares, the accepted default rate and the expected loss it moves out of the accepted book | Three options in this project; the credit policy committee chooses |
 | Sensitivity check | Analytical | The main result re-run with one assumption changed, to show whether the conclusion depends on it | Four checks, fixed before the samples were drawn |
 | Application score | Analytical | The points score this project builds from origination fields; higher means lower risk | Not the borrower's credit score, which is one of its inputs |

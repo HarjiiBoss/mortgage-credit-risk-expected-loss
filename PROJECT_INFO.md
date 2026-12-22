@@ -12,7 +12,7 @@
 | Analytics Domain | Credit Risk |
 | Project Type | Portfolio Project |
 | Playbook | v3.16.1; house style from v3.17.0 (Phase 5) |
-| Status | Phase 5 in progress |
+| Status | Complete |
 | Author | Taofeek Salami |
 | Date Created | 2026-12-10 |
 | Last Updated | 2026-12-22 |
@@ -423,7 +423,7 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 - [x] Phase 2 — Business Analysis
 - [x] Phase 3 — Analytical Method Selection
 - [x] Phase 4 — Advanced Analytics & Modelling
-- [ ] Phase 5 — Reporting, Communication & Publication
+- [x] Phase 5 — Reporting, Communication & Publication
 
 ---
 
