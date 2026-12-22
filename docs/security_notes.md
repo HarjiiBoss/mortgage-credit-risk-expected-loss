@@ -32,7 +32,7 @@
 
 - [x] `.gitignore` verified: raw and processed data and DuckDB database files are ignored; `git check-ignore` confirmed the database file on 11 December 2026
 - [x] Raw data excluded where appropriate: the sample files are linked into `data/raw/` and ignored; only `SOURCE.txt` and `SHA256SUMS.txt` are committed
-- [x] Processed data reviewed before commit: checked at each phase close; on 22 December 2026 no committed CSV, in any commit, has a loan identifier or postal code column
+- [x] Processed data reviewed before commit: checked at each phase close; on 22 December 2026 every file in every commit was searched for loan IDs, and the one found, in an old notebook output, was removed from the history before publication
 - [x] Large files handled appropriately: the pre-commit hook blocks files over 5 MB
 - [x] License requirements reviewed: dataset terms recorded in PROJECT_INFO.md → Available Data and below
 
@@ -57,7 +57,7 @@
 
 # Final Security Checklist
 
-- [x] Repository safe for publication: full-history secrets scan passed (22 December 2026)
+- [x] Repository safe for publication: full-history scan for secrets and loan IDs passed on the published history (22 December 2026)
 - [x] No sensitive files tracked by Git: full-history scan, 22 December 2026
 - [x] Documentation reviewed
 - [x] Dataset permissions confirmed: aggregated results and code only, under Freddie Mac's terms
