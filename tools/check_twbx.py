@@ -43,7 +43,9 @@ SHEET_NAME = re.compile(r"^(\d{2})([a-z]?) - (KPI|Chart|Table|Text) - \S.*$")
 TYPE_ORDER = {"KPI": 0, "Chart": 1, "Table": 2, "Text": 3}
 FIELD_REF = re.compile(r"<\[[^>]*\]>")                   # <[datasource].[field]> inserted in text
 # Typed text that contains digits but is not a figure.
-NOT_FIGURES = re.compile(r"CC[ -]BY(?:-[A-Z]{2})*\s+\d+(?:\.\d+)?|\bv\d+(?:\.\d+)*\b", re.I)
+# "95% interval" and "95% Wilson interval" name the confidence level: a method setting, not a result.
+NOT_FIGURES = re.compile(r"CC[ -]BY(?:-[A-Z]{2})*\s+\d+(?:\.\d+)?|\bv\d+(?:\.\d+)*\b"
+                         r"|\b95%\s+(?:Wilson\s+)?interval\b", re.I)
 NUMBER = re.compile(r"(?<![\w.])([£$€]?)(\d[\d,]*(?:\.\d+)?)(%|\s?pp\b|[KMB]\b|x\b)?")
 MILLIONS_NO_DECIMAL = re.compile(r"0,,(?!\.0)")          # 0,, scales to millions; .0 after it is one decimal
 

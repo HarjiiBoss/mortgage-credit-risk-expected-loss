@@ -37,7 +37,7 @@ This document records the deliverables produced in Phase 5 for the credit policy
 | Assumption register review | 2026-12-22 | Each status matches the results: A-005 stays untested because the data cannot test it, and the executive summary states it as a limitation |
 | Secrets scan of the full Git history | 2026-12-22 | All 19 commits on every branch: no key, token or password pattern, no `.env`, data or database file, and no committed CSV with a loan identifier or postal code column |
 | Clean re-run of every notebook | | |
-| Dashboard figures against the outputs | | |
+| Dashboard figures against the outputs | 2026-12-22 | `tools/check_twbx.py` passes; on Tableau Public the figures at both LGD scenario settings, and the tooltips of 04, 05 and 06 at Base case, match `outputs/` |
 | `tools/check_figures.py` and `tools/check_publication.py` | | |
 
 ---
@@ -49,6 +49,7 @@ This document records the deliverables produced in Phase 5 for the credit policy
 | Report charts differ from the Phase 2 plan | Phase 2 carried three charts to Phase 5: vintage curves in two panels, default rate by credit-score band, and default rate with and without the forbearance rule. The README needed the Phase 4 results (calibration, cut-off options, expected loss at crisis severity) as well. | Five charts kept: the three Phase 4 results, the vintage curves in one panel (the 2016–2019 lines are grouped in light grey, so a second panel was not needed) and the credit-score chart. The forbearance comparison is not drawn; it stays a table (`p2_forbearance_effect.csv`) and goes on the project page. |
 | Figures rounded twice | Checking the dashboard build, Tableau showed the out-of-time AUC's lower bound as 0.775 where the documents said 0.774. `04_scorecard.ipynb` saved its tables at 4 decimals, so later rounding started from an already rounded value. Saved at 6 decimals, the lower bound is just above 0.7745, so it rounds to 0.775; the documents' 0.774 came from formatting the 4-decimal value 0.7745, which is stored a fraction below 0.7745. The same double rounding had put option 1's accepted default rate in the documents as 0.226%; from its counts, 42 defaults among 18,629 accepted loans, it rounds to 0.225%. | `04_scorecard.ipynb` saves every result table at 6 decimals, so each document rounds once; the AUC interval corrected to 0.775–0.841 and option 1's rate to 0.225% in the README, executive summary, Phase 4 document and blueprint. `check_figures.py` finds every other figure in the new tables. |
 | Dashboard review before the build | A review of the mockup found the cut-off options ambiguous (which bands are declined, referred and accepted), no loan counts, the crisis LGD not saved to any table, and the monitoring recommendation without a population or window. | `04_scorecard.ipynb` now saves loan counts in `p4_strategy_table.csv` and the crisis LGD with its basis in `p4_downturn_lgd.csv` (no existing figure changes); option labels name the bands; the executive summary's pricing and monitoring recommendations name the periods; dashboard key lines raised to 9 pt; panel text was planned at 10 pt but kept at the house style's 9 pt in the build, so the third recommendation keeps the executive summary's wording. |
+| Tooltip line missing on the published dashboard | In 04, the tooltip of the dots and dashes left out the observed default rate, and the whisker's lower bound showed 1.7% instead of 1.71%. The lower bound was an axis field: it is empty on the other axis's marks, which hides the whole line, and it takes the axis format. The checker also read the "95%" in "95% interval" as a typed result. | 04 and 05 show the lower bound from a separate field, `CI Low (tooltip)`; an unused filter pill was removed from 05; the workbook was republished and each tooltip checked on Tableau Public. This project's `tools/check_twbx.py` skips the confidence level in "95% interval" and "95% Wilson interval". |
 
 ---
 
@@ -117,7 +118,7 @@ The project is complete only when:
 ## Charts and Dashboard
 
 - [x] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
-- [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
+- [x] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
 - [x] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
 - [x] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
 

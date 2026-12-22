@@ -11,7 +11,7 @@
 | assumption_register.md | Analytical assumptions | ☑ Complete | 2026-12-22 |
 | cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-12-22 |
 | security_notes.md | Security and data handling | ☑ Complete | 2026-12-22 |
-| tableau_blueprint.md | Dashboard planning | ◐ In Progress | 2026-12-22 |
+| tableau_blueprint.md | Dashboard planning | ☑ Complete | 2026-12-22 |
 | house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☑ Complete | 2026-12-22 |
 | phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-12-11 |
 | phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-22 |

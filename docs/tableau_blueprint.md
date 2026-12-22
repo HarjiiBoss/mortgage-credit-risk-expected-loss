@@ -14,7 +14,7 @@ The plan for the Tableau Public dashboard, agreed before it is built. The house 
 | Audience | Credit policy committee (primary); credit risk analysts and model reviewers (secondary) |
 | Scope | Out-of-time loans: originated 2017 Q3–Q4, after the loans the score was built on (2016 to 2017 Q2); one control, the LGD scenario |
 | Published | [Tableau Public: DB01 - Cut-off Options and Expected Loss](https://public.tableau.com/views/MortgageCreditRiskExpectedLoss/DB01-Cut-offOptionsandExpectedLoss) |
-| Last Updated | 2026-12-15 |
+| Last Updated | 2026-12-22 |
 
 ---
 
@@ -166,16 +166,16 @@ Rows inside `VC - Main` (outer padding 8), as built: title band 56 px, KPI row 1
 
 # Validation Checklist
 
-- [ ] KPIs verified against source data
-- [ ] Calculated fields validated
-- [ ] Filters tested (none: confirm none is shown)
-- [ ] Parameters tested (LGD scenario: 03, 06 and the 06 caveat change; nothing else does)
-- [ ] Tooltips reviewed
-- [ ] Checked on Tableau Public after publishing (fonts draw larger there; no text cut off or shown as #####)
-- [ ] Titles and annotations completed
-- [ ] Dashboard answers the intended business question
-- [ ] Performance acceptable
-- [ ] Ready for publication
+- [x] KPIs verified against source data
+- [x] Calculated fields validated
+- [x] Filters tested (none: confirm none is shown)
+- [x] Parameters tested (LGD scenario: 03, 06 and the 06 caveat change; nothing else does)
+- [x] Tooltips reviewed
+- [x] Checked on Tableau Public after publishing (fonts draw larger there; no text cut off or shown as #####)
+- [x] Titles and annotations completed
+- [x] Dashboard answers the intended business question
+- [x] Performance acceptable (the workbook reads only small aggregated tables)
+- [x] Ready for publication
 
 ---
 
