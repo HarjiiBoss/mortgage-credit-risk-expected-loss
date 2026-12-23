@@ -66,7 +66,7 @@ Sources: `p4_discrimination.csv`, `p4_calibration.csv`, `p4_calibration_summary.
 |--------|---------:|---------:|---------:|-------------------------------------:|-------------------------------------------:|
 | Decline band 1, refer band 2 | 12.1% | 11.2% | 76.7% | 0.225% (0.167–0.305%) | 67.3% |
 | Decline bands 1–2, refer band 3 | 23.3% | 10.6% | 66.1% | 0.181% (0.126–0.259%) | 79.9% |
-| Decline bands 1–3, refer band 4 | 33.9% | 11.1% | 55.1% | 0.112% (0.068–0.185%) | 87.8% |
+| Decline bands 1–3, refer band 4 | 33.9% | 11.1% | 55.0% | 0.112% (0.068–0.185%) | 87.8% |
 
 The out-of-time default rate across all loans is 0.552%. Each option lowers the accepted default rate and moves more expected loss out of the accepted book, at the cost of declining and referring more loans; the hold-out gives the same pattern (`p4_strategy_table.csv`). Choosing among them is the credit policy committee's decision (Phase 3).
 

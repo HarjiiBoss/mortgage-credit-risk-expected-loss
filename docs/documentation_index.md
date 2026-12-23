@@ -17,10 +17,11 @@
 | phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-22 |
 | phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-12-22 |
 | phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-22 |
-| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-22 |
-| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
+| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-23 |
+| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-23 |
 | executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
 | presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
+| mortgage_credit_cut_off_slides.pdf | Slides for the credit policy committee | ☑ Complete | 2026-12-23 |
 | published_surfaces.md | Every place the findings appear outside the repository | ☑ Complete | 2026-12-22 |
 | charts.md | Chart register: every kept chart, its relationship and chart type | ☑ Complete | 2026-12-22 |
 
@@ -61,6 +62,7 @@ Phase 5
     │
     ├── executive_summary.md
     ├── presentation_notes.md
+    ├── mortgage_credit_cut_off_slides.pdf
     ├── tableau_blueprint.md
     ├── house_style.md
     ├── security_notes.md
