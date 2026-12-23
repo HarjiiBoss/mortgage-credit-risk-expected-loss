@@ -41,6 +41,8 @@ How the crisis and later vintages differ:
 
 Full summary, with risks and next steps: [docs/executive_summary.md](docs/executive_summary.md)
 
+The case for a credit policy committee in ten slides, plus backup: [docs/mortgage_credit_cut_off_slides.pdf](docs/mortgage_credit_cut_off_slides.pdf)
+
 ---
 
 # Dashboard
@@ -139,6 +141,7 @@ mortgage-credit-risk-expected-loss/
 | [docs/phase_05_reporting.md](docs/phase_05_reporting.md) | Phase 5 record: deliverables, publication checks and exit checklist |
 | [docs/executive_summary.md](docs/executive_summary.md) | Findings, recommendations, risks and next steps for decision-makers |
 | [docs/presentation_notes.md](docs/presentation_notes.md) | A 10-minute briefing for the credit policy committee, with likely questions |
+| [docs/mortgage_credit_cut_off_slides.pdf](docs/mortgage_credit_cut_off_slides.pdf) | The slides for a credit policy committee: three cut-off options, what each costs, and the limits |
 | [docs/tableau_blueprint.md](docs/tableau_blueprint.md) | Dashboard plan: sheets, sources, layout and parameter |
 | [docs/charts.md](docs/charts.md) | Register of every kept chart: relationship, chart type and title |
 | [docs/house_style.md](docs/house_style.md) | Colours, fonts and layout for the charts and dashboard, and this project's departures |
